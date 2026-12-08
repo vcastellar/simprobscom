@@ -49,8 +49,6 @@ class CatalogReproductionTests(BrowserTestCase):
     def snippets(self):
         panel = self.page.locator('#reproduce-code')
         self.assertTrue(panel.is_visible())
-        if not panel.evaluate('e => e.open'):
-            panel.locator('summary').click()
         snippets = {}
         for language in ('r', 'python'):
             self.page.locator('#reproduce-tab-' + language).click()

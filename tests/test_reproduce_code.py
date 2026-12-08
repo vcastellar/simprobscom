@@ -13,7 +13,7 @@ from test_input_validation import BrowserTestCase
 
 class ReproduceCodeTests(BrowserTestCase):
     def snippets(self):
-        self.page.locator('#reproduce-code summary').click()
+        self.assertTrue(self.page.locator('#reproduce-code code').is_visible())
         snippets = {}
         for language in ['r', 'python']:
             self.page.locator(f'#reproduce-tab-{language}').click()
@@ -131,7 +131,7 @@ class ReproduceCodeTests(BrowserTestCase):
     def test_mobile_panel_fits_viewport(self):
         self.page.set_viewport_size({'width': 390, 'height': 844})
         self.open('/', 'contraste-hipotesis-una-media.html')
-        self.page.locator('#reproduce-code summary').click()
+        self.assertTrue(self.page.locator('#reproduce-code code').is_visible())
         self.page.locator('#reproduce-tab-python').click()
         rect = self.page.locator('#reproduce-code').bounding_box()
         self.assertLessEqual(rect['x'] + rect['width'], 390)

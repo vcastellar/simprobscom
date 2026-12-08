@@ -30,10 +30,10 @@
     }
     function render(result, value) {
         if (!root) {
-            root = document.createElement('details'); root.className = 'reproduce-code'; root.id = 'reproduce-code';
-            root.innerHTML = '<h3></h3><div class="reproduce-body"><p class="reproduce-note"></p><p class="reproduce-stale" hidden></p><div class="reproduce-toolbar"><div role="tablist"><button type="button" role="tab" id="reproduce-tab-r" aria-controls="reproduce-panel" data-language="r">R</button><button type="button" role="tab" id="reproduce-tab-python" aria-controls="reproduce-panel" data-language="python">Python</button></div><button type="button" class="reproduce-copy"></button></div><div role="tabpanel" id="reproduce-panel" tabindex="0"><pre><code></code></pre></div><p class="reproduce-dependencies"></p><p class="reproduce-status" role="status" aria-live="polite"></p></div>';
+            root = document.createElement('section'); root.className = 'reproduce-code'; root.id = 'reproduce-code';
+            root.innerHTML = '<h3 class="reproduce-title"></h3><div class="reproduce-body"><p class="reproduce-note"></p><p class="reproduce-stale" hidden></p><div class="reproduce-toolbar"><div role="tablist"><button type="button" role="tab" id="reproduce-tab-r" aria-controls="reproduce-panel" data-language="r">R</button><button type="button" role="tab" id="reproduce-tab-python" aria-controls="reproduce-panel" data-language="python">Python</button></div><button type="button" class="reproduce-copy"></button></div><div role="tabpanel" id="reproduce-panel" tabindex="0"><pre><code></code></pre></div><p class="reproduce-dependencies"></p><p class="reproduce-status" role="status" aria-live="polite"></p></div>';
             result.after(root);
-            root.querySelector('summary').textContent = T.title;
+            root.querySelector('.reproduce-title').textContent = T.title;
             root.querySelector('.reproduce-note').textContent = T.note;
             root.querySelector('[role=tablist]').setAttribute('aria-label', T.label);
             root.querySelector('.reproduce-dependencies').textContent = T.dependencies;
