@@ -231,7 +231,7 @@
             <p>The noncentral chi-square distribution is evaluated using the Poisson mixture of central chi-squares:</p>
             <p class="formula-line">\( F_{\chi^2(df,\lambda)}(x) = \sum_{k=0}^{\infty} \frac{e^{-\lambda/2}(\lambda/2)^k}{k!} \cdot F_{\chi^2(df+2k)}(x) \)</p>
             <p>The calculator searches for the minimum integer \(n \geq 3\) for which the computed power exceeds the target.</p>
-            <details class="fold fold-sub"><summary><h3>Reference distributions</h3></summary>
+            <section class="theory-subsection"><h3>Reference distributions</h3>
             <p>The table below shows the moments of several distributions, the sample size returned by this calculator (JB approximation) and the one the Shapiro–Wilk test actually needs according to simulation, in both cases for 80% power with \(\alpha = 0.05\).</p>
             <div class="content-table-wrap">
                 <table class="content-table">
@@ -291,8 +291,8 @@
                 </table>
             </div>
             <p style="font-size:0.875rem; color:var(--text-muted);">The last column is the smallest \(n\) for which the Shapiro–Wilk test reaches 80% power (\(\alpha = 0.05\)) in Monte Carlo simulations with 10,000-20,000 replicates per value of \(n\); the figures are approximate. The comparison shows that the JB approximation can be far off, in both directions.</p>
-            </details>
-            <details class="fold fold-sub"><summary><h3>Quick setup</h3></summary>
+            </section>
+            <section class="theory-subsection"><h3>Quick setup</h3>
             <ul>
                 <li><strong>Unknown alternative distribution:</strong> if you have no information about γ₁ and γ₂, use the values for the closest distribution in the table above or apply one of the presets.</li>
                 <li><strong>Kurtosis only (symmetric distributions):</strong> set γ₁ = 0 and enter the expected γ₂. Keep in mind that detecting kurtosis without skewness requires considerably larger samples.</li>
@@ -300,8 +300,8 @@
                 <li><strong>Alpha:</strong> 0.05 is the standard. In confirmatory studies where normality is a critical assumption, consider α = 0.10 to gain power.</li>
                 <li><strong>Power:</strong> 0.80 is the usual minimum. For studies where failing to meet normality has serious consequences, use 0.90.</li>
             </ul>
-            </details>
-            <details class="fold fold-sub"><summary><h3>Worked example</h3></summary>
+            </section>
+            <section class="theory-subsection"><h3>Worked example</h3>
             <p>A researcher expects response times in an experiment to follow an exponential distribution (\(\gamma_1 = 2\), \(\gamma_2 = 6\)). They want to plan the study so that, if the data really do come from an exponential distribution, the Shapiro–Wilk test rejects normality at least 80% of the time with \(\alpha = 0.05\).</p>
             <p><strong>Step 1 — Noncentrality parameter:</strong></p>
             <p class="formula-line">\( \lambda(n) = n\!\left(\frac{2^2}{6} + \frac{6^2}{24}\right) = n\!\left(\frac{4}{6} + \frac{36}{24}\right) = n\!\left(0.6\overline{6} + 1.5\right) = n \cdot 2.1\overline{6} \)</p>
@@ -310,8 +310,8 @@
             <p class="formula-line">\( \lambda(4) \approx 8.67 \;\Rightarrow\; 1 - \beta \approx 1 - F_{\chi^2(2,\,8.67)}(5.991) \approx 0.75 &lt; 0.80 \)</p>
             <p class="formula-line">\( \lambda(5) \approx 10.83 \;\Rightarrow\; 1 - \beta \approx 1 - F_{\chi^2(2,\,10.83)}(5.991) \approx 0.85 \geq 0.80 \checkmark \)</p>
             <p>According to the JB approximation, <strong>n = 5 observations</strong> would suffice, which is what the calculator returns with the "Exponential" preset. However, in simulation the actual power of the Shapiro–Wilk test against an exponential is only about 16% with \(n = 5\) and 44% with \(n = 10\); about <strong>19 observations</strong> are needed to reach 80%. The example shows why the result should be treated as indicative and checked by simulation when the sample size matters.</p>
-            </details>
-            <details class="fold fold-sub"><summary><h3>Model assumptions</h3></summary>
+            </section>
+            <section class="theory-subsection"><h3>Model assumptions</h3>
             <ul>
                 <li>Random sample of independent observations of a single continuous variable.</li>
                 <li>The null hypothesis of normality is tested against an alternative with given skewness and/or kurtosis.</li>
@@ -319,13 +319,13 @@
                 <li>The approximation is asymptotic, so it is least reliable precisely with small samples.</li>
             </ul>
             <p>Zero skewness and zero excess kurtosis do not characterize the normal distribution. The JB approximation cannot distinguish alternatives sharing these moments; their Shapiro–Wilk power needs a specified alternative and simulation.</p>
-            </details>
+            </section>
             <h3>How to interpret the result</h3>
                 <p>The value \(n\) is an <strong>indicative estimate</strong> of the sample size for the Shapiro-Wilk (SW) test to detect the specified deviation from normality with the desired power. The formula relies on the asymptotic Jarque-Bera approximation, which is not conservative: against skewed or heavy-tailed alternatives it can underestimate the required \(n\) several times over (see the reference table), so it should be verified by simulation. Always round up. If you anticipate data loss, divide \(n\) by \((1 - \text{dropout rate})\) to obtain the required recruitment. Keep in mind that SW is only designed for \(3 \leq n \leq 5000\); for \(n > 5000\) it is not directly applicable.</p>
                 <p>The power of SW to detect non-normality depends on the type of deviation and on \(n\): clearly skewed alternatives are detected with relatively small samples, while symmetric ones require many more observations, especially if they have heavy tails (see the reference table). For \(n < 8\), the power of SW is very low regardless of the effect; if your sample is very small, normality tests have limited practical value and it is preferable to rely on the study design and graphical tools (histogram, Q-Q plot). Perform a <em>sensitivity analysis</em> by varying the target skewness or kurtosis parameter to see how much the required \(n\) changes.</p>
-            <details class="fold fold-sub"><summary><h3>Development and additional details</h3></summary>
+            <section class="theory-subsection"><h3>Development and additional details</h3>
             <p>If the computed \(n\) exceeds 5000, the SW test is not applicable and you should use alternatives such as Kolmogorov-Smirnov (with the Lilliefors correction for estimated parameters), Anderson-Darling, or simply assess normality using graphical methods (Q-Q plot, histogram). With large samples, remember that the p-value of a normality test becomes very sensitive to trivial deviations; in that context, the relevant question is not "are the data exactly normal?" but "do they deviate enough from normality to compromise the statistical procedure?". Once you have collected the data, run the normality test with the <a href="shapiro-wilk-normalidad.html">Shapiro-Wilk calculator</a> and interpret the result together with the Q-Q plot.</p>
-            </details>
+            </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -344,14 +344,14 @@
                 <li>Jarque, C. M. &amp; Bera, A. K. (1987). A test for normality of observations and regression residuals. <em>International Statistical Review</em>, 55(2), 163–172.</li>
                 <li>Shapiro, S. S. &amp; Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). <em>Biometrika</em>, 52(3–4), 591–611.</li>
             </ul>
-            <details class="fold fold-sub"><summary><h3>Frequently asked questions</h3></summary>
+            <section class="theory-subsection"><h3>Frequently asked questions</h3>
             <ul>
                 <li><strong>What is skewness (γ₁) and excess kurtosis (γ₂)?</strong> Skewness measures the degree of tilt in the distribution (\(\gamma_1 = 0\) for symmetric distributions). Excess kurtosis measures the heaviness of the tails relative to the normal (\(\gamma_2 = 0\) for the normal, positive for heavier tails). Any deviation from these zero values indicates non-normality.</li>
                 <li><strong>Why use the Jarque–Bera approximation?</strong> Because it provides an analytical power formula based on the noncentral chi-square distribution, allowing the sample size to be computed without simulation. In exchange, the estimate is only indicative and not conservative: against skewed or heavy-tailed alternatives, SW may need considerably more observations than indicated.</li>
                 <li><strong>What sample sizes is the Shapiro–Wilk test valid for?</strong> For 3 ≤ n ≤ 5000. For n &lt; 8 power is very low. For n &gt; 5000, the test is excessively sensitive; it is recommended to combine it with graphical analysis (Q-Q plot).</li>
                 <li><strong>Is this calculator valid for detecting kurtosis without skewness?</strong> It can be used, but with great caution. With γ₁ = 0, the noncentrality parameter reduces to λ(n) = n·γ₂²/24, but with heavy tails the approximation is especially optimistic: for Student's t with 5 df it gives n = 7, whereas in simulation SW needs about 195 observations. Symmetric distributions with high kurtosis (Student's t, Laplace) require much larger samples than skewed ones.</li>
             </ul>
-            </details>
+            </section>
         </section>
     </main>
 

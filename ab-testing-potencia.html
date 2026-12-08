@@ -323,21 +323,21 @@
       <h3>Conceptos clave antes de empezar</h3>
       <p>Estos tres parámetros controlan el equilibrio entre riesgo, recursos y sensibilidad del experimento. Entenderlos es fundamental para interpretar cualquier resultado.</p>
 
-      <details class="fold fold-sub"><summary><h3>Nivel de significación α — riesgo de falso positivo</h3></summary>
+      <section class="theory-subsection"><h3>Nivel de significación α — riesgo de falso positivo</h3>
       <p>Es la probabilidad de concluir que B es mejor que A cuando en realidad <em>no hay diferencia</em>. Con α = 0.05, uno de cada 20 experimentos donde no existe efecto real dará un resultado "estadísticamente significativo" por puro azar. <strong>Reducir α</strong> disminuye los falsos positivos, pero exige más muestra para mantener la potencia.</p>
-            </details>
+            </section>
 
-      <details class="fold fold-sub"><summary><h3>Potencia estadística 1−β — capacidad de detectar un efecto real</h3></summary>
+      <section class="theory-subsection"><h3>Potencia estadística 1−β — capacidad de detectar un efecto real</h3>
       <p>Es la probabilidad de <em>sí</em> detectar la diferencia cuando realmente existe. Con potencia = 80 % y un efecto real igual al que hayas especificado, el experimento lo detectará correctamente 8 de cada 10 veces. El 20 % restante son <strong>falsos negativos</strong> (β): el efecto existe pero el test no lo ve. En decisiones críticas conviene subir la potencia a 90 % o más.</p>
-            </details>
+            </section>
 
-      <details class="fold fold-sub"><summary><h3>MDE — efecto mínimo detectable</h3></summary>
+      <section class="theory-subsection"><h3>MDE — efecto mínimo detectable</h3>
       <p>Es la diferencia absoluta más pequeña entre p_A y p_B que el experimento puede detectar con la potencia y α configurados. Si el verdadero efecto es menor que el MDE, el test probablemente no lo detectará aunque exista. El MDE depende directamente de n: <strong>cuanta más muestra, menor MDE</strong>, y por tanto mayor sensibilidad.</p>
-            </details>
+            </section>
 
-      <details class="fold fold-sub"><summary><h3>Tasa base p_A y tasa esperada p_B</h3></summary>
+      <section class="theory-subsection"><h3>Tasa base p_A y tasa esperada p_B</h3>
       <p>p_A es la tasa de conversión actual del grupo de control (por ejemplo, 12 % de clicks → 0.12). p_B es la tasa que esperas, o la mínima mejora que te importaría detectar en la variante. La diferencia \(\Delta = p_B - p_A\) es el efecto del experimento.</p>
-            </details>
+            </section>
 
       <h3>Fórmulas utilizadas</h3>
       <p>Para la comparación de dos proporciones con asignación 1:1, el tamaño muestral necesario por grupo es:</p>
@@ -351,7 +351,7 @@
 
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Ejemplo resuelto</h3></summary>
+            <section><h3>Ejemplo resuelto</h3>
             <p>Un equipo de e-commerce quiere probar un nuevo flujo de pago simplificado (variante B) frente al flujo actual (variante A). La tasa de conversión actual es del <strong>12 %</strong> y el equipo considera que solo merece la pena implementar el cambio si mejora al menos 2 puntos porcentuales, es decir, la tasa objetivo de B es del <strong>14 %</strong>. El experimento se diseña con α = 0,05 bilateral y potencia del 80 % (β = 0,20).</p>
             <p>Se calculan los parámetros auxiliares. La media ponderada de ambas tasas es \( \bar{p} = (0{,}12 + 0{,}14)/2 = 0{,}13 \). Los cuantiles necesarios son \( z_{\alpha/2} = z_{0{,}025} = 1{,}960 \) y \( z_{1-\beta} = z_{0{,}80} = 0{,}842 \). La fórmula del tamaño muestral por grupo es:</p>
             <p class="formula-line">\( n = \left\lceil \dfrac{\left(z_{\alpha/2}\sqrt{2\bar{p}(1-\bar{p})} + z_\beta\sqrt{p_A(1-p_A)+p_B(1-p_B)}\right)^2}{(p_A - p_B)^2} \right\rceil \)</p>
@@ -359,13 +359,13 @@
             <p class="formula-line">\( n = \left\lceil \dfrac{\left(1{,}960\,\sqrt{2 \times 0{,}13 \times 0{,}87} + 0{,}842\,\sqrt{0{,}12 \times 0{,}88 + 0{,}14 \times 0{,}86}\right)^2}{(0{,}12 - 0{,}14)^2} \right\rceil \)</p>
             <p class="formula-line">\( = \left\lceil \dfrac{\left(1{,}960 \times 0{,}4757 + 0{,}842 \times 0{,}4754\right)^2}{0{,}0004} \right\rceil = \left\lceil \dfrac{(0{,}9324 + 0{,}4003)^2}{0{,}0004} \right\rceil = \left\lceil \dfrac{(1{,}3327)^2}{0{,}0004} \right\rceil \approx \mathbf{4\,438} \text{ por grupo} \)</p>
             <p>El experimento requiere aproximadamente <strong>4 438 usuarios por grupo</strong> (8 876 en total). Si el sitio recibe 3 000 visitas diarias y se asigna el 50 % al experimento, el tráfico necesario tarda unos 6 días en acumularse. Con una tasa de conversión real de B = 14 %, la probabilidad de detectar la mejora es del 80 %; si la mejora real es mayor (p. ej., 15 %), la potencia efectiva superará el 95 %.</p>
-      </details>
+      </section>
         </section>
 
     <section class="card content-card">
       <h3>Cómo interpretar el resultado</h3>
       <p>Dependiendo del modo seleccionado, la calculadora devuelve una de las tres métricas clave del diseño experimental. Cada una responde a una pregunta distinta y debe leerse de forma diferente.</p>
-      <details class="fold fold-sub"><summary><h3>Modo: Tamaño muestral</h3></summary>
+      <section class="theory-subsection"><h3>Modo: Tamaño muestral</h3>
       <p>La calculadora devuelve el número mínimo de usuarios <em>por grupo</em> necesarios para que el experimento tenga la potencia deseada. Por ejemplo, si obtienes n = 2 000, necesitas 2 000 usuarios en el grupo A y otros 2 000 en el grupo B, es decir 4 000 en total. Si lanzas el experimento con menos usuarios, la probabilidad de detectar el efecto real cae por debajo del umbral que has fijado y aumentan los falsos negativos.</p>
       <p>El resultado también muestra el efecto absoluto Δ (diferencia en puntos porcentuales entre p_A y p_B) y el lift relativo (cuánto sube la tasa en términos porcentuales respecto a la base). Estos dos números ayudan a juzgar si el efecto que estás diseñando detectar es realista para tu negocio.</p>
 
@@ -385,7 +385,7 @@
         <li>El MDE relativo suele ser más relevante que el absoluto: un MDE del 10 % sobre una tasa base del 5 % equivale a p_B = 0.055, una diferencia de solo 0.5 pp.</li>
         <li>Con tráfico limitado, acepta detectar solo efectos más grandes (MDE mayor) o extiende la duración del experimento en lugar de bajar α para compensar.</li>
       </ul>
-      </details>
+      </section>
     </section>
 
     <section id="seo-support-content" class="card content-card">
@@ -399,14 +399,14 @@
         </ul>
       </section>
 
-      <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+      <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
       <ul>
         <li><strong>¿El cálculo de n asume asignación igual 1:1?</strong> Sí. La fórmula implementada maximiza la potencia con asignación balanceada. Para asignación desigual usa la calculadora general de dos proporciones.</li>
         <li><strong>¿Qué diferencia hay entre contraste bilateral y unilateral?</strong> El bilateral detecta efectos en ambas direcciones (p_B mayor o menor que p_A) y es el más usado. El unilateral solo detecta efectos en una dirección y necesita menos muestra, pero es válido únicamente si de antemano sabes que la variante solo puede mejorar, nunca empeorar.</li>
         <li><strong>¿El MDE es el efecto que espero o el mínimo que importa?</strong> El MDE es el mínimo detectable con la muestra dada. Deberías dimensionar el experimento para que su MDE sea igual o menor al efecto mínimo que tendría relevancia práctica para tu negocio.</li>
         <li><strong>¿Por qué el gráfico muestra lifts relativos y no el efecto exacto que introduje?</strong> El gráfico ilustra cómo varía la potencia con n para tres escenarios de referencia (+5 %, +10 %, +20 % relativo sobre p_A). Tu cálculo concreto está en el cuadro de resultados; el gráfico aporta contexto visual para entender la sensibilidad general del experimento.</li>
       </ul>
-      </details>
+      </section>
     </section>
   </main>
 

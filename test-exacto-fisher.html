@@ -342,17 +342,17 @@
             </ul>
             <p>El gráfico de la calculadora muestra precisamente esa distribución: una barra por cada valor posible de a, con las que entran en el p-valor resaltadas.</p>
             <p>Como la distribución es discreta, el test es <strong>conservador</strong>: el riesgo real de falso positivo suele quedar algo por debajo de \(\alpha\). Es el precio de no depender de aproximaciones. Con muestras grandes, Fisher y chi-cuadrado dan resultados muy parecidos.</p>
-            <details class="fold fold-sub"><summary><h3>Regla de decisión</h3></summary>
+            <section class="theory-subsection"><h3>Regla de decisión</h3>
             <ul>
                 <li>Si el <strong>p-valor exacto</strong> es menor que \(\alpha\), se rechaza \(H_0\): hay evidencia de asociación.</li>
                 <li>Si es mayor o igual que \(\alpha\), no hay evidencia suficiente para rechazar la independencia.</li>
                 <li>La dirección la da el odds ratio: OR &gt; 1 indica que la columna A es más frecuente en la fila 1.</li>
             </ul>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>¿Fisher, chi-cuadrado o contraste z?</h3></summary>
+            <section><h3>¿Fisher, chi-cuadrado o contraste z?</h3>
             <div class="content-table-wrap">
                 <table class="content-table">
                     <thead>
@@ -367,22 +367,22 @@
                 </table>
             </div>
             <p>Con los ordenadores actuales, Fisher puede usarse también con muestras grandes. La razón para preferir el chi-cuadrado o el contraste z en ese caso es práctica: permiten calcular intervalos de confianza y potencia de forma sencilla, y los resultados coinciden.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Supuestos del test</h3></summary>
+            <section><h3>Supuestos del test</h3>
             <ul>
                 <li><strong>Observaciones independientes</strong>, cada una clasificada en una sola casilla.</li>
                 <li><strong>Dos variables dicotómicas</strong>.</li>
                 <li><strong>Márgenes fijos</strong>: en sentido estricto, el test supone fijos los totales de filas y columnas. En la práctica se usa también cuando no lo son, y entonces es algo conservador.</li>
             </ul>
             <p>No requiere ningún tamaño mínimo: es válido incluso con casillas a cero, que dan un odds ratio de 0 o infinito.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Ejemplo resuelto 1: un ensayo pequeño</h3></summary>
+            <section><h3>Ejemplo resuelto 1: un ensayo pequeño</h3>
             <p>En un ensayo, 20 pacientes se asignan al azar a tratamiento o placebo, 10 en cada grupo. Con el tratamiento se recuperan 7 de 10; con el placebo, 4 de 10. La tabla es a = 7, b = 3 (tratamiento) y c = 4, d = 6 (placebo). Los márgenes son 10 y 10 por fila, y 11 recuperados y 9 no recuperados en total.</p>
             <p>La probabilidad de la tabla observada bajo \(H_0\) es</p>
             <p class="formula-line">\( P(X = 7) = \dfrac{\dbinom{10}{7}\dbinom{10}{4}}{\dbinom{20}{11}} \approx 0{,}150 \)</p>
@@ -394,7 +394,7 @@
             <p>Con la tabla que trae la calculadora, a = 8, b = 2, c = 1, d = 9, la columna A aparece en el 80 % de la fila 1 y en el 10 % de la fila 2. El p-valor exacto bilateral es \(p \approx 0{,}0055\): <strong>se rechaza \(H_0\)</strong>. El odds ratio es \((8 \times 9)/(2 \times 1) = 36\), con un intervalo de confianza muy ancho, como corresponde a una muestra tan pequeña.</p>
             <p>El chi-cuadrado de Pearson daría aquí \(p \approx 0{,}0017\), bastante más pequeño, pero no es fiable: las frecuencias esperadas de las cuatro casillas son 4,5 y 5,5, en el límite de la regla de Cochran. Fisher es la referencia correcta.</p>
             <p><strong>En la calculadora:</strong> son los valores con los que se abre la página.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
@@ -402,16 +402,16 @@
             <p><strong>Rechazar \(H_0\)</strong> (p-valor &lt; α) indica que las dos variables están asociadas. Para valorar la magnitud, mira las proporciones de cada fila, su diferencia y el odds ratio con su intervalo de confianza; en muestras pequeñas, ese intervalo suele ser muy ancho.</p>
             <p><strong>No rechazar \(H_0\)</strong> no demuestra independencia. Con pocos datos, la potencia del test es baja, como en el ejemplo 1.</p>
             <p>En la calculadora, el resultado muestra la decisión con el p-valor exacto, el odds ratio, las proporciones de la columna A en cada fila y una frase con la conclusión. En «Detalles del cálculo» tienes la diferencia entre filas en puntos porcentuales y la probabilidad de la tabla observada.</p>
-            <details class="fold fold-sub"><summary><h3>Potencia y diferencia mínima detectable</h3></summary>
+            <section class="theory-subsection"><h3>Potencia y diferencia mínima detectable</h3>
             <p>Debajo de la conclusión, la calculadora indica la <strong>diferencia mínima detectable</strong>: la menor diferencia real respecto a la proporción de la fila 2 que, con tus totales por fila, el test detectaría con un 80 % de probabilidad. Con muestras pequeñas suele ser enorme, o incluso imposible de alcanzar. El enlace abre la <a href="tamano-muestral-fisher.html">calculadora de tamaño muestral para el test de Fisher</a> con tus proporciones, tu α, la proporción entre las filas y el tipo de contraste.</p>
 
             <h3>Intervalo de confianza para el odds ratio</h3>
             <p>El otro enlace abre la <a href="intervalo-confianza-odds-ratio.html">calculadora del intervalo de confianza para el odds ratio</a> con tu tabla. Si alguna casilla es cero, aplica la corrección de 0,5 automáticamente.</p>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Errores frecuentes</h3></summary>
+            <section><h3>Errores frecuentes</h3>
             <ul>
                 <li><strong>Usar el chi-cuadrado con frecuencias esperadas muy pequeñas</strong> en lugar del test exacto.</li>
                 <li><strong>Concluir que no hay efecto</strong> en un estudio pequeño porque el test no es significativo.</li>
@@ -419,7 +419,7 @@
                 <li><strong>Aplicarlo a datos emparejados</strong>: para eso está el test de McNemar.</li>
                 <li><strong>Informar solo del p-valor</strong>, sin las proporciones ni el odds ratio.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -433,7 +433,7 @@
                     <li><a href="contraste-hipotesis-odds-ratio.html">Contraste del odds ratio</a></li>
                 </ul>
             </section>
-            <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+            <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
             <ul>
                 <li><strong>¿Cuándo se usa el test exacto de Fisher?</strong> En tablas 2×2 con muestras pequeñas, sobre todo cuando alguna frecuencia esperada es menor que 5 y el chi-cuadrado no es fiable.</li>
                 <li><strong>¿Por qué se llama exacto?</strong> Porque calcula el p-valor con la distribución hipergeométrica, sin aproximaciones normales ni chi-cuadrado.</li>
@@ -445,7 +445,7 @@
                 <li><strong>¿Sirve para tablas mayores que 2×2?</strong> Existe una extensión (Fisher-Freeman-Halton), pero esta calculadora es para tablas 2×2. Para tablas mayores, usa el chi-cuadrado de independencia.</li>
             </ul>
             <p class="external-ref">Referencia: <a href="https://es.wikipedia.org/wiki/Prueba_exacta_de_Fisher" target="_blank" rel="noopener noreferrer">Prueba exacta de Fisher</a> — Wikipedia</p>
-            </details>
+            </section>
         </section>
 
     </main>

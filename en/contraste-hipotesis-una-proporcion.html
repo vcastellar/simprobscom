@@ -278,7 +278,7 @@
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>How to carry out the test, step by step</h3></summary>
+            <section><h3>How to carry out the test, step by step</h3>
             <ol>
                 <li><strong>State the hypotheses</strong> before seeing the data: the value \(p_0\) and whether you care about any difference or only one direction.</li>
                 <li><strong>Set the significance level</strong> \(\alpha\), usually 0.05.</li>
@@ -308,30 +308,30 @@
                 </table>
             </div>
             <p>The tail must be chosen before seeing the data and for a reason rooted in the problem. Choosing it after seeing which way \(\hat{p}\) points doubles the real risk of a false positive. When in doubt, use the two-tailed test.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>When the normal approximation holds</h3></summary>
+            <section><h3>When the normal approximation holds</h3>
             <p>The z-test is an approximation: the number of successes actually follows a <a href="binomial.html">binomial distribution</a>, which looks like a normal when you expect plenty of successes and plenty of failures. The usual rule of thumb is</p>
             <p class="formula-line">\( n\,p_0 \geq 10 \quad \text{and} \quad n\,(1-p_0) \geq 10 \)</p>
             <p>(some texts accept 5). With \(p_0\) close to 0 or 1 you need large samples: for \(p_0 = 0.02\), at least 500 observations. If the rule fails, the p-value of the z-test can be quite inaccurate and an exact binomial test is preferable. The calculator warns you when the rule is not met.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Assumptions of the test</h3></summary>
+            <section><h3>Assumptions of the test</h3>
             <ul>
                 <li><strong>A dichotomous variable</strong>: each observation is a success or a failure. If your variable is numeric, use the <a href="contraste-hipotesis-una-media.html">one-mean test</a>.</li>
                 <li><strong>Independent observations</strong>: one response does not influence another. This fails, for example, if several people from the same household are surveyed as if they were independent.</li>
                 <li><strong>A random sample</strong> from the population you want to draw conclusions about. With convenience samples (volunteers, whoever answers an online survey) the test may be correct and the conclusion wrong.</li>
                 <li><strong>A large enough sample</strong> for the normal approximation, as explained above.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Worked example 1: two-tailed test</h3></summary>
+            <section><h3>Worked example 1: two-tailed test</h3>
             <p>According to previous studies, 65% of a company's customers are satisfied with the service. After an improvement campaign, \(n = 120\) customers are surveyed and 85 say they are satisfied: \(\hat{p} = 85/120 \approx 0.708\). Has the proportion changed? We test \(H_0\colon p = 0.65\) against \(H_1\colon p \neq 0.65\) with \(\alpha = 0.05\).</p>
             <p>The normal approximation is valid: \(n p_0 = 78\) and \(n(1-p_0) = 42\). The standard error under \(H_0\) is</p>
             <p class="formula-line">\( SE = \sqrt{\dfrac{0.65 \times 0.35}{120}} \approx 0.0435 \)</p>
@@ -346,7 +346,7 @@
             <p class="formula-line">\( SE = \sqrt{\dfrac{0.05 \times 0.95}{400}} \approx 0.0109, \qquad z = \dfrac{0.075 - 0.05}{0.0109} \approx 2.29 \)</p>
             <p>The approximation is valid (\(n p_0 = 20\)). The right-tailed critical value is 1.645 and the p-value is \(P(Z \geq 2.29) \approx 0.011\). <strong>\(H_0\) is rejected</strong>: there is evidence that the defect rate exceeds the guaranteed 5%. The 95% Wilson interval for the real rate runs from 5.3% to 10.5%.</p>
             <p><strong>In the calculator:</strong> p₀ = 0.05, p̂ = 0.075, n = 400 and "Right-tailed (&gt;)".</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
@@ -354,16 +354,16 @@
             <p><strong>Rejecting \(H_0\)</strong> (p-value &lt; α) means that, if the proportion really were \(p_0\), it would be very unlikely to obtain a sample proportion as far away as the one observed. But significant is not the same as important: with very large samples, differences of one percentage point become significant. Always look at how far \(\hat{p}\) is from \(p_0\), in percentage points, and at its confidence interval.</p>
             <p><strong>Not rejecting \(H_0\)</strong> (p-value ≥ α) does not prove that the proportion equals \(p_0\): the data are compatible with that value and often also with quite different ones, as in example 1.</p>
             <p>In the calculator, the result shows the decision with the p-value, the z statistic and a sentence stating the conclusion. On the chart, the green area is the non-rejection region, the red areas are the critical regions and the amber line marks the observed statistic. Under "Calculation details" you will find the sample proportion, the observed difference in points, the standard error, the critical value and the Wilson interval.</p>
-            <details class="fold fold-sub"><summary><h3>Power and minimum detectable difference</h3></summary>
+            <section class="theory-subsection"><h3>Power and minimum detectable difference</h3>
             <p>Below the conclusion, the calculator shows the <strong>minimum detectable difference</strong>: the smallest real difference from \(p_0\) that, with your sample size, the test would detect with 80% probability. If it is larger than the change that would matter to you, the study has low power and a non-significant result says little. The link opens the <a href="tamano-muestral-contraste-una-proporcion.html">sample size calculator for the one-proportion test</a> with your \(p_0\), your α and the type of test, so you can work out how many observations you would need for the difference you care about.</p>
 
             <h3>Relationship with the confidence interval</h3>
             <p>The other link in the result opens the <a href="intervalo-confianza-proporcion.html">confidence interval for a proportion</a> with your data. In the two-tailed test, \(H_0\) is rejected when \(p_0\) lies outside the interval. The correspondence is exact with the Wilson interval, which uses the same standard error as the test; with the Wald interval it can fail in borderline cases. The interval also tells you which values of the proportion are compatible with the data.</p>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Common mistakes</h3></summary>
+            <section><h3>Common mistakes</h3>
             <ul>
                 <li><strong>Entering percentages instead of proportions</strong>: 65% is written 0.65.</li>
                 <li><strong>Using the z-test with very few expected successes or failures</strong>, without checking \(n p_0 \geq 10\).</li>
@@ -372,7 +372,7 @@
                 <li><strong>Forgetting how the sample was obtained</strong>: with a voluntary survey, the sample proportion can be biased even if the calculation is correct.</li>
                 <li><strong>Comparing two sample proportions with this test</strong>, treating one of them as if it were \(p_0\). For two groups, use the <a href="contraste-hipotesis-dos-proporciones.html">two-proportion test</a>.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -386,7 +386,7 @@
                 <li><a href="tabla-normal.html">Normal table</a></li>
               </ul>
             </section>
-            <details class="fold fold-sub"><summary><h3>Frequently asked questions</h3></summary>
+            <section class="theory-subsection"><h3>Frequently asked questions</h3>
             <ul>
                 <li><strong>What does it test?</strong> Whether the proportion of a population that meets a condition equals a reference value p₀, based on the proportion observed in a sample.</li>
                 <li><strong>Why does the standard error use p₀ and not p̂?</strong> Because the test evaluates the variability you would expect if the null hypothesis were true, that is, if the proportion were p₀.</li>
@@ -399,7 +399,7 @@
                 <li><strong>What if I want to compare two groups?</strong> Use the two-proportion test; if the data are paired, McNemar's test.</li>
             </ul>
             <p class="external-ref">Reference: <a href="https://en.wikipedia.org/wiki/Statistical_hypothesis_test" target="_blank" rel="noopener noreferrer">Statistical hypothesis test</a> — Wikipedia</p>
-            </details>
+            </section>
         </section>
 
     </main>

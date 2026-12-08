@@ -235,7 +235,7 @@
             <p>La distribución chi-cuadrado no central se evalúa mediante la mezcla de Poisson de chi-cuadrados centrales:</p>
             <p class="formula-line">\( F_{\chi^2(df,\lambda)}(x) = \sum_{k=0}^{\infty} \frac{e^{-\lambda/2}(\lambda/2)^k}{k!} \cdot F_{\chi^2(df+2k)}(x) \)</p>
             <p>La calculadora busca el mínimo entero \(n \geq 3\) para el que la potencia calculada supera el objetivo.</p>
-            <details class="fold fold-sub"><summary><h3>Distribuciones de referencia</h3></summary>
+            <section class="theory-subsection"><h3>Distribuciones de referencia</h3>
             <p>La siguiente tabla muestra los momentos de varias distribuciones, el tamaño muestral que devuelve esta calculadora (aproximación JB) y el que necesita realmente el test de Shapiro–Wilk según simulación, en ambos casos para una potencia del 80 % con \(\alpha = 0{,}05\).</p>
             <div class="content-table-wrap">
                 <table class="content-table">
@@ -295,8 +295,8 @@
                 </table>
             </div>
             <p style="font-size:0.875rem; color:var(--text-muted);">La última columna es el menor \(n\) con el que el test de Shapiro–Wilk alcanza una potencia del 80 % (\(\alpha = 0{,}05\)) en simulaciones de Monte Carlo con 10 000–20 000 réplicas por valor de \(n\); son cifras aproximadas. La comparación muestra que la aproximación JB puede equivocarse mucho y en ambos sentidos.</p>
-            </details>
-            <details class="fold fold-sub"><summary><h3>Configuración rápida</h3></summary>
+            </section>
+            <section class="theory-subsection"><h3>Configuración rápida</h3>
             <ul>
                 <li><strong>Distribución alternativa desconocida:</strong> si no tienes información sobre γ₁ y γ₂, usa los valores de la distribución más parecida en la tabla anterior o aplica uno de los presets.</li>
                 <li><strong>Solo curtosis (distribuciones simétricas):</strong> fija γ₁ = 0 e introduce el γ₂ esperado. Ten en cuenta que detectar curtosis sin asimetría requiere muestras considerablemente mayores.</li>
@@ -304,8 +304,8 @@
                 <li><strong>Alfa:</strong> 0,05 es el estándar. En estudios confirmatorios donde la normalidad es un supuesto crítico, considera α = 0,10 para ganar potencia.</li>
                 <li><strong>Potencia:</strong> 0,80 es el mínimo habitual. Para estudios donde el incumplimiento de normalidad tiene consecuencias graves, usa 0,90.</li>
             </ul>
-            </details>
-            <details class="fold fold-sub"><summary><h3>Ejemplo resuelto</h3></summary>
+            </section>
+            <section class="theory-subsection"><h3>Ejemplo resuelto</h3>
             <p>Un investigador espera que los tiempos de respuesta en un experimento sigan una distribución exponencial (\(\gamma_1 = 2\), \(\gamma_2 = 6\)). Quiere planificar su estudio de forma que, si los datos realmente provienen de una exponencial, el test de Shapiro–Wilk rechace la normalidad al menos el 80 % de las veces con \(\alpha = 0{,}05\).</p>
             <p><strong>Paso 1 — Parámetro de no centralidad:</strong></p>
             <p class="formula-line">\( \lambda(n) = n\!\left(\frac{2^2}{6} + \frac{6^2}{24}\right) = n\!\left(\frac{4}{6} + \frac{36}{24}\right) = n\!\left(0{,}6\overline{6} + 1{,}5\right) = n \cdot 2{,}1\overline{6} \)</p>
@@ -314,8 +314,8 @@
             <p class="formula-line">\( \lambda(4) \approx 8{,}67 \;\Rightarrow\; 1 - \beta \approx 1 - F_{\chi^2(2,\,8{,}67)}(5{,}991) \approx 0{,}75 &lt; 0{,}80 \)</p>
             <p class="formula-line">\( \lambda(5) \approx 10{,}83 \;\Rightarrow\; 1 - \beta \approx 1 - F_{\chi^2(2,\,10{,}83)}(5{,}991) \approx 0{,}85 \geq 0{,}80 \checkmark \)</p>
             <p>Según la aproximación JB bastarían <strong>n = 5 observaciones</strong>, que es lo que devuelve la calculadora con el preset "Exponencial". Sin embargo, en simulación la potencia real del test de Shapiro–Wilk frente a una exponencial es de solo un 16 % con \(n = 5\) y de un 44 % con \(n = 10\); hacen falta unas <strong>19 observaciones</strong> para llegar al 80 %. El ejemplo ilustra por qué el resultado debe tomarse como orientativo y contrastarse por simulación cuando el tamaño muestral es importante.</p>
-            </details>
-            <details class="fold fold-sub"><summary><h3>Supuestos del modelo</h3></summary>
+            </section>
+            <section class="theory-subsection"><h3>Supuestos del modelo</h3>
             <ul>
                 <li>Muestra aleatoria de observaciones independientes de una única variable continua.</li>
                 <li>Se contrasta la hipótesis nula de normalidad frente a una alternativa con asimetría y/o curtosis dadas.</li>
@@ -323,13 +323,13 @@
                 <li>La aproximación es asintótica, por lo que es menos fiable precisamente con muestras pequeñas.</li>
             </ul>
             <p>La asimetría y el exceso de curtosis nulos no caracterizan la distribución normal. La aproximación JB no distingue alternativas con esos mismos momentos; para estudiar su potencia con Shapiro–Wilk hay que especificar la alternativa y recurrir a simulación.</p>
-            </details>
+            </section>
             <h3>Cómo interpretar el resultado</h3>
                 <p>El valor \(n\) es una <strong>estimación orientativa</strong> del tamaño muestral para que el test de Shapiro-Wilk (SW) detecte la desviación de normalidad especificada con la potencia deseada. La fórmula usa la aproximación asintótica de Jarque-Bera, que no es conservadora: frente a alternativas asimétricas o de colas pesadas puede subestimar varias veces el \(n\) necesario (véase la tabla de referencia), así que conviene verificarlo por simulación. Redondea siempre hacia arriba. Si prevés pérdidas de datos, divide \(n\) entre \((1 - \text{tasa de pérdida})\) para obtener el reclutamiento necesario. Ten en cuenta que el SW solo está diseñado para \(3 \leq n \leq 5000\); para \(n > 5000\) no es aplicable directamente.</p>
                 <p>La potencia de SW para detectar no-normalidad depende del tipo de desviación y del \(n\): las alternativas claramente asimétricas se detectan con muestras relativamente pequeñas, mientras que las simétricas requieren bastantes más observaciones, sobre todo si tienen colas pesadas (véase la tabla de referencia). Para \(n < 8\), la potencia de SW es muy baja independientemente del efecto; si tu muestra es muy pequeña, los tests de normalidad tienen poca utilidad práctica y es preferible apoyarse en el diseño y los gráficos (histograma, Q-Q plot). Realiza un <em>análisis de sensibilidad</em> variando el parámetro de asimetría o curtosis objetivo para ver cuánto cambia el \(n\) requerido.</p>
-            <details class="fold fold-sub"><summary><h3>Desarrollo y detalles adicionales</h3></summary>
+            <section class="theory-subsection"><h3>Desarrollo y detalles adicionales</h3>
             <p>Si el \(n\) calculado supera 5000, el test SW no es aplicable y deberías usar alternativas como Kolmogorov-Smirnov (con la corrección de Lilliefors para parámetros estimados), Anderson-Darling, o simplemente evaluar la normalidad mediante métodos gráficos (Q-Q plot, histograma). Con muestras grandes, recuerda que el p-valor del test de normalidad se vuelve muy sensible a desviaciones triviales; en ese contexto, la pregunta relevante no es «¿son los datos exactamente normales?» sino «¿se alejan tanto de la normalidad que el procedimiento estadístico se ve comprometido?». Con los datos recogidos, realiza el contraste de normalidad con la <a href="shapiro-wilk-normalidad.html">calculadora de Shapiro-Wilk</a> e interpreta el resultado junto con el Q-Q plot.</p>
-            </details>
+            </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -348,14 +348,14 @@
                 <li>Jarque, C. M. &amp; Bera, A. K. (1987). A test for normality of observations and regression residuals. <em>International Statistical Review</em>, 55(2), 163–172.</li>
                 <li>Shapiro, S. S. &amp; Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). <em>Biometrika</em>, 52(3–4), 591–611.</li>
             </ul>
-            <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+            <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
             <ul>
                 <li><strong>¿Qué es la asimetría (γ₁) y la curtosis en exceso (γ₂)?</strong> La asimetría mide el grado de inclinación de la distribución (\(\gamma_1 = 0\) para distribuciones simétricas). La curtosis en exceso mide la pesadez de las colas respecto a la normal (\(\gamma_2 = 0\) para la normal, positivo para colas más pesadas). Cualquier desviación de estos valores cero indica no normalidad.</li>
                 <li><strong>¿Por qué usar la aproximación Jarque–Bera?</strong> Porque ofrece una fórmula analítica de potencia basada en la distribución chi-cuadrado no central, lo que permite calcular el tamaño muestral sin simulación. A cambio, la estimación es solo orientativa y no conservadora: frente a alternativas asimétricas o de colas pesadas, SW puede necesitar bastantes más observaciones de las indicadas.</li>
                 <li><strong>¿Para qué tamaños muestrales es válido el test de Shapiro–Wilk?</strong> Para 3 ≤ n ≤ 5000. Para n &lt; 8 la potencia es muy baja. Para n &gt; 5000, el test es excesivamente sensible; se recomienda combinar con análisis gráfico (Q-Q plot).</li>
                 <li><strong>¿Es esta calculadora válida para detectar curtosis sin asimetría?</strong> Puede usarse, pero con mucha cautela. Con γ₁ = 0, el parámetro de no centralidad se reduce a λ(n) = n·γ₂²/24, pero con colas pesadas la aproximación es especialmente optimista: para una t de Student con 5 gl indica n = 7, mientras que en simulación SW necesita unas 195 observaciones. Las distribuciones simétricas con curtosis elevada (t de Student, Laplace) requieren muestras mucho mayores que las asimétricas.</li>
             </ul>
-            </details>
+            </section>
         </section>
     </main>
 

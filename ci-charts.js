@@ -706,8 +706,6 @@
   function renderResult(el, o) {
     if (typeof el === 'string') el = document.getElementById(el);
     if (!el || !o || !(o.main || (o.rows && o.rows.length))) return;
-    var prev = el.querySelector('details.ci-res-details');
-    var wasOpen = !!(prev && prev.open);
     var h = '<div class="ci-res">';
     if (o.label) h += '<div class="ci-res-label">' + esc(o.label) + '</div>';
     // o.rows: varios intervalos con el mismo rango (p. ej., al comparar métodos),
@@ -739,12 +737,12 @@
         o.link.choices.map(function (c) { return '<a href="' + esc(c.href) + '">' + esc(c.label) + '</a>'; }).join(' · ') + '.</div>';
     }
     if (o.details && o.details.length) {
-      h += '<details class="ci-res-details"' + (wasOpen ? ' open' : '') + '><summary>' + RES.details + '</summary><dl>';
+      h += '<div class="ci-res-details"><div class="ci-res-details-title">' + RES.details + '</div><dl>';
       o.details.forEach(function (row) {
         if (!row || row[1] == null || row[1] === '') return;
         h += '<dt>' + esc(row[0]) + '</dt><dd>' + esc(fmtNum(row[1])) + '</dd>';
       });
-      h += '</dl></details>';
+      h += '</dl></div>';
     }
     el.innerHTML = h + '</div>';
   }

@@ -258,7 +258,7 @@
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>How to carry out the test, step by step</h3></summary>
+            <section><h3>How to carry out the test, step by step</h3>
             <ol>
                 <li><strong>Decide which group is 1 and which is 2</strong>, and what counts as a success. The difference is always computed as group 1 − group 2.</li>
                 <li><strong>State the hypotheses and set \(\alpha\)</strong>, usually 0.05.</li>
@@ -274,11 +274,11 @@
                 <li>Not rejecting \(H_0\) does not prove that the proportions are equal.</li>
             </ul>
             <p>With a one-tailed test, the direction is fixed before seeing the data: the right tail tests whether the proportion of group 1 is greater than that of group 2. In A/B tests the two-tailed test is usually recommended, because a change can also make results worse.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Difference, relative risk and odds ratio</h3></summary>
+            <section><h3>Difference, relative risk and odds ratio</h3>
             <p>There are three common ways of expressing how much two proportions differ, and they should not be confused:</p>
             <div class="content-table-wrap">
                 <table class="content-table">
@@ -293,21 +293,21 @@
                 </table>
             </div>
             <p>The absolute difference is the most useful for decisions: a 50% increase sounds spectacular, but it may mean going from 2% to 3%. Relative risk is intuitive for communicating results, and the <a href="contraste-hipotesis-odds-ratio.html">odds ratio</a> is the natural measure in case-control studies and logistic regression. All three indicate no difference at the same time (0 or 1), so the test of equality is the same; what changes is how the size of the effect is expressed.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Assumptions of the test</h3></summary>
+            <section><h3>Assumptions of the test</h3>
             <ul>
                 <li><strong>Two independent groups</strong>: each individual is in only one group. If they are the same individuals at two times or under two conditions, use <a href="contraste-hipotesis-proporciones-apareadas.html">McNemar's test</a>.</li>
                 <li><strong>Independent observations within each group</strong>. In an A/B test, for example, count users rather than page views, because visits by the same user are not independent.</li>
                 <li><strong>A large enough sample</strong>: as a rule of thumb, at least 5 expected successes and 5 expected failures in each group (using the pooled proportion). If not, use <a href="test-exacto-fisher.html">Fisher's exact test</a>; the calculator warns you and links to it already filled in.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Worked example 1: one treatment against another</h3></summary>
+            <section><h3>Worked example 1: one treatment against another</h3>
             <p>With the new treatment, 62 of 120 patients improve (\(\hat{p}_1 = 0.517\)); with the standard one, 48 of 130 (\(\hat{p}_2 = 0.369\)). We test \(H_0\colon p_1 = p_2\) against \(H_1\colon p_1 \neq p_2\) with \(\alpha = 0.05\).</p>
             <p>The pooled proportion is \(\hat{p} = 110/250 = 0.44\), and the standard error under \(H_0\) is:</p>
             <p class="formula-line">\( SE = \sqrt{0.44 \times 0.56 \left(\dfrac{1}{120} + \dfrac{1}{130}\right)} \approx 0.0628 \)</p>
@@ -320,7 +320,7 @@
             <p class="formula-line">\( \hat{p} = \dfrac{900}{20{,}000} = 0.045, \qquad SE = \sqrt{0.045 \times 0.955 \times \dfrac{2}{10{,}000}} \approx 0.00293, \qquad z = \dfrac{0.042 - 0.048}{0.00293} \approx -2.05 \)</p>
             <p>The p-value is \(p \approx 0.041\): <strong>\(H_0\) is rejected</strong>, with version B ahead. Look at the size: 0.6 percentage points. With 10,000 visitors per version, the test detects with 80% probability differences of under 0.9 points, so small differences come out significant. Being significant does not mean it is worth it: you need to judge whether 0.6 more points of conversion justify the change. For this kind of analysis there are also the <a href="ab-testing/">A/B testing</a> calculators.</p>
             <p><strong>In the calculator:</strong> x₁ = 420, n₁ = 10000, x₂ = 480, n₂ = 10000 and "Two-tailed (≠)".</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
@@ -328,16 +328,16 @@
             <p><strong>Rejecting \(H_0\)</strong> (p-value &lt; α) indicates that the difference between the proportions is too large to attribute to chance if both groups were equal. To judge whether it matters, look at the difference in percentage points and its confidence interval.</p>
             <p><strong>Not rejecting \(H_0\)</strong> (p-value ≥ α) does not prove that the proportions are equal. If what you want to show is precisely that one treatment is not worse than another, the correct approach is a <a href="contraste-hipotesis-no-inferioridad.html">non-inferiority test</a>.</p>
             <p>In the calculator, the result shows the decision with the p-value, the z statistic with both proportions and a sentence stating the conclusion. On the chart, the green area is the non-rejection region, the red areas are the critical regions and the amber line marks the observed statistic. Under "Calculation details" you will find the difference in points, the pooled proportion, the standard error, the confidence interval and the relative risk.</p>
-            <details class="fold fold-sub"><summary><h3>Power and minimum detectable difference</h3></summary>
+            <section class="theory-subsection"><h3>Power and minimum detectable difference</h3>
             <p>Below the conclusion, the calculator shows the <strong>minimum detectable difference</strong>: the smallest real difference from the proportion of group 2 that, with your group sizes, the test would detect with 80% probability. It depends heavily on the starting proportion and on the sample size: with 120 patients per group only differences of about 18 points are reliably detected, and with 10,000 per group, under one point. The link opens the <a href="tamano-muestral-dos-proporciones.html">sample size calculator for two proportions</a> with your proportions, your α, the ratio between the groups and the type of test.</p>
 
             <h3>Relationship with the confidence interval</h3>
             <p>The other link opens the <a href="intervalo-confianza-diferencia-proporciones.html">confidence interval for the difference in proportions</a> with your data. Test and interval almost always agree: if the interval does not contain 0, the test is significant. They can disagree in borderline cases, because the test uses the standard error with the pooled proportion and the Wald interval uses each group's own.</p>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Common mistakes</h3></summary>
+            <section><h3>Common mistakes</h3>
             <ul>
                 <li><strong>Using it with paired data</strong>, such as the answers of the same people before and after.</li>
                 <li><strong>Counting units that are not independent</strong>, such as page views instead of users.</li>
@@ -346,7 +346,7 @@
                 <li><strong>Concluding that two groups are equal</strong> because the test is not significant.</li>
                 <li><strong>Applying the z-test with very few successes</strong>; in that case, use Fisher's exact test.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -360,7 +360,7 @@
                 <li><a href="ab-testing-z-test.html">Z-test for A/B testing</a></li>
               </ul>
             </section>
-            <details class="fold fold-sub"><summary><h3>Frequently asked questions</h3></summary>
+            <section class="theory-subsection"><h3>Frequently asked questions</h3>
             <ul>
                 <li><strong>What does it test?</strong> Whether the proportion of successes is the same in two independent groups (H₀: p₁ = p₂), against the alternative that they differ or that one is greater than the other.</li>
                 <li><strong>Why is the pooled proportion used?</strong> Because, if H₀ is true, both groups share the same proportion, and the best estimate of that common proportion combines the data from both.</li>
@@ -372,7 +372,7 @@
                 <li><strong>What sample size do I need?</strong> It depends on the expected proportions, the difference you want to detect and the desired power. Work it out with the sample size calculator for two proportions.</li>
             </ul>
             <p class="external-ref">Reference: <a href="https://en.wikipedia.org/wiki/Two-proportion_Z-test" target="_blank" rel="noopener noreferrer">Two-proportion Z-test</a> — Wikipedia</p>
-            </details>
+            </section>
         </section>
 
     </main>

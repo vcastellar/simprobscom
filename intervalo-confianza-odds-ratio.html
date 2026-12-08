@@ -255,18 +255,18 @@
             <p>El método de Woolf construye el intervalo en la escala logarítmica porque la distribución muestral de \(\widehat{OR}\) es asimétrica y solo toma valores positivos. Al transformar con logaritmos, \(\log(\widehat{OR})\) puede aproximarse mejor por una distribución normal cuando los recuentos son suficientemente grandes.</p>
             <p>El primer paso es calcular la estimación puntual \(\widehat{OR} = ad/(bc)\) y su logaritmo. Después se estima el error estándar de \(\log(\widehat{OR})\) sumando la contribución de incertidumbre de las cuatro celdas:</p>
             <p class="formula-line">\( SE\left[\log(\widehat{OR})\right] = \sqrt{\dfrac{1}{a}+\dfrac{1}{b}+\dfrac{1}{c}+\dfrac{1}{d}} \)</p>
-            <details class="fold fold-sub"><summary><h3>Desarrollo y detalles adicionales</h3></summary>
+            <section class="theory-subsection"><h3>Desarrollo y detalles adicionales</h3>
             <p>Con ese error estándar, el intervalo bilateral en escala logarítmica es:</p>
             <p class="formula-line">\( \log(\widehat{OR}) \pm z_{\alpha/2}\cdot SE\left[\log(\widehat{OR})\right] \)</p>
             <p>Por último, se aplica la exponencial a ambos límites para volver a la escala original de la odds ratio. Este paso es importante: el intervalo final no queda centrado de forma simétrica alrededor de la OR, sino que es simétrico en la escala \(\log(OR)\). Por eso los límites inferior y superior suelen estar a distancias diferentes de la estimación puntual cuando se miran en la escala original.</p>
             <p>El método funciona mejor si las cuatro celdas tienen recuentos moderados. Si hay celdas pequeñas, el error estándar aumenta y el intervalo se ensancha; si una celda vale 0, se necesita una corrección como Haldane-Anscombe para evitar divisiones por cero.</p>
-            </details>
+            </section>
 
-            <details class="fold fold-sub"><summary><h3>Corrección de Haldane-Anscombe</h3></summary>
+            <section class="theory-subsection"><h3>Corrección de Haldane-Anscombe</h3>
             <p>Si alguna celda es 0, la OR o el error estándar no pueden calcularse directamente porque aparecen divisiones por cero y logaritmos indefinidos. La corrección de Haldane-Anscombe suma 0,5 a las cuatro celdas antes de calcular el intervalo.</p>
-            </details>
+            </section>
 
-            <details class="fold fold-sub"><summary><h3>Ejemplo resuelto</h3></summary>
+            <section class="theory-subsection"><h3>Ejemplo resuelto</h3>
             <p>Con a = 35, b = 65, c = 20 y d = 80, la odds ratio estimada es:</p>
             <p class="formula-line">\( \widehat{OR} = \dfrac{35\cdot80}{65\cdot20} \approx 2{,}154 \)</p>
             <p>Para un 95 % de confianza, \(C=0{,}95\), \(\alpha=0{,}05\), \(\alpha/2=0{,}025\) y el valor crítico es \(z_{0{,}025} \approx 1{,}960\). El error estándar en escala logarítmica es:</p>
@@ -276,22 +276,22 @@
             <p>Finalmente se aplica la exponencial a ambos límites:</p>
             <p class="formula-line">\( IC_{95\%}(OR) = [e^{0{,}128},\;e^{1{,}407}] \approx [1{,}136,\;4{,}083] \)</p>
             <p>El intervalo completo queda por encima de 1, por lo que en este ejemplo las odds del evento son significativamente mayores en el grupo expuesto al 95 % de confianza.</p>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Supuestos para el IC de odds ratio</h3></summary>
+            <section><h3>Supuestos para el IC de odds ratio</h3>
             <ul>
                 <li>La tabla 2x2 debe representar recuentos independientes de exposición y evento, o casos y controles correctamente clasificados.</li>
                 <li>Las observaciones deben ser independientes dentro de cada celda; si hay datos emparejados, se necesitan métodos específicos para pares.</li>
                 <li>El método de Woolf usa una aproximación normal para \(\log(OR)\), por lo que funciona mejor con recuentos moderados en las cuatro celdas.</li>
                 <li>Si alguna celda vale 0, aplica la corrección de Haldane-Anscombe y considera interpretar el resultado como aproximado.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>¿En qué se diferencia del IC para ratio de proporciones?</h3></summary>
+            <section><h3>¿En qué se diferencia del IC para ratio de proporciones?</h3>
             <p>Aunque esta calculadora y la de <a href="intervalo-confianza-ratio-proporciones.html">IC para ratio de proporciones</a> usan una escala logarítmica y comparan el intervalo con el valor nulo 1, estiman medidas distintas.</p>
             <div class="content-table-wrap">
                 <table class="content-table">
@@ -321,20 +321,20 @@
             </div>
             <p>Con los mismos datos del ejemplo (35 eventos y 65 no eventos en expuestos; 20 eventos y 80 no eventos en no expuestos), el riesgo relativo sería \(RR=(35/100)/(20/100)=1{,}75\), mientras que la odds ratio es \(OR=(35/65)/(20/80)\approx2{,}154\). La OR es mayor porque compara odds, no probabilidades.</p>
             <p>La diferencia es pequeña cuando el evento es raro, porque entonces odds y probabilidad son parecidas. Cuando el evento es frecuente, la OR puede alejarse bastante del RR y no conviene interpretarla como si fuera un riesgo relativo.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
             <h3>Cómo interpretar el resultado</h3>
             <p>El intervalo \([L, U]\) es el rango plausible de la odds ratio poblacional \(OR\) dado el nivel de confianza elegido. El valor nulo para una OR es 1, que indica ausencia de asociación entre la exposición y el evento. En términos frecuentistas: si repitieras el estudio muchas veces y construyeras el IC con el mismo procedimiento, una proporción \(C\) de esos intervalos contendría la verdadera OR. El intervalo se construye y se presenta simétricamente en escala logarítmica pero, al transformar de vuelta con la exponencial, los límites no están equidistantes de la estimación puntual en la escala original: la OR siempre es positiva y su distribución muestral es asimétrica.</p>
             <p>La lectura del resultado sigue tres casos directos. Si \(1 \in [L, U]\), los datos son compatibles con ausencia de asociación al nivel de confianza elegido; equivalentemente, el contraste bilateral \(H_0\!: OR = 1\) no se rechazaría al nivel \(\alpha = 1 - C\). Si \(L > 1\) (el intervalo completo está por encima de 1), las odds del evento son significativamente mayores en el grupo expuesto. Si \(U < 1\) (el intervalo completo está por debajo de 1), las odds son significativamente menores. En el gráfico se representa la distribución normal aproximada de \(\log(OR)\): la región verde es la zona de confianza y las colas rojas delimitan los valores críticos \(\pm z_{\alpha/2}\) en escala logarítmica.</p>
-            <details class="fold fold-sub"><summary><h3>Desarrollo y detalles adicionales</h3></summary>
+            <section class="theory-subsection"><h3>Desarrollo y detalles adicionales</h3>
             <ul>
                 <li><strong>Magnitud del efecto:</strong> una OR = 2,15 significa que las odds observadas del evento en expuestos son 2,15 veces las odds en no expuestos. Cuanto más se aleja la OR de 1, mayor es la asociación estimada; el IC comunica la incertidumbre alrededor de esa estimación.</li>
                 <li><strong>No confundir OR con riesgo relativo:</strong> la OR no es un riesgo relativo. Solo cuando el evento es raro (\(p &lt; 0{,}1\)) se aproximan. Con eventos frecuentes, la OR puede ser bastante más extrema que el RR y no debe interpretarse como si fuera un cociente de probabilidades.</li>
                 <li><strong>Amplitud y recuentos:</strong> celdas con recuentos pequeños producen intervalos muy anchos porque el error estándar de \(\log(OR)\) crece al sumar los recíprocos \(1/a + 1/b + 1/c + 1/d\). Si alguna celda es menor que 5, interpreta el resultado con cautela.</li>
             </ul>
-            </details>
+            </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -347,13 +347,13 @@
                     <li><a href="tamano-muestral-odds-ratio.html">Tamaño muestral para odds ratio</a></li>
                 </ul>
             </section>
-            <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+            <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
             <ul>
                 <li><strong>¿Qué valor indica ausencia de efecto?</strong> En una odds ratio, el valor nulo es 1.</li>
                 <li><strong>¿Se interpreta como riesgo relativo?</strong> No exactamente. La OR compara odds, no probabilidades; solo se aproxima al riesgo relativo cuando el evento es poco frecuente.</li>
                 <li><strong>¿Qué pasa con recuentos muy pequeños?</strong> El método normal sobre \(\log(OR)\) puede ser impreciso; conviene interpretar el resultado con cautela y considerar métodos exactos.</li>
             </ul>
-            </details>
+            </section>
             <h3>Referencias usadas</h3>
             <ul>
                 <li>Woolf, B. (1955). <em>On estimating the relation between blood group and disease</em>, Annals of Human Genetics, 19, 251–253.</li>

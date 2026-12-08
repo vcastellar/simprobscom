@@ -998,8 +998,7 @@ html.dark-mode .ss-pair-link {
     font-size: 0.88rem;
 }
 
-.ci-res-details summary {
-    cursor: pointer;
+.ci-res-details-title {
     font-weight: 600;
     color: #4338ca;
 }
@@ -1050,7 +1049,7 @@ html.dark-mode .ci-res-details dd {
 html.dark-mode .ci-res-width,
 html.dark-mode .ci-res-sec,
 html.dark-mode .ci-res-info,
-html.dark-mode .ci-res-details summary {
+html.dark-mode .ci-res-details-title {
     color: #c7d2fe;
 }
 
@@ -2939,13 +2938,11 @@ html.dark-mode .faq-item {
     border-color: rgba(255, 255, 255, 0.08);
 }
 
-html.dark-mode .faq-item h3,
-html.dark-mode details.faq-item summary {
+html.dark-mode .faq-item h3 {
     color: #e2e8f0;
 }
 
-html.dark-mode .faq-item p,
-html.dark-mode details.faq-item p {
+html.dark-mode .faq-item p {
     color: #94a3b8;
 }
 
@@ -3614,57 +3611,22 @@ html.dark-mode .fam-ab     { --fam-color: #5eead4; --fam-tint: rgba(94, 234, 212
     margin: 0;
 }
 
-.home-faq details.faq-item {
+.home-faq .faq-item {
     padding: 0;
     border: 1px solid var(--surface-border);
     border-radius: 14px;
     background: var(--surface);
 }
 
-.home-faq details.faq-item summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+.home-faq .faq-item h3 {
+    margin: 0;
     padding: 15px 18px;
-    cursor: pointer;
-    list-style: none;
     font-size: 1rem;
     font-weight: 700;
     color: var(--text-main);
 }
 
-.home-faq details.faq-item summary::-webkit-details-marker {
-    display: none;
-}
-
-.home-faq details.faq-item summary::after {
-    content: "+";
-    flex: 0 0 auto;
-    width: 24px;
-    height: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    background: rgba(37, 99, 235, 0.08);
-    color: var(--accent);
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1;
-}
-
-.home-faq details.faq-item[open] summary::after {
-    content: "\2212";
-}
-
-.home-faq details.faq-item summary:focus-visible {
-    outline: none;
-    box-shadow: inset 0 0 0 2px var(--ring);
-    border-radius: 14px;
-}
-
-.home-faq details.faq-item p {
+.home-faq .faq-item p {
     margin: 0;
     padding: 0 18px 16px;
     color: #475569;
@@ -3751,17 +3713,12 @@ html.dark-mode .family-examples a:focus-visible {
     color: var(--fam-color);
 }
 
-html.dark-mode .home-faq details.faq-item {
+html.dark-mode .home-faq .faq-item {
     background: #1e293b;
     border-color: rgba(255, 255, 255, 0.08);
 }
 
-html.dark-mode .home-faq details.faq-item summary::after {
-    background: rgba(59, 130, 246, 0.15);
-    color: #93c5fd;
-}
-
-html.dark-mode .home-faq details.faq-item p {
+html.dark-mode .home-faq .faq-item p {
     color: #94a3b8;
 }
 
@@ -4194,38 +4151,8 @@ html.dark-mode .hub-main .tools-grid a:focus-visible {
     }
 }
 
-/* ── Teoría plegada ──────────────────────────────────────────────────────
-   Las secciones y apartados de teoría, a partir del segundo, se muestran
-   cerrados (<details class="fold">) con su título visible. */
-details.fold > summary {
-    list-style: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-radius: 8px;
+.theory-subsection {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
 }
-details.fold > summary::-webkit-details-marker { display: none; }
-details.fold > summary > h2,
-details.fold > summary > h3 { margin: 0; flex: 1; }
-details.fold > summary::after {
-    content: "";
-    flex: none;
-    width: 9px;
-    height: 9px;
-    margin: 0 6px 4px 0;
-    border-right: 2px solid #64748b;
-    border-bottom: 2px solid #64748b;
-    transform: rotate(45deg);
-    transition: transform 0.15s ease;
-}
-details.fold[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
-details.fold[open] > summary { margin-bottom: 12px; }
-details.fold > summary:hover > h2,
-details.fold > summary:hover > h3 { color: #4f46e5; }
-details.fold > summary:focus-visible { outline: 2px solid #4f46e5; outline-offset: 4px; }
-details.fold-sub { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, 0.25); }
-html.dark-mode details.fold > summary::after { border-color: #94a3b8; }
-html.dark-mode details.fold > summary:hover > h2,
-html.dark-mode details.fold > summary:hover > h3 { color: #a5b4fc; }
-@media print { details.fold > summary::after { display: none; } }

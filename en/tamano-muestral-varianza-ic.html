@@ -206,41 +206,41 @@
             </ul>
             <h3>Interpreting the U/L ratio</h3>
             <p>A ratio \(R = 2.5\) means the upper limit of the CI can be up to 2.5 times larger than the lower limit. For example, if \(s^2 = 4.0\), the CI could go from 2.5 to 6.25 (a variability of 2.5 to 1 between the extremes). The smaller \(R\) is, the narrower and more informative the CI, but the more observations are needed.</p>
-            <details class="fold fold-sub"><summary><h3>Quick setup</h3></summary>
+            <section class="theory-subsection"><h3>Quick setup</h3>
             <ul>
                 <li><strong>Ratio R:</strong> R between 2 and 4 is common in quality control and process studies. R very close to 1 requires prohibitively large samples.</li>
                 <li><strong>Confidence level:</strong> 95% is the standard. With 99% the required n is significantly larger for the same R.</li>
                 <li><strong>Normality:</strong> make sure the data are compatible with normality; the chi-square CI is very sensitive to this assumption.</li>
                 <li><strong>Expected losses:</strong> divide n by (1 − dropout rate) to get the number of subjects to recruit.</li>
             </ul>
-            </details>
-            <details class="fold fold-sub"><summary><h3>Worked example</h3></summary>
+            </section>
+            <section class="theory-subsection"><h3>Worked example</h3>
             <p>A metrology laboratory wants to estimate the variance of a measurement instrument's error to validate its calibration. It is established that the 95% CI must have a U/L ratio no greater than \(R = 2.5\) (the upper limit cannot be more than 2.5 times the lower limit).</p>
             <p>The calculator searches for the smallest \(n\) such that \(\chi^2_{0.975,\,n-1} / \chi^2_{0.025,\,n-1} \leq 2.5\). For \(n = 39\) (df = 38): \(\chi^2_{0.975,38} \approx 56.90\) and \(\chi^2_{0.025,38} \approx 22.88\), ratio \(\approx 2.49 \leq 2.5\). For \(n = 38\): ratio \(\approx 2.52 > 2.5\). Result: <strong>\(n = 39\) observations</strong>.</p>
             <p>With those 39 measurements, if \(s = 0.12\) mm (variance \(s^2 = 0.0144\) mm²), the 95% CI would be approximately... more precisely, using the exact quantiles: \([(38 \times 0.0144)/56.90,\; (38 \times 0.0144)/22.88] = [0.0096,\; 0.0239]\) mm². The actual U/L ratio is \(0.0239/0.0096 \approx 2.49\).</p>
             <p><strong>Sensitivity analysis:</strong> if the laboratory accepts \(R = 3\) (the upper limit can triple the lower limit), the sample shrinks to \(n = 28\). With \(R = 2\) the sample rises to \(n = 66\). The choice of \(R\) has a very large impact on the required n.</p>
-            </details>
-            <details class="fold fold-sub"><summary><h3>Model assumptions</h3></summary>
+            </section>
+            <section class="theory-subsection"><h3>Model assumptions</h3>
             <ul>
                 <li>The variable of interest follows a normal distribution. The chi-square CI for the variance is very sensitive to non-normality, more so than any CI for the mean.</li>
                 <li>Observations are independent of each other.</li>
                 <li>The target U/L ratio must be greater than 1; the iterative search starts at \(n = 2\).</li>
             </ul>
-            </details>
-            <details class="fold fold-sub"><summary><h3>Common uses</h3></summary>
+            </section>
+            <section class="theory-subsection"><h3>Common uses</h3>
             <ul>
                 <li>Statistical process control (SPC): estimating the process variance for control charts.</li>
                 <li>Validation of measurement instruments and reproducibility studies.</li>
                 <li>Design of experiments where variability is the main variable of interest.</li>
                 <li>Auditing of production processes where dispersion needs to be characterized.</li>
             </ul>
-            </details>
+            </section>
             <h3>How to interpret the result</h3>
                 <p>The value \(n\) <strong>guarantees that the confidence interval</strong> for \(\sigma^2\) based on the chi-square distribution will have a ratio between the upper and lower limits no greater than the specified value \(R\), at the chosen confidence level. This ensures relative precision: the upper limit of the CI will not exceed \(R\) times the lower limit. Always round up. If you expect losses or exclusions during data collection, divide \(n\) by \((1 - \text{dropout rate})\); with a 10% dropout rate, recruit \(\lceil n / 0.90 \rceil\) units.</p>
                 <p>The most critical and delicate assumption of this method is the <strong>normality of the data</strong>: the chi-square CI for \(\sigma^2\) is very sensitive to deviations from normality, much more so than the CI for the mean. With skewed or heavy-tailed distributions, the actual CI can have coverage well below the nominal level (e.g., a 95% CI may cover the true \(\sigma^2\) only 85% of the time). Before applying this result, check normality with the <a href="shapiro-wilk-normalidad.html">Shapiro-Wilk test</a> or with Q-Q plots. Sensitivity to \(R\): requiring a ratio \(R = 2\) (narrow CI) requires many more subjects than \(R = 4\) (wide CI); increasing \(R\) by 50% can cut \(n\) in half.</p>
-            <details class="fold fold-sub"><summary><h3>Development and additional details</h3></summary>
+            <section class="theory-subsection"><h3>Development and additional details</h3>
             <p>If the calculated \(n\) is not feasible, the alternatives are: (1) accept a larger ratio \(R\) (wider CI), (2) reduce the confidence level (e.g., from 99% to 95%), or (3) if the data are not normal, use bootstrap methods to build the CI for \(\sigma^2\) without relying on the chi-square distribution. Once the data are collected, build the actual CI with the <a href="intervalo-confianza-varianza.html">CI calculator for the variance</a>; if you also want to test \(\sigma^2\) against a reference value, use the <a href="tamano-muestral-una-varianza.html">sample size calculator for a one-variance test</a>.</p>
-            </details>
+            </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -260,13 +260,13 @@
                 <li>Montgomery, D. C. (2019). <em>Introduction to Statistical Quality Control</em> (8th ed.). Wiley. — applications in SPC.</li>
                 <li>Wikipedia (en): <a href="https://en.wikipedia.org/wiki/Chi-squared_distribution" target="_blank" rel="noopener">Chi-squared distribution</a> — properties and percentiles.</li>
             </ul>
-            <details class="fold fold-sub"><summary><h3>Frequently asked questions</h3></summary>
+            <section class="theory-subsection"><h3>Frequently asked questions</h3>
             <ul>
                 <li><strong>Why do I need such a large sample for a narrow variance CI?</strong> Because the chi-square distribution converges slowly to symmetry. With few degrees of freedom, the extreme quantiles are far apart, producing very asymmetric and wide CIs.</li>
                 <li><strong>What happens if the data aren't normal?</strong> The chi-square CI can have actual coverage very different from the nominal confidence level. First apply a normality test (<a href="shapiro-wilk-normalidad.html">Shapiro-Wilk</a>) and, if the data aren't normal, consider transformations or bootstrap methods.</li>
                 <li><strong>Can I use this result if I want to estimate σ instead of σ²?</strong> Yes. The CI for σ is obtained by taking the square root of each limit of the σ² CI, and the U/L ratio is the same.</li>
             </ul>
-            </details>
+            </section>
         </section>
     </main>
 

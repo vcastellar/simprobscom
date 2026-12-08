@@ -246,14 +246,14 @@
             <p class="formula-line">\( \dfrac{\hat{p} + \dfrac{z^2}{2n} \pm z\sqrt{\dfrac{\hat{p}(1-\hat{p})}{n} + \dfrac{z^2}{4n^2}}}{1 + \dfrac{z^2}{n}} \)</p>
             <p>Wilson suele recomendarse porque mantiene mejor la cobertura real del nivel de confianza, especialmente con muestras pequeñas o proporciones cercanas a 0 o 1. También maneja correctamente casos extremos como \(x=0\) o \(x=n\), donde Wald puede dar intervalos degenerados o poco informativos.</p>
 
-            <details class="fold fold-sub"><summary><h3>Ejemplo resuelto</h3></summary>
+            <section class="theory-subsection"><h3>Ejemplo resuelto</h3>
             <p>En una encuesta a 200 clientes, 134 declaran estar satisfechos. \(\hat{p} = 134/200 = 0{,}67\). Con 95 % de confianza (\(C=0{,}95\), \(\alpha=0{,}05\), \(z_{0{,}025}=1{,}960\)):</p>
             <p>Con Wald, el error estándar es \(\sqrt{0{,}67\cdot0{,}33/200}\approx0{,}03325\), y el intervalo queda:</p>
             <p class="formula-line">\( 0{,}67 \pm 1{,}960 \cdot 0{,}03325 \approx [0{,}605,\; 0{,}735] \)</p>
             <p>Con Wilson, aplicando la fórmula score al mismo \(x=134\), \(n=200\) y \(z=1{,}960\), se obtiene:</p>
             <p class="formula-line">\( IC_{Wilson} \approx [0{,}602,\;0{,}731] \)</p>
             <p>En este ejemplo ambos métodos son parecidos porque la muestra es grande y la proporción no es extrema. Si hubiéramos observado muy pocos éxitos, muy pocos fracasos o una muestra pequeña, la diferencia sería mayor y Wilson sería la opción más fiable.</p>
-            </details>
+            </section>
         </section>
 
 
@@ -264,7 +264,7 @@
 
             <h4>En qué consiste</h4>
             <p>El intervalo contiene todos los valores de \(p\) para los que el resultado observado, \(x\) éxitos, no es demasiado extremo. Cada extremo se define con una cola de la binomial que vale \(\alpha/2\):</p>
-            <details class="fold fold-sub"><summary><h3>Desarrollo y detalles adicionales</h3></summary>
+            <section class="theory-subsection"><h3>Desarrollo y detalles adicionales</h3>
             <div class="math-block">\[ \begin{aligned} p_L &: \quad P(X \ge x \mid p_L) = \tfrac{\alpha}{2}, \\ p_U &: \quad P(X \le x \mid p_U) = \tfrac{\alpha}{2}. \end{aligned} \]</div>
             <p>Es decir, \(p_L\) es el valor de \(p\) más pequeño con el que obtener \(x\) éxitos o más todavía tiene una probabilidad de \(\alpha/2\), y \(p_U\), el más grande con el que obtener \(x\) o menos la tiene. Si \(x = 0\) se toma \(p_L = 0\), y si \(x = n\), \(p_U = 1\).</p>
             <p>Las dos ecuaciones tienen siempre una única solución: al aumentar \(p\), la probabilidad \(P(X \ge x \mid p)\) crece de forma continua desde 0 hasta 1, y \(P(X \le x \mid p)\) decrece de 1 a 0. Es la misma idea que el intervalo de Wilson, que reúne los valores de \(p\) que un contraste no rechazaría, pero con el contraste binomial exacto en lugar del aproximado.</p>
@@ -310,22 +310,22 @@
                 </table>
             </div>
             <p>Promediando sobre todos los valores de \(p\) con \(n = 20\), Wald cubre un 85 %, Wilson un 95 % y Clopper-Pearson un 98 %. Wilson acierta de media, pero para algunos valores de \(p\) baja hasta cerca del 89 %; Clopper-Pearson nunca baja del 95 %, a cambio de pasarse casi siempre. Puedes verlo con muestras simuladas en el <a href="simulaciones/simulador-intervalos-confianza.html?mode=prop&amp;method=clopper&amp;p=0.05&amp;n=20&amp;conf=0.95">simulador de intervalos de confianza</a>.</p>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Supuestos para el IC de una proporción</h3></summary>
+            <section><h3>Supuestos para el IC de una proporción</h3>
             <ul>
                 <li>Los datos deben proceder de ensayos Bernoulli: cada observación se clasifica como éxito o fracaso.</li>
                 <li>Las observaciones deben ser independientes; si se muestrea sin reemplazo en una población finita, la muestra debería ser pequeña respecto a la población o aplicarse una corrección específica.</li>
                 <li>La probabilidad de éxito debe ser la misma para todas las observaciones dentro del grupo analizado.</li>
                 <li>Para Wald se necesitan suficientes éxitos y fracasos: \(n\hat p\ge 5\) y \(n(1-\hat p)\ge 5\). Wilson es más fiable cuando esta condición es dudosa.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Diferencias entre Wald, Wilson y Clopper-Pearson</h3></summary>
+            <section><h3>Diferencias entre Wald, Wilson y Clopper-Pearson</h3>
             <div class="content-table-wrap">
                 <table class="content-table compare-table">
                     <thead>
@@ -365,11 +365,11 @@
                 </table>
             </div>
             <p>En resumen: Wald es útil como aproximación didáctica y rápida; Wilson es preferible como resultado principal porque respeta mejor la naturaleza binomial de los datos y evita límites imposibles. Clopper-Pearson es la opción prudente: nunca cubre menos de lo prometido, aunque sus intervalos son algo más anchos.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>¿Cuándo usar cada método?</h3></summary>
+            <section><h3>¿Cuándo usar cada método?</h3>
             <ul>
                 <li><strong>Usa Wilson por defecto</strong> si quieres un intervalo robusto para la mayoría de situaciones.</li>
                 <li><strong>Usa Wald</strong> solo como aproximación rápida cuando \(n\) es grande y hay suficientes éxitos y fracasos.</li>
@@ -377,20 +377,20 @@
                 <li><strong>Usa Clopper-Pearson</strong> si necesitas la garantía de que la cobertura real no baje del nivel nominal, aunque el intervalo salga algo más ancho.</li>
                 <li><strong>Compara los métodos</strong> si estás en una zona intermedia: si difieren mucho, interpreta Wald con cautela y prioriza Wilson o Clopper-Pearson.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
             <h3>Cómo interpretar el resultado</h3>
             <p>El intervalo \([L, U]\) es el rango de valores de la proporción poblacional \(p\) compatibles con los datos observados al nivel de confianza elegido. En términos frecuentistas: si repitieras el muestreo muchas veces y construyeras el IC con el mismo método, una proporción \(C\) de esos intervalos contendría el verdadero valor de \(p\). La amplitud depende del tamaño muestral \(n\) y de la propia proporción estimada \(\hat{p}\): la variabilidad es máxima cuando \(\hat{p} = 0{,}5\) y decrece al alejarse de ese valor. En el gráfico, la región verde bajo la curva normal estándar es la zona de confianza y las colas rojas (área \(\alpha/2\) cada una) delimitan los valores críticos \(\pm z_{\alpha/2}\).</p>
             <p>Para reducir la amplitud del intervalo a la mitad manteniendo el mismo nivel de confianza, necesitas cuadruplicar el tamaño muestral, ya que el margen de error es proporcional a \(1/\sqrt{n}\). Aumentar la confianza del 95 % al 99 % amplía el intervalo porque \(z_{0{,}005} = 2{,}576 > z_{0{,}025} = 1{,}960\); es decir, exigir más certeza tiene el coste de una estimación menos precisa.</p>
-            <details class="fold fold-sub"><summary><h3>Desarrollo y detalles adicionales</h3></summary>
+            <section class="theory-subsection"><h3>Desarrollo y detalles adicionales</h3>
             <ul>
                 <li><strong>Wald vs. Wilson:</strong> cuando la condición \(n\hat{p} \geq 5\) y \(n(1-\hat{p}) \geq 5\) se cumple en ambos extremos, los dos métodos suelen dar resultados muy parecidos. Si la proporción es extrema o la muestra es pequeña, Wilson es más fiable porque el centro del intervalo se desplaza ligeramente hacia valores menos extremos y los límites siempre permanecen en \([0, 1]\).</li>
                 <li><strong>Conexión con el contraste:</strong> si un valor de referencia \(p_0\) queda fuera del intervalo, los datos rechazarían \(H_0\!: p = p_0\) al nivel \(\alpha = 1 - C\) en el contraste bilateral equivalente. Si \(p_0\) queda dentro, no hay evidencia suficiente para rechazarlo.</li>
                 <li><strong>Relevancia práctica:</strong> un IC muy estrecho indica alta precisión, pero recuerda que la precisión estadística y la relevancia práctica son conceptos distintos. Un intervalo del 67 % al 68 % es muy preciso pero podría ser irrelevante en contextos donde solo importa superar el 70 %.</li>
             </ul>
-            </details>
+            </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -403,14 +403,14 @@
                     <li><a href="binomial.html">Distribución Binomial</a></li>
                 </ul>
             </section>
-            <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+            <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
             <ul>
                 <li><strong>¿Puedo introducir p̂ directamente en lugar de x?</strong> Introduce x = p̂ × n redondeado al entero más cercano; el resultado será equivalente.</li>
                 <li><strong>¿Qué pasa si x = 0 o x = n?</strong> Wald da un intervalo de anchura cero, lo cual no es útil. Wilson y Clopper-Pearson manejan estos casos correctamente; por ejemplo, con 0 éxitos en 20, al 95 %, Clopper-Pearson da [0; 0,168].</li>
                 <li><strong>¿Cuándo se cumple la condición de normalidad?</strong> Cuando n·p̂ ≥ 5 y n·(1−p̂) ≥ 5. La calculadora te avisa si no se cumple.</li>
             </ul>
             <p class="external-ref">Referencia: <a href="https://es.wikipedia.org/wiki/Intervalo_de_confianza" target="_blank" rel="noopener noreferrer">Intervalo de confianza para una proporción</a> — Wikipedia. Clopper, C. J. y Pearson, E. S. (1934). <a href="https://doi.org/10.1093/biomet/26.4.404" target="_blank" rel="noopener noreferrer">The use of confidence or fiducial limits illustrated in the case of the binomial</a>. <em>Biometrika</em>, 26(4), 404–413. Brown, L. D., Cai, T. T. y DasGupta, A. (2001). <a href="https://doi.org/10.1214/ss/1009213286" target="_blank" rel="noopener noreferrer">Interval estimation for a binomial proportion</a>. <em>Statistical Science</em>, 16(2), 101–133.</p>
-            </details>
+            </section>
         </section>
     </main>
 

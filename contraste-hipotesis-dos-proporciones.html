@@ -262,7 +262,7 @@
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Cómo se hace el contraste, paso a paso</h3></summary>
+            <section><h3>Cómo se hace el contraste, paso a paso</h3>
             <ol>
                 <li><strong>Define qué grupo es el 1 y cuál el 2</strong>, y qué cuenta como éxito. La diferencia se calcula siempre como grupo 1 − grupo 2.</li>
                 <li><strong>Plantea las hipótesis y fija \(\alpha\)</strong>, normalmente 0,05.</li>
@@ -278,11 +278,11 @@
                 <li>No rechazar \(H_0\) no demuestra que las proporciones sean iguales.</li>
             </ul>
             <p>Con una cola, la dirección se fija antes de ver los datos: la cola derecha contrasta que la proporción del grupo 1 es mayor que la del grupo 2. En los tests A/B suele recomendarse el bilateral, porque un cambio también puede empeorar los resultados.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Diferencia, riesgo relativo y odds ratio</h3></summary>
+            <section><h3>Diferencia, riesgo relativo y odds ratio</h3>
             <p>Hay tres formas habituales de expresar cuánto difieren dos proporciones, y conviene no confundirlas:</p>
             <div class="content-table-wrap">
                 <table class="content-table">
@@ -297,21 +297,21 @@
                 </table>
             </div>
             <p>La diferencia absoluta es la más útil para decidir: un aumento del 50 % suena espectacular, pero puede ser pasar del 2 % al 3 %. El riesgo relativo es intuitivo para comunicar, y el <a href="contraste-hipotesis-odds-ratio.html">odds ratio</a> es la medida natural en los estudios de casos y controles y en la regresión logística. Las tres son 0 o 1 a la vez, así que el contraste de igualdad es el mismo; lo que cambia es cómo se cuenta el tamaño del efecto.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Supuestos del contraste</h3></summary>
+            <section><h3>Supuestos del contraste</h3>
             <ul>
                 <li><strong>Dos grupos independientes</strong>: cada individuo está en un solo grupo. Si son los mismos individuos en dos momentos o condiciones, usa el <a href="contraste-hipotesis-proporciones-apareadas.html">test de McNemar</a>.</li>
                 <li><strong>Observaciones independientes dentro de cada grupo</strong>. En un test A/B, por ejemplo, conviene contar usuarios y no páginas vistas, porque las visitas de un mismo usuario no son independientes.</li>
                 <li><strong>Tamaño suficiente</strong>: como regla práctica, al menos 5 éxitos y 5 fracasos esperados en cada grupo (con la proporción combinada). Si no se cumple, usa el <a href="test-exacto-fisher.html">test exacto de Fisher</a>; la calculadora te avisa y enlaza con él ya rellenado.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Ejemplo resuelto 1: un tratamiento frente a otro</h3></summary>
+            <section><h3>Ejemplo resuelto 1: un tratamiento frente a otro</h3>
             <p>Con el tratamiento nuevo mejoran 62 de 120 pacientes (\(\hat{p}_1 = 0{,}517\)); con el estándar, 48 de 130 (\(\hat{p}_2 = 0{,}369\)). Se contrasta \(H_0\colon p_1 = p_2\) frente a \(H_1\colon p_1 \neq p_2\) con \(\alpha = 0{,}05\).</p>
             <p>La proporción combinada es \(\hat{p} = 110/250 = 0{,}44\), y el error estándar bajo \(H_0\):</p>
             <p class="formula-line">\( SE = \sqrt{0{,}44 \times 0{,}56 \left(\dfrac{1}{120} + \dfrac{1}{130}\right)} \approx 0{,}0628 \)</p>
@@ -324,7 +324,7 @@
             <p class="formula-line">\( \hat{p} = \dfrac{900}{20\,000} = 0{,}045, \qquad SE = \sqrt{0{,}045 \times 0{,}955 \times \dfrac{2}{10\,000}} \approx 0{,}00293, \qquad z = \dfrac{0{,}042 - 0{,}048}{0{,}00293} \approx -2{,}05 \)</p>
             <p>El p-valor es \(p \approx 0{,}041\): <strong>se rechaza \(H_0\)</strong>, con la versión B por delante. Fíjate en el tamaño: 0,6 puntos porcentuales. Con 10 000 visitantes por versión, el contraste detecta con un 80 % de probabilidad diferencias de apenas 0,9 puntos, así que diferencias pequeñas salen significativas. Que sea significativa no significa que compense: hay que valorar si 0,6 puntos más de conversión justifican el cambio. Para este tipo de análisis tienes también las calculadoras de <a href="ab-testing/">test A/B</a>.</p>
             <p><strong>En la calculadora:</strong> x₁ = 420, n₁ = 10000, x₂ = 480, n₂ = 10000 y «Bilateral (≠)».</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
@@ -332,16 +332,16 @@
             <p><strong>Rechazar \(H_0\)</strong> (p-valor &lt; α) indica que la diferencia entre las proporciones es demasiado grande para atribuirla al azar si los dos grupos fueran iguales. Para valorar si importa, mira la diferencia en puntos porcentuales y su intervalo de confianza.</p>
             <p><strong>No rechazar \(H_0\)</strong> (p-valor ≥ α) no demuestra que las proporciones sean iguales. Si quieres demostrar precisamente que un tratamiento no es peor que otro, el planteamiento correcto es un <a href="contraste-hipotesis-no-inferioridad.html">contraste de no inferioridad</a>.</p>
             <p>En la calculadora, el resultado muestra la decisión con el p-valor, el estadístico z con las dos proporciones y una frase con la conclusión. En el gráfico, la zona verde es la región de no rechazo, las rojas son las regiones críticas y la línea ámbar marca el estadístico observado. En «Detalles del cálculo» tienes la diferencia en puntos, la proporción combinada, el error estándar, el intervalo de confianza y el riesgo relativo.</p>
-            <details class="fold fold-sub"><summary><h3>Potencia y diferencia mínima detectable</h3></summary>
+            <section class="theory-subsection"><h3>Potencia y diferencia mínima detectable</h3>
             <p>Debajo de la conclusión, la calculadora indica la <strong>diferencia mínima detectable</strong>: la menor diferencia real respecto a la proporción del grupo 2 que, con tus tamaños de grupo, el contraste detectaría con un 80 % de probabilidad. Depende mucho de la proporción de partida y del tamaño: con 120 pacientes por grupo solo se detectan con seguridad diferencias de unos 18 puntos, y con 10 000 por grupo, de menos de un punto. El enlace abre la <a href="tamano-muestral-dos-proporciones.html">calculadora de tamaño muestral para dos proporciones</a> con tus proporciones, tu α, la proporción entre los grupos y el tipo de contraste.</p>
 
             <h3>Relación con el intervalo de confianza</h3>
             <p>El otro enlace abre el <a href="intervalo-confianza-diferencia-proporciones.html">intervalo de confianza para la diferencia de proporciones</a> con tus datos. Contraste e intervalo casi siempre coinciden: si el intervalo no contiene el 0, el contraste es significativo. Pueden discrepar en casos límite, porque el contraste usa el error estándar con la proporción combinada y el intervalo de Wald, el de cada grupo.</p>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Errores frecuentes</h3></summary>
+            <section><h3>Errores frecuentes</h3>
             <ul>
                 <li><strong>Usarlo con datos emparejados</strong>, como las respuestas de las mismas personas antes y después.</li>
                 <li><strong>Contar unidades que no son independientes</strong>, como páginas vistas en lugar de usuarios.</li>
@@ -350,7 +350,7 @@
                 <li><strong>Concluir que dos grupos son iguales</strong> porque el contraste no es significativo.</li>
                 <li><strong>Aplicar el contraste z con muy pocos éxitos</strong>; en ese caso, usa el test exacto de Fisher.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -364,7 +364,7 @@
                 <li><a href="ab-testing-z-test.html">Test Z para A/B testing</a></li>
               </ul>
             </section>
-            <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+            <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
             <ul>
                 <li><strong>¿Qué contrasta?</strong> Si la proporción de éxitos es la misma en dos grupos independientes (H₀: p₁ = p₂), frente a que sean distintas o a que una sea mayor que la otra.</li>
                 <li><strong>¿Por qué se usa la proporción combinada?</strong> Porque, si H₀ es cierta, los dos grupos comparten la misma proporción, y la mejor estimación de esa proporción común junta los datos de ambos.</li>
@@ -376,7 +376,7 @@
                 <li><strong>¿Qué tamaño de muestra necesito?</strong> Depende de las proporciones esperadas, de la diferencia que quieras detectar y de la potencia deseada. Calcúlalo con la calculadora de tamaño muestral para dos proporciones.</li>
             </ul>
             <p class="external-ref">Referencia: <a href="https://en.wikipedia.org/wiki/Two-proportion_Z-test" target="_blank" rel="noopener noreferrer">Two-proportion Z-test</a> — Wikipedia (en inglés)</p>
-            </details>
+            </section>
         </section>
 
     </main>

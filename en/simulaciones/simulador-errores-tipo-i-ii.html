@@ -492,7 +492,7 @@
     </section>
 
     <section class="card content-card">
-      <details class="fold"><summary><h2>Where the formulas for β and power come from</h2></summary>
+      <section><h2>Where the formulas for β and power come from</h2>
       <h3>Starting point: the distribution of the sample mean</h3>
       <p>If the observations have mean μ and standard deviation σ, the mean of n independent observations follows (exactly for normal data, approximately in general, by the <a href="teorema-central-limite.html">central limit theorem</a>) a normal with the same mean and standard deviation σ/√n:</p>
       <div class="math-block">\[ \bar{X} \sim N\!\left(\mu,\ \frac{\sigma^2}{n}\right). \]</div>
@@ -532,11 +532,11 @@
 
       <h3>What this model simplifies</h3>
       <p>The tool treats σ as known. In a real test with unknown σ, Student's t is used and the power is computed with the noncentral t distribution; the result is somewhat lower, especially with small samples (in the example above, 0.848 instead of 0.863). ProbLab's <a href="../contrastes-hipotesis/">hypothesis test</a> and <a href="../tamano-muestral/">sample size</a> calculators use the exact computation in each case. The logic, however, is always the one in this chart: two distributions of the statistic, a boundary and the areas on either side.</p>
-      </details>
+      </section>
     </section>
 
     <section class="card content-card">
-      <details class="fold"><summary><h2>What are type I and type II errors?</h2></summary>
+      <section><h2>What are type I and type II errors?</h2>
       <p>When we run a hypothesis test we make a binary decision: reject the null hypothesis H₀ or fail to reject it. Like any decision based on incomplete information (a sample, not the entire population), this decision can be wrong in two distinct ways, and we call these two ways <strong>type I error</strong> and <strong>type II error</strong>.</p>
 
       <p>A <strong>type I error</strong> occurs when we reject H₀ while it is actually true in the population. The probability of making this error is precisely the <strong>significance level α</strong> that we fix before running the test. If we set α = 0.05, we are accepting that there is a 5% probability of declaring a significant effect when in fact none exists. This error is also called a <em>false positive</em> or <em>false alarm</em>.</p>
@@ -568,11 +568,11 @@
           </tr>
         </tbody>
       </table>
-      </details>
+      </section>
     </section>
 
     <section class="card content-card">
-      <details class="fold"><summary><h2>Statistical power</h2></summary>
+      <section><h2>Statistical power</h2>
       <p><strong>Statistical power</strong> (1 − β) is the probability that a test correctly detects a real effect. It is, in a sense, the "sensitivity" of the test: a high-power test rarely misses effects that truly exist in the population.</p>
 
       <p>In the simulator, power corresponds to the green region under the H₁ curve within the rejection zone. The greater the overlap between the two distributions (H₀ and H₁), the lower the power; the more separated they are, the higher the power. Four factors determine power:</p>
@@ -587,11 +587,11 @@
       <p>In scientific research and clinical trials it is common to set a <strong>minimum target power of 80% (β ≤ 0.20)</strong>. This means we accept up to a 20% probability of missing a real effect when it exists. Some more demanding fields, such as pivotal pharmacology trials, require power of 90% or even higher.</p>
 
       <p>A frequent and problematic practice is the <em>underpowered study</em>: a study with insufficient power that, if it obtains a significant result, probably did so due to chance (the Ioannidis effect, 2005). Underpowered studies that do detect effects also tend to overestimate the effect size, the so-called <em>winner's curse</em>.</p>
-      </details>
+      </section>
     </section>
 
     <section class="card content-card">
-      <details class="fold"><summary><h2>The α vs β trade-off</h2></summary>
+      <section><h2>The α vs β trade-off</h2>
       <p>The tension between the type I error and the type II error is one of the most fundamental problems in statistical inference. With a fixed sample size, it is not possible to minimize both simultaneously: any change in α inevitably affects β in the opposite direction.</p>
 
       <p>To visualize this intuitively: the critical value z<sub>α</sub> is the point that separates the non-rejection region from the rejection region. Lowering α, for example moving from z<sub>0.05</sub> = 1.645 to z<sub>0.01</sub> = 2.326, shifts the decision threshold to the right. This shift means the rejection region captures less area of the distribution under H₁, which increases β and reduces power.</p>
@@ -603,32 +603,32 @@
       <p>In practice, the choice of α depends on context: basic research conventionally uses α = 0.05; exploratory studies may relax it to α = 0.10 to avoid missing potentially interesting findings; applications with high consequences for type I error (medical diagnosis, safety quality control) use much stricter values (α = 0.001 or lower). In any case, the choice should be explicit, justified and set <em>before</em> collecting the data.</p>
 
       <p>When the economic or human consequences of both types of error are quantifiable, statistical decision theory proposes balancing the two errors by weighting their respective costs. If the cost of a false positive is C<sub>I</sub> and the cost of a false negative is C<sub>II</sub>, the optimal decision threshold depends on the ratio C<sub>I</sub>/C<sub>II</sub> and on the prior prevalence of H₁, which connects to the Bayesian approach to inference.</p>
-      </details>
+      </section>
     </section>
 
     <section class="card content-card">
-      <details class="fold fold-sub"><summary><h2>Frequently asked questions</h2></summary>
+      <section class="theory-subsection"><h2>Frequently asked questions</h2>
 
-      <details class="faq-item">
-        <summary>Why not always use α = 0.001 to be safer?</summary>
+      <section class="faq-item">
+        <h3>Why not always use α = 0.001 to be safer?</h3>
         <p>Using a very small α protects against false positives, but it also drastically increases the type II error (β) for a given sample size. If a real effect exists, a very strict α makes the test so demanding that it rarely reaches the rejection region, producing many false negatives. Moreover, in exploratory research, being too strict can lead to discarding true hypotheses before they can be investigated further. The choice of significance level should balance the cost of the two types of error according to the context of the study.</p>
-      </details>
+      </section>
 
-      <details class="faq-item">
-        <summary>What is the p-value and how does it relate to α?</summary>
+      <section class="faq-item">
+        <h3>What is the p-value and how does it relate to α?</h3>
         <p>The <strong>p-value</strong> is the probability of obtaining a statistic as extreme as, or more extreme than, the one observed, assuming H₀ is true. It is not the probability that H₀ is true (a very common conceptual mistake). The decision rule is: if p ≤ α, we reject H₀; if p &gt; α, we fail to reject H₀. The significance level α is the pre-set threshold against which we compare the p-value. Therefore, α directly controls the long-run type I error rate: if we apply the rule p ≤ α across many experiments in which H₀ is true, approximately a fraction α of them will produce significant results by chance.</p>
-      </details>
+      </section>
 
-      <details class="faq-item">
-        <summary>How can I increase power without changing α?</summary>
+      <section class="faq-item">
+        <h3>How can I increase power without changing α?</h3>
         <p>The most direct way is to <strong>increase the sample size</strong>. The non-centrality parameter δ = d × √n grows with n, separating the distributions under H₀ and H₁ further apart and reducing their overlap. Other strategies include: (1) <strong>increasing the expected effect size</strong>, designing the study to maximize the difference you want to detect (for example, using higher doses in a clinical trial, if that is ethical and feasible); (2) <strong>reducing the variability</strong> of measurements through a more rigorous protocol, more precise measurements or a more homogeneous experimental design; (3) <strong>using more efficient designs</strong>, such as paired or block designs, which remove variability due to known covariates; and (4) <strong>performing an a priori power analysis</strong> to determine the required n before starting the study.</p>
-      </details>
+      </section>
 
-      <details class="faq-item">
-        <summary>What is Cohen's effect size?</summary>
+      <section class="faq-item">
+        <h3>What is Cohen's effect size?</h3>
         <p><strong>Cohen's d</strong> is the difference between two means expressed in units of standard deviation. Formally, d = (μ₁ − μ₀) / σ, where σ is the common standard deviation of the populations. This standardization allows effects to be compared across studies with different measurement scales. Jacob Cohen (1988) proposed the thresholds d = 0.2 (small effect), d = 0.5 (medium effect) and d = 0.8 (large effect). However, these thresholds are only a guide and should not be applied mechanically: an effect of d = 0.2 can be highly relevant in preventive medicine (if it affects millions of people) and irrelevant in experimental psychology. Effect size should always be interpreted in the substantive context of the research.</p>
-      </details>
-      </details>
+      </section>
+      </section>
     </section>
 
     <section class="card content-card">

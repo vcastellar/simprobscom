@@ -159,8 +159,6 @@
     }
 
     function render(el, o) {
-        const prev = el.querySelector('details.ci-res-details');
-        const wasOpen = !!(prev && prev.open);
         let h = '<div class="ci-res">';
         h += '<div class="ci-res-label">' + esc(o.label) + '</div>';
         h += '<div class="ci-res-main"><span class="ci-res-int">' + esc(o.decision) + '</span> <span class="ci-res-width">' +
@@ -168,9 +166,9 @@
         (o.sec || []).forEach((s) => { h += '<div class="ci-res-sec">' + esc(s) + '</div>'; });
         h += '<div class="ci-res-note ' + (o.ok ? 'ci-res-ok' : 'ci-res-info') + '">' + esc(o.verdict) + '</div>';
         (o.notes || []).forEach((n) => { h += '<div class="ci-res-note ci-res-info">' + n + '</div>'; });
-        h += '<details class="ci-res-details"' + (wasOpen ? ' open' : '') + '><summary>' + (EN ? 'Calculation details' : 'Detalles del cálculo') + '</summary><dl>';
+        h += '<div class="ci-res-details"><div class="ci-res-details-title">' + (EN ? 'Calculation details' : 'Detalles del cálculo') + '</div><dl>';
         (o.rows || []).forEach(([k, v]) => { h += '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>'; });
-        h += '</dl>' + (o.extraHtml || '') + '</details></div>';
+        h += '</dl>' + (o.extraHtml || '') + '</div></div>';
         el.innerHTML = h;
     }
 

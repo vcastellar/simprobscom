@@ -214,19 +214,19 @@
       <p>En el modelo bayesiano conjugado para proporciones, la prior es una distribución Beta y la likelihood es binomial. La posterior resultante es también una Beta, lo que permite obtener de forma analítica las distribuciones posteriores y sus intervalos de credibilidad. La probabilidad P(B &gt; A), en cambio, se estima por Monte Carlo y tiene un pequeño error de simulación.</p>
       <p class="formula-line">\( p_A \sim \text{Beta}(\alpha_0, \beta_0) \xrightarrow{\text{datos}} p_A \mid \text{datos} \sim \text{Beta}(\alpha_0 + x_A,\; \beta_0 + n_A - x_A) \)</p>
       <p class="formula-line">\( p_B \sim \text{Beta}(\alpha_0, \beta_0) \xrightarrow{\text{datos}} p_B \mid \text{datos} \sim \text{Beta}(\alpha_0 + x_B,\; \beta_0 + n_B - x_B) \)</p>
-      <details class="fold fold-sub"><summary><h3>Elección de la prior</h3></summary>
+      <section class="theory-subsection"><h3>Elección de la prior</h3>
       <p>La prior Beta(1, 1) es uniforme: expresa ignorancia total sobre la tasa de conversión. Una prior Beta(α₀, β₀) con α₀ + β₀ grande equivale a tener datos históricos previos. La calculadora permite personalizarla.</p>
-            </details>
-      <details class="fold fold-sub"><summary><h3>P(B &gt; A) mediante Monte Carlo</h3></summary>
+            </section>
+      <section class="theory-subsection"><h3>P(B &gt; A) mediante Monte Carlo</h3>
       <p>La probabilidad de que la tasa de conversión de B supere a la de A se estima muestreando de ambas posteriores:</p>
       <p class="formula-line">\( P(p_B > p_A) \approx \frac{1}{N}\sum_{i=1}^{N} \mathbf{1}\!\left[p_B^{(i)} > p_A^{(i)}\right], \quad p_A^{(i)}, p_B^{(i)} \sim \text{posteriores} \)</p>
-            </details>
+            </section>
     </section>
 
 
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Ejemplo resuelto</h3></summary>
+            <section><h3>Ejemplo resuelto</h3>
             <p>Un equipo de producto quiere mejorar la tasa de registro en la página de inicio de una aplicación SaaS. La versión actual (A) tiene una tasa de conversión conocida de aproximadamente el 8 %. La variante B incorpora un nuevo titular y un botón de llamada a la acción más prominente. Se adopta una prior no informativa Beta(1, 1) para ambas variantes, que expresa ignorancia total sobre la tasa real antes de observar datos.</p>
             <p>Tras 14 días de experimento se recogen los siguientes datos: el grupo A recibe <strong>1 200 visitantes</strong> y registra <strong>94 conversiones</strong>; el grupo B recibe <strong>1 200 visitantes</strong> y registra <strong>113 conversiones</strong>.</p>
             <p>La actualización bayesiana es inmediata gracias a la conjugación Beta-Binomial. La distribución posterior de cada tasa es:</p>
@@ -236,18 +236,18 @@
             <p class="formula-line">\( P(p_B > p_A) \approx 0{,}916 \)</p>
             <p>Con 30 000 muestras, el error estándar de Monte Carlo de esta estimación es \( \sqrt{0{,}916 \cdot 0{,}084/30\,000} \approx 0{,}002 \), así que el resultado puede variar en el tercer decimal de una ejecución a otra.</p>
             <p>El lift esperado de B sobre A es aproximadamente \( (9{,}5 - 7{,}9)/7{,}9 \approx +20\,\% \) en términos relativos. Con una probabilidad posterior del 91,6 % de que la variante B sea mejor, la evidencia favorece a B, pero el equipo <strong>no alcanza</strong> el umbral de decisión habitual del 95 %. Puede prolongar el experimento para reunir más datos o decidir valorando el coste de cada posible error; si finalmente despliega B, la estimación central es de unos 16 registros adicionales por cada 1 000 visitas, con una incertidumbre considerable.</p>
-      </details>
+      </section>
         </section>
 
     <section class="card content-card">
-        <details class="fold"><summary><h3>Ventajas del enfoque bayesiano</h3></summary>
+        <section><h3>Ventajas del enfoque bayesiano</h3>
         <ul>
         <li>P(B &gt; A) es directamente interpretable por stakeholders sin formación estadística.</li>
         <li>No requiere fijar el tamaño muestral a priori; puede actualizarse con datos nuevos (aunque hay que controlar el peeking).</li>
         <li>La prior permite incorporar conocimiento histórico sobre la tasa de conversión base.</li>
         <li>Evita el problema del p-valor: no hay umbral binario de significación.</li>
         </ul>
-      </details>
+      </section>
     </section>
 
 
@@ -255,9 +255,9 @@
       <h3>Cómo interpretar el resultado</h3>
       <p>El resultado central del análisis bayesiano es <strong>P(B &gt; A)</strong>: la probabilidad posterior de que la tasa de conversión de B sea genuinamente superior a la de A, dado lo observado. A diferencia del p-valor frecuentista, esta probabilidad es directamente interpretable: si P(B &gt; A) = 0.97, significa que, con los datos actuales, hay un 97 % de credibilidad en que B supera a A. En la práctica, valores por encima de <strong>0.95</strong> suelen considerarse suficiente evidencia para tomar la decisión de implementar la variante B, aunque el umbral exacto depende del contexto y del coste relativo de los errores posibles.</p>
       <p>Las <strong>distribuciones posteriores</strong> representan el conocimiento actualizado sobre la tasa de conversión de cada variante tras combinar la prior con los datos del experimento. Siguiendo el modelo Beta-Binomial, la posterior de A es \(\text{Beta}(\alpha_0 + x_A,\; \beta_0 + n_A - x_A)\) y la de B es \(\text{Beta}(\alpha_0 + x_B,\; \beta_0 + n_B - x_B)\). La media de cada posterior es la estimación puntual de la tasa real; cuando las dos distribuciones se solapan poco en el gráfico, la diferencia entre variantes es clara; cuando el solapamiento es grande, la incertidumbre es alta y conviene seguir recogiendo datos.</p>
-      <details class="fold fold-sub"><summary><h3>Desarrollo y detalles adicionales</h3></summary>
+      <section class="theory-subsection"><h3>Desarrollo y detalles adicionales</h3>
       <p>El <strong>intervalo de credibilidad</strong> al nivel seleccionado (90 %, 95 % o 99 %) indica el rango de valores de la tasa de conversión que contiene el nivel de credibilidad seleccionado de la masa posterior. A diferencia del intervalo de confianza frecuentista, puede interpretarse directamente: con un nivel del 95 %, "hay un 95 % de probabilidad de que la tasa real de B esté entre estos dos valores" (y de forma análoga para el 90 % o el 99 %). Si los intervalos de A y B no se solapan, la evidencia de diferencia es muy sólida. El <strong>lift esperado</strong> complementa este análisis mostrando la mejora relativa media de B sobre A según las posteriores, un indicador de relevancia práctica más directo que el p-valor.</p>
-      </details>
+      </section>
     </section>
     <section id="seo-support-content" class="card content-card">
       <section class="related-tools">
@@ -269,14 +269,14 @@
           <li><a href="beta.html">Distribución Beta</a></li>
         </ul>
       </section>
-      <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+      <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
       <ul>
         <li><strong>¿Qué prior usar si no tengo datos históricos?</strong> Beta(1, 1), la prior uniforme. Si tienes tasas de conversión históricas, puedes parametrizar la prior como si tuvieras α₀ éxitos y β₀ fracasos previos.</li>
         <li><strong>¿Cuántas muestras Monte Carlo usa la calculadora?</strong> 30 000. El error estándar de la estimación de P(B &gt; A) es aproximadamente √(p(1−p)/30 000): ±0,003 para valores en torno a 0,5 y ±0,001 para valores en torno a 0,97.</li>
         <li><strong>¿Puedo usar esto con tamaños muestrales pequeños?</strong> Sí. El cálculo bayesiano no depende de aproximaciones asintóticas, por lo que sigue siendo válido con muestras pequeñas, donde el test Z puede ser impreciso. A cambio, con pocos datos el resultado depende más de la prior elegida, así que conviene comprobar cómo cambia con priors razonables alternativas.</li>
         <li><strong>¿Cuál es la diferencia entre P(B &gt; A) = 0.97 y p-valor = 0.03?</strong> El p-valor mide la probabilidad de observar datos tan extremos bajo H₀; P(B &gt; A) mide directamente cuánto crees que B supera a A dado lo que has observado. La segunda es más intuitiva.</li>
       </ul>
-      </details>
+      </section>
     </section>
   </main>
 

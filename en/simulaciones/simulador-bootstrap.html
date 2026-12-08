@@ -538,7 +538,7 @@
 
     <!-- Educational section 2 -->
     <section class="card content-card">
-      <details class="fold"><summary><h2>What the simulator does, step by step</h2></summary>
+      <section><h2>What the simulator does, step by step</h2>
       <p>The simulator has an advantage that does not exist with real data: it knows the population the sample comes from. That makes it possible to compare what the bootstrap says, seeing only the sample, with the truth.</p>
       <ol>
         <li><strong>"New sample" draws n observations</strong> from the chosen population distribution. This is the only time the population is used. The original sample chart shows that sample (bars) next to the theoretical density (red line).</li>
@@ -551,11 +551,11 @@
       <p><strong>The two buttons separate two sources of variation.</strong> "Regenerate bootstrap" repeats steps 3 to 6 with the <em>same</em> sample: the results change very little, and that small difference is the Monte Carlo error, which shrinks as B grows. "New sample" changes the sample: now the interval really moves, and no value of B reduces that variation, only a larger n. It is the uncertainty the bootstrap is trying to measure.</p>
       <p><strong>The "Theoretical" column</strong> holds what can only be known by knowing the population: the true value of the parameter and, when a simple formula exists, the theoretical standard error of the statistic (detailed below). If there is none, "—" is shown: these are precisely the cases where the bootstrap is most useful. The "Normal CI" row only appears for the mean and is the classical interval \(\bar{x} \pm z \cdot s/\sqrt{n}\).</p>
       <p><strong>What to check:</strong> whether the bootstrap standard error is close to the theoretical one and whether the interval contains the true parameter. Clicking "New sample" several times, the 95% interval should contain it about 95 times out of 100 (somewhat fewer with small samples, as explained below).</p>
-      </details>
+      </section>
     </section>
 
     <section class="card content-card" aria-labelledby="how-resampling-heading">
-      <details class="fold"><summary><h2 id="how-resampling-heading">How the resampling works</h2></summary>
+      <section><h2 id="how-resampling-heading">How the resampling works</h2>
       <p>The non-parametric bootstrap algorithm follows these steps:</p>
       <ol>
         <li>Take the original sample \(\mathbf{x} = (x_1, \ldots, x_n)\) of size \(n\).</li>
@@ -590,12 +590,12 @@
         extreme percentiles. No number is universally sufficient: it depends on the confidence
         level and on how many decimal places of the interval you want to interpret.
       </p>
-      </details>
+      </section>
     </section>
 
     <!-- Educational section 3 -->
     <section class="card content-card">
-      <details class="fold"><summary><h2>Why it works and where the figures come from</h2></summary>
+      <section><h2>Why it works and where the figures come from</h2>
       <h3>The plug-in principle</h3>
       <p>What you want to know is how much the statistic varies from one sample to another. To see it directly you would have to draw many samples from the population, and there is only one. The bootstrap replaces the unknown population with the best picture available of it, the sample itself, and repeats the experiment there:</p>
       <div class="content-table-wrap">
@@ -646,11 +646,11 @@
         </table>
       </div>
       <p>That is why, with small samples, variants such as BCa or the bootstrap-t are preferred. From n of about 30, the percentile method is a reasonable approximation.</p>
-      </details>
+      </section>
     </section>
 
     <section class="card content-card" aria-labelledby="when-bootstrap-heading">
-      <details class="fold"><summary><h2 id="when-bootstrap-heading">When to use the bootstrap</h2></summary>
+      <section><h2 id="when-bootstrap-heading">When to use the bootstrap</h2>
       <p>
         The bootstrap is especially useful when classical parametric methods aren't directly
         applicable or their assumptions don't hold:
@@ -685,15 +685,15 @@
         information: if the original sample is small and unrepresentative, the bootstrap can only
         redistribute the existing uncertainty.
       </p>
-      </details>
+      </section>
     </section>
 
     <!-- Educational section 4: FAQ -->
     <section class="card content-card" aria-labelledby="faq-heading">
-      <details class="fold fold-sub"><summary><h2 id="faq-heading">Frequently asked questions</h2></summary>
+      <section class="theory-subsection"><h2 id="faq-heading">Frequently asked questions</h2>
 
-      <details class="faq-item">
-        <summary>Does the bootstrap always work?</summary>
+      <section class="faq-item">
+        <h3>Does the bootstrap always work?</h3>
         <p>
           Not always. The non-parametric bootstrap fails when the statistic is sensitive to the extreme values
           of the empirical distribution. A classic example is the maximum of a uniform sample: the bootstrap
@@ -701,10 +701,10 @@
           small sample sizes (\(n \leq 5\)), where the empirical distribution is too discrete to approximate
           the real distribution well. In those cases it's preferable to use Bayesian methods or exact intervals.
         </p>
-      </details>
+      </section>
 
-      <details class="faq-item">
-        <summary>Does the bootstrap work with discrete distributions (binomial, Poisson)?</summary>
+      <section class="faq-item">
+        <h3>Does the bootstrap work with discrete distributions (binomial, Poisson)?</h3>
         <p>
           Yes. The bootstrap is a <strong>non-parametric</strong> method that assumes no particular form
           for the data-generating distribution, so it works equally well with continuous and discrete
@@ -717,10 +717,10 @@
           a small count sample) can concentrate on just a few values, which makes the percentile CI
           "jump".
         </p>
-      </details>
+      </section>
 
-      <details class="faq-item">
-        <summary>What is the BCa method?</summary>
+      <section class="faq-item">
+        <h3>What is the BCa method?</h3>
         <p>
           The <strong>BCa</strong> method (<em>Bias-Corrected and Accelerated</em>), also proposed by Efron,
           corrects two shortcomings of the simple percentile method: the <em>bias</em> of the estimator (the
@@ -731,10 +731,10 @@
           <em>jackknife</em> method. For most practical applications with \(n \geq 30\) BCa and the percentile
           method give similar results.
         </p>
-      </details>
+      </section>
 
-      <details class="faq-item">
-        <summary>How many replicates B do I need?</summary>
+      <section class="faq-item">
+        <h3>How many replicates B do I need?</h3>
         <p>
           To estimate the bootstrap standard error, \(B = 200\text{–}500\) replicates is usually enough.
           To build 95% percentile confidence intervals, \(B \geq 1000\) is recommended.
@@ -743,10 +743,10 @@
           high with large datasets. The variability of the bootstrap CI decreases roughly
           as \(1/\sqrt{B}\), similar to Monte Carlo error.
         </p>
-      </details>
+      </section>
 
-      <details class="faq-item">
-        <summary>What is the difference between the bootstrap and the jackknife?</summary>
+      <section class="faq-item">
+        <h3>What is the difference between the bootstrap and the jackknife?</h3>
         <p>
           The <strong>jackknife</strong> (Quenouille, 1949; popularized by Tukey) is another resampling
           technique that estimates the bias and standard error of an estimator by systematically leaving
@@ -758,8 +758,8 @@
           linearization of the bootstrap and converges to it as
           \(B \to \infty\).
         </p>
-      </details>
-      </details>
+      </section>
+      </section>
     </section>
 
     <!-- Related tools -->

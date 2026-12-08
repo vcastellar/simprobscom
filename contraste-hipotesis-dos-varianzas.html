@@ -279,7 +279,7 @@
             </ul>
             <p>Si los datos de los dos grupos son normales y \(H_0\) es cierta, el estadístico sigue una <strong>distribución F de Snedecor</strong> con \(gl_1\) y \(gl_2\) grados de libertad. El orden importa: los primeros grados de libertad son siempre los de la varianza del numerador.</p>
 
-            <details class="fold fold-sub"><summary><h3>Valores críticos y colas</h3></summary>
+            <section class="theory-subsection"><h3>Valores críticos y colas</h3>
             <p>La distribución F no es simétrica: solo toma valores positivos y tiene una cola larga a la derecha. Por eso, en el contraste bilateral hay dos valores críticos distintos, y el inferior se obtiene a partir de la <a href="tabla-f-snedecor.html">tabla F</a> con la relación</p>
             <p class="formula-line">\( F_{\alpha/2;\ gl_1,\ gl_2} = \dfrac{1}{F_{1-\alpha/2;\ gl_2,\ gl_1}} \)</p>
             <p>Muchos libros evitan ese paso colocando siempre la varianza mayor en el numerador, de modo que \(F \geq 1\) y basta con el valor crítico superior. La calculadora no lo necesita: calcula las dos colas y admite cualquier orden.</p>
@@ -288,7 +288,7 @@
                 <li><strong>Cola derecha</strong>: ¿es mayor la varianza del grupo 1?</li>
                 <li><strong>Cola izquierda</strong>: ¿es menor la varianza del grupo 1?</li>
             </ul>
-            </details>
+            </section>
 
             <h3>Regla de decisión</h3>
             <ul>
@@ -299,7 +299,7 @@
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Supuestos: cuidado con la normalidad</h3></summary>
+            <section><h3>Supuestos: cuidado con la normalidad</h3>
             <ul>
                 <li><strong>Dos muestras independientes</strong>, con observaciones independientes dentro de cada una.</li>
                 <li><strong>Datos normales en los dos grupos.</strong> Es el supuesto crítico.</li>
@@ -309,11 +309,11 @@
 
             <h3>¿Sirve para elegir el contraste de medias?</h3>
             <p>Durante años se enseñó a usar el test F como paso previo al contraste de dos medias: si no se rechazaba la igualdad de varianzas, se usaba la t de Student con varianza común; si se rechazaba, la de Welch. Hoy se desaconseja: ese procedimiento en dos etapas no controla bien el error de tipo I, y el test F, con muestras pequeñas, tiene poca potencia justo cuando haría falta. Lo recomendable es usar directamente el <a href="contraste-hipotesis-dos-medias.html">contraste de Welch</a>, que funciona bien tanto si las varianzas son iguales como si no. El test F debe reservarse para cuando la variabilidad es, en sí misma, la pregunta.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Ejemplo resuelto 1: contraste bilateral</h3></summary>
+            <section><h3>Ejemplo resuelto 1: contraste bilateral</h3>
             <p>Se compara la variabilidad de dos líneas de producción de piezas metálicas. Línea 1: \(s_1^2 = 16\) mm² con \(n_1 = 20\) piezas. Línea 2: \(s_2^2 = 9\) mm² con \(n_2 = 18\) piezas. Se contrasta \(H_0\colon \sigma_1^2 = \sigma_2^2\) frente a \(H_1\colon \sigma_1^2 \neq \sigma_2^2\) con \(\alpha = 0{,}05\).</p>
             <p class="formula-line">\( F = \dfrac{16}{9} \approx 1{,}778, \quad gl_1 = 19, \quad gl_2 = 17 \)</p>
             <p>Los valores críticos son \(F_{0{,}025;\,19,\,17} \approx 0{,}39\) y \(F_{0{,}975;\,19,\,17} \approx 2{,}63\). Como \(0{,}39 < 1{,}778 < 2{,}63\), el estadístico no cae en la región de rechazo; el p-valor es \(p \approx 0{,}238\). <strong>No se rechaza \(H_0\)</strong>.</p>
@@ -325,7 +325,7 @@
             <p class="formula-line">\( F = \dfrac{36}{12} = 3{,}00, \quad gl_1 = gl_2 = 24 \)</p>
             <p>El valor crítico de cola derecha es \(F_{0{,}95;\,24,\,24} \approx 1{,}98\) y el p-valor, \(p \approx 0{,}005\). <strong>Se rechaza \(H_0\)</strong>: hay evidencia de que el instrumento antiguo es menos preciso. Su desviación típica es unas 1,7 veces la del nuevo (\(\sqrt{3} \approx 1{,}73\)), con un intervalo del 95 % para ese cociente de 1,15 a 2,61.</p>
             <p><strong>En la calculadora:</strong> n₁ = 25, n₂ = 25, s₁² = 36, s₂² = 12 y «Cola derecha».</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
@@ -333,7 +333,7 @@
             <p><strong>Rechazar \(H_0\)</strong> (p-valor &lt; α) indica que las dos poblaciones tienen distinta variabilidad, siempre que los datos sean normales. Para valorar cuánto, es más intuitivo el cociente de desviaciones típicas que el de varianzas: un F de 4 significa que una desviación típica es el doble de la otra.</p>
             <p><strong>No rechazar \(H_0\)</strong> no demuestra que las varianzas sean iguales. Con muestras pequeñas, el intervalo de confianza del cociente es muy ancho, como en el ejemplo 1.</p>
             <p>En la calculadora, el resultado muestra la decisión con el p-valor, el estadístico F con sus grados de libertad y una frase con la conclusión. En el gráfico, la zona verde es la región de no rechazo sobre la distribución F, las rojas son las regiones críticas y la línea ámbar marca el estadístico. En «Detalles del cálculo» tienes los valores críticos y los intervalos de confianza para el cociente de varianzas y de desviaciones típicas.</p>
-            <details class="fold fold-sub"><summary><h3>Potencia y razón mínima detectable</h3></summary>
+            <section class="theory-subsection"><h3>Potencia y razón mínima detectable</h3>
             <p>Comparar variabilidades exige muchos más datos que comparar medias. Debajo de la conclusión, la calculadora indica la <strong>razón mínima detectable</strong>: el cociente de desviaciones típicas \(\sigma_1/\sigma_2\) más cercano a 1 que el contraste detectaría con un 80 % de probabilidad con tus tamaños de muestra. El enlace abre la <a href="tamano-muestral-dos-varianzas.html">calculadora de tamaño muestral para dos varianzas</a> con tu α y el tipo de contraste. Como referencia, en un contraste bilateral con \(\alpha = 0{,}05\):</p>
             <div class="content-table-wrap">
                 <table class="content-table">
@@ -347,11 +347,11 @@
                     </tbody>
                 </table>
             </div>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Errores frecuentes</h3></summary>
+            <section><h3>Errores frecuentes</h3>
             <ul>
                 <li><strong>Aplicar el test F a datos no normales</strong>: es su punto débil. Usa Levene si hay dudas.</li>
                 <li><strong>Introducir desviaciones típicas en lugar de varianzas.</strong></li>
@@ -360,7 +360,7 @@
                 <li><strong>Concluir que las varianzas son iguales</strong> porque el contraste no es significativo con muestras pequeñas.</li>
                 <li><strong>Usarlo con datos emparejados</strong>: las dos muestras deben ser independientes.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -374,7 +374,7 @@
                 <li><a href="tabla-f-snedecor.html">Tabla F de Snedecor</a></li>
               </ul>
             </section>
-            <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+            <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
             <ul>
                 <li><strong>¿Qué contrasta el test F de dos varianzas?</strong> Si dos poblaciones independientes tienen la misma varianza, a partir del cociente de las varianzas muestrales.</li>
                 <li><strong>¿Qué varianza va en el numerador?</strong> La del grupo 1. Puedes poner cualquiera; muchos libros ponen la mayor para que F sea mayor que 1 y baste con el valor crítico superior.</li>
@@ -386,7 +386,7 @@
                 <li><strong>¿Cuántos datos necesito?</strong> Bastantes: unos 50 por grupo para detectar que una desviación típica es 1,5 veces la otra, y unos 160 por grupo para un cociente de 1,25.</li>
             </ul>
             <p class="external-ref">Referencia: <a href="https://es.wikipedia.org/wiki/Distribuci%C3%B3n_F" target="_blank" rel="noopener noreferrer">Distribución F de Snedecor</a> — Wikipedia</p>
-            </details>
+            </section>
         </section>
 
     </main>

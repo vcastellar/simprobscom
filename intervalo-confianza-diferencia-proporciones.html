@@ -232,46 +232,46 @@
             <p>Después combina las distancias desde cada proporción observada hasta sus límites Wilson, conservando el signo de la diferencia estimada \(d = \hat{p}_1 - \hat{p}_2\). La combinación no es simplemente \([L_1-U_2, U_1-L_2]\): se suman cuadráticamente las incertidumbres de ambos grupos para construir cada extremo del intervalo:</p>
             <p class="formula-line">\( L = d - \sqrt{(\hat{p}_1-L_1)^2 + (U_2-\hat{p}_2)^2} \)</p>
             <p class="formula-line">\( U = d + \sqrt{(U_1-\hat{p}_1)^2 + (\hat{p}_2-L_2)^2} \)</p>
-            <details class="fold fold-sub"><summary><h3>Desarrollo y detalles adicionales</h3></summary>
+            <section class="theory-subsection"><h3>Desarrollo y detalles adicionales</h3>
             <p>Esta combinación suele mantener mejor la cobertura real del intervalo que Wald, especialmente con muestras pequeñas o proporciones cercanas a 0 o 1. Por eso es una buena opción por defecto para comparar dos porcentajes independientes. En esta página se usa la versión sin corrección de continuidad, que es la forma habitual para una calculadora rápida y reproducible.</p>
-            </details>
+            </section>
 
-            <details class="fold fold-sub"><summary><h3>Ejemplo resuelto</h3></summary>
+            <section class="theory-subsection"><h3>Ejemplo resuelto</h3>
             <p>En el grupo 1 hay 84 éxitos de 120 observaciones y en el grupo 2 hay 57 éxitos de 110 observaciones. \(\hat{p}_1 = 0{,}70\), \(\hat{p}_2 \approx 0{,}518\) y la diferencia estimada es \(0{,}182\). Con 95 % de confianza (\(C=0{,}95\), \(\alpha=0{,}05\), método Wald):</p>
             <p class="formula-line">\( 0{,}182 \pm 1{,}960 \cdot \sqrt{\frac{0{,}70\cdot0{,}30}{120} + \frac{0{,}518\cdot0{,}482}{110}} \approx [0{,}058,\; 0{,}306] \)</p>
-            </details>
+            </section>
         </section>
 
 
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Supuestos para comparar dos proporciones</h3></summary>
+            <section><h3>Supuestos para comparar dos proporciones</h3>
             <ul>
                 <li>Los dos grupos deben ser independientes entre sí; no debe haber emparejamiento unidad a unidad.</li>
                 <li>En cada grupo, cada observación debe clasificarse como éxito o fracaso y tener la misma probabilidad de éxito dentro de ese grupo.</li>
                 <li>Las observaciones dentro de cada grupo deben ser independientes.</li>
                 <li>Para Wald se requieren suficientes éxitos y fracasos en ambos grupos: \(n_i\hat p_i\ge 5\) y \(n_i(1-\hat p_i)\ge 5\). Si no se cumple, Newcombe-Wilson suele ser preferible.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>¿Wald o Newcombe-Wilson?</h3></summary>
+            <section><h3>¿Wald o Newcombe-Wilson?</h3>
             <p>Wald es fácil de interpretar y suele funcionar bien con muestras grandes y proporciones no extremas. Newcombe-Wilson suele ser preferible por defecto si algún grupo tiene pocos éxitos o pocos fracasos, porque usa intervalos Wilson individuales y combina sus incertidumbres de forma cuadrática, no mediante una resta directa de límites. Así reduce los problemas de cobertura del intervalo normal clásico.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
             <h3>Cómo interpretar el resultado</h3>
             <p>El intervalo \([L, U]\) es el rango plausible de la diferencia de proporciones poblacionales \(p_1 - p_2\) dado el nivel de confianza elegido. Si el experimento se repitiera muchas veces con muestras del mismo tamaño, una proporción \(C\) de los intervalos construidos con el mismo método contendría el verdadero valor de \(p_1 - p_2\). La amplitud del intervalo refleja la precisión: muestras más grandes o proporciones más alejadas de 0,5 producen intervalos más estrechos; menor variabilidad y mayor \(n\) llevan a estimaciones más precisas.</p>
             <p>La decisión clave reside en si el 0 pertenece al intervalo. Si \(0 \in [L, U]\), los datos no descartan que \(p_1 = p_2\) al nivel de confianza elegido; equivalentemente, el contraste bilateral \(H_0\!: p_1 = p_2\) no se rechazaría al nivel \(\alpha = 1 - C\). Si \(0 \notin [L, U]\), hay evidencia de diferencia: si \(L > 0\) la proporción del grupo 1 es significativamente mayor; si \(U < 0\) la del grupo 2 es significativamente mayor. La calculadora indica automáticamente cuál de los dos casos se da, para ambos métodos cuando se muestran juntos.</p>
-            <details class="fold fold-sub"><summary><h3>Desarrollo y detalles adicionales</h3></summary>
+            <section class="theory-subsection"><h3>Desarrollo y detalles adicionales</h3>
             <ul>
                 <li><strong>Magnitud del efecto:</strong> más allá de la significación, la posición central del intervalo (\(\hat{p}_1 - \hat{p}_2\)) indica la diferencia estimada en puntos porcentuales. Un IC significativo pero centrado cerca de 0 puede tener escasa relevancia práctica.</li>
                 <li><strong>Wald vs. Newcombe-Wilson:</strong> cuando la condición de normalidad de Wald se cumple en ambos grupos, ambos métodos suelen coincidir en la conclusión. Si algún grupo tiene pocos éxitos o fracasos, Newcombe-Wilson suele ser más fiable porque usa intervalos Wilson individuales y combina sus incertidumbres cuadráticamente.</li>
                 <li><strong>Lectura del gráfico:</strong> la región verde bajo la curva normal estándar es la zona de confianza y las colas rojas (área \(\alpha/2\) cada una) marcan los valores críticos \(\pm z_{\alpha/2}\). El gráfico visualiza los valores de z compatibles con los datos; el IC en la escala original se obtiene desmapeando esos valores a la diferencia de proporciones.</li>
             </ul>
-            </details>
+            </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -284,13 +284,13 @@
                     <li><a href="binomial.html">Distribución Binomial</a></li>
                 </ul>
             </section>
-            <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+            <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
             <ul>
                 <li><strong>¿Cuándo el IC indica diferencia significativa?</strong> Cuando el valor 0 queda fuera del intervalo [L, U].</li>
                 <li><strong>¿Qué diferencia se calcula?</strong> La herramienta calcula p₁ − p₂; si inviertes los grupos, el signo de la diferencia cambia.</li>
                 <li><strong>¿Qué significa que el IC incluya el 0?</strong> Que con el nivel de confianza elegido no puedes descartar que ambas proporciones poblacionales sean iguales.</li>
             </ul>
-            </details>
+            </section>
             <h3>Referencias usadas</h3>
             <ul>
                 <li><a href="https://www.graphpad.com/support/faq/how-does-prism-compute-the-95-confidence-interval-for-the-difference-between-two-proportions/" target="_blank" rel="noopener noreferrer">GraphPad: IC para la diferencia entre dos proporciones</a> — explica el intervalo clásico tipo Wald y cita la comparación de métodos de Newcombe.</li>

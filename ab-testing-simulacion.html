@@ -307,7 +307,7 @@
     </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Ejemplo resuelto</h3></summary>
+            <section><h3>Ejemplo resuelto</h3>
             <p>Un equipo de marketing digital quiere evaluar si un nuevo asunto de correo electrónico (variante B) mejora la tasa de apertura respecto al asunto actual (variante A). Los datos históricos indican que la tasa de apertura actual es del <strong>p_A = 0,22</strong> (22 %). Se espera que la variante B alcance una tasa de <strong>p_B = 0,26</strong> (26 %), una mejora absoluta de 4 puntos porcentuales.</p>
             <p>El equipo fija α = 0,05 bilateral y potencia del 80 %, lo que con la fórmula analítica estándar arroja aproximadamente <strong>n = 1 789 usuarios por grupo</strong> (3 578 en total). Antes de lanzar el experimento real, decide validar estos resultados mediante simulación Monte Carlo con <strong>N = 5 000 réplicas</strong>.</p>
             <p>En cada réplica i la herramienta genera \( n_A = n_B = 1789 \) observaciones Bernoulli con las tasas verdaderas, calcula el estadístico z del test de dos proporciones y registra si se rechaza H₀:</p>
@@ -315,18 +315,18 @@
             <p>Tras las 5 000 réplicas, la simulación da los siguientes resultados: la tasa de rechazo empírica es del <strong>79,6 %</strong>. Con 5 000 réplicas, el error estándar de Monte Carlo de esa proporción es \( \sqrt{0{,}8 \cdot 0{,}2/5000} \approx 0{,}006 \), así que el resultado es compatible con la potencia teórica del 80 %. El histograma del estadístico z se desplaza hacia la derecha respecto a la N(0,1) nula, con la media empírica en torno a \( \bar{z} \approx 2{,}8 \), reflejando el efecto real de \( \Delta = 0{,}04 \). La distribución de p-valores muestra una fuerte concentración cerca de 0: en torno al 80 % de las réplicas el p-valor queda por debajo de 0,05.</p>
             <p>Para comprobar el control del error de tipo I, el equipo también ejecuta la simulación bajo H₀ (fijando p_B = p_A = 0,22). Con las mismas 5 000 réplicas, la tasa de rechazo empírica resulta del <strong>4,7 %</strong>, compatible con el nivel nominal α = 0,05 (cerca de 0,05, el error estándar de Monte Carlo con 5 000 réplicas es \( \approx 0{,}003 \)), y la distribución de p-valores es aproximadamente uniforme en [0, 1], tal y como predice la teoría.</p>
             <p>La conclusión práctica es doble: la simulación no detecta discrepancias con el tamaño de muestra calculado analíticamente (la potencia empírica es compatible con la teórica dentro del error de Monte Carlo), y el test mantiene un buen control del error de tipo I. Si la mejora real es de 4 pp, el equipo tendrá aproximadamente un 80 % de probabilidad de detectarla con resultados estadísticamente significativos. Esta comprobación solo es válida bajo los supuestos simulados (tasas verdaderas conocidas y observaciones independientes): si el efecto real es menor que el supuesto, la potencia también lo será.</p>
-      </details>
+      </section>
         </section>
 
     <section class="card content-card">
       <h3>Cómo interpretar el resultado</h3>
       <p>La simulación Monte Carlo permite verificar empíricamente las propiedades del test: si el error de tipo I es realmente α cuando p_A = p_B, si la potencia coincide con la teórica, y cómo se comporta la distribución del estadístico z en la práctica. Es especialmente útil cuando quieres entender el comportamiento del test bajo condiciones concretas o cuando los supuestos del modelo no se cumplen exactamente. La tasa de rechazo empírica que devuelve la simulación es la estimación directa de la potencia: cuántas veces en 100 experimentos idénticos concluirías correctamente que B es diferente de A.</p>
-      <details class="fold fold-sub"><summary><h3>Cómo leer el histograma de z</h3></summary>
+      <section class="theory-subsection"><h3>Cómo leer el histograma de z</h3>
       <p>Bajo H₀ (p_A = p_B), el estadístico z sigue aproximadamente una N(0,1): el histograma debería ser simétrico centrado en 0, y la proporción de barras rojas (zona de rechazo) debería aproximarse a α. Bajo H₁ (p_A ≠ p_B), el histograma se desplaza hacia la dirección del efecto: cuanto mayor es la diferencia real entre tasas o mayor el tamaño muestral, más pronunciado es ese desplazamiento y mayor la proporción de réplicas que caen en la zona de rechazo.</p>
 
       <h3>Cómo leer la distribución de p-valores</h3>
       <p>Bajo H₀ perfecta, los p-valores siguen una distribución Uniforme(0,1): la barra de 0 a 0.05 debería contener aproximadamente el 5 % de las réplicas, y todas las barras deberían tener alturas similares. Bajo H₁, los p-valores se concentran cerca de 0: la proporción de réplicas con p &lt; α es la potencia empírica. Una distribución de p-valores con marcada concentración en la primera barra y descenso rápido indica que el test tiene buena capacidad para detectar el efecto configurado.</p>
-      </details>
+      </section>
     </section>
 
     <section id="seo-support-content" class="card content-card">
@@ -338,14 +338,14 @@
           <li><a href="ab-testing-potencia.html">MDE, potencia y tamaño muestral para A/B</a></li>
         </ul>
       </section>
-      <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+      <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
       <ul>
         <li><strong>¿La simulación usa muestras binomiales?</strong> Cada réplica aproxima x_A ~ Bin(n, p_A) y x_B ~ Bin(n, p_B) con la aproximación normal de De Moivre-Laplace. Es adecuada cuando n·p y n·(1−p) no son pequeños; para muestras pequeñas o proporciones extremas conviene interpretar la simulación como aproximada.</li>
         <li><strong>¿Por qué la potencia empírica no coincide exactamente con la teórica?</strong> Por dos motivos. La potencia empírica tiene error de Monte Carlo: su error estándar es aproximadamente √(p(1−p)/N), que con 5 000 réplicas vale ±0,006 para potencias en torno al 80 % y ±0,003 para tasas de rechazo en torno al 5 %. Además, la potencia «teórica» es a su vez una aproximación normal, que puede desviarse de la real con muestras pequeñas o tasas extremas.</li>
         <li><strong>¿Puedo simular con p_A = p_B para verificar el nivel α?</strong> Sí: introduce el mismo valor en p_A y p_B y comprueba que la tasa de rechazo empírica se aproxima a α.</li>
         <li><strong>¿Las réplicas son independientes?</strong> Sí: cada réplica genera nuevas muestras sin dependencia con las anteriores.</li>
       </ul>
-      </details>
+      </section>
     </section>
   </main>
 

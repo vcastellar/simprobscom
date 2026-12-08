@@ -888,8 +888,6 @@ function renderDistributionResult(o) {
     const T = DIST_TXT;
     const discrete = DISCRETE_DISTS.includes(o.dist);
     const m = distMoments(o.dist, o.p1, o.p2, o.p3);
-    const prev = el.querySelector("details.ci-res-details");
-    const wasOpen = !!(prev && prev.open);
     let label = distParams(o.dist, o.p1, o.p2, o.p3);
     let main = "";
     const sec = [];
@@ -944,11 +942,11 @@ function renderDistributionResult(o) {
     notes.forEach((n) => { h += '<div class="ci-res-note ' + (n.charAt(0) === "⚠" ? "ci-res-warn" : "ci-res-info") + '">' + distEsc(n) + "</div>"; });
     if (m) {
         const show = (v) => (Number.isNaN(v) ? T.undef : (v === Infinity ? T.infinite : fmtValue(v)));
-        h += '<details class="ci-res-details"' + (wasOpen ? " open" : "") + "><summary>" + T.details + "</summary><dl>";
+        h += '<div class="ci-res-details"><div class="ci-res-details-title">' + T.details + '</div><dl>';
         [[T.mean, show(m.mean)], [T.variance, show(m.variance)], [T.sd, show(Math.sqrt(m.variance))], [T.support, m.support]].forEach(([k, v]) => {
             h += "<dt>" + distEsc(k) + "</dt><dd>" + distEsc(v) + "</dd>";
         });
-        h += "</dl></details>";
+        h += "</dl></div>";
     }
     el.innerHTML = h + "</div>";
 }

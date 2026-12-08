@@ -247,46 +247,46 @@
             <p class="formula-line">\( \nu = \dfrac{\left(\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}\right)^2}{\dfrac{(s_1^2/n_1)^2}{n_1-1} + \dfrac{(s_2^2/n_2)^2}{n_2-1}} \)</p>
             <p>En la práctica, Welch suele ser la opción recomendada por defecto: funciona bien aunque las varianzas sean distintas y apenas pierde eficiencia cuando las varianzas son parecidas.</p>
 
-            <details class="fold fold-sub"><summary><h3>Ejemplo resuelto</h3></summary>
+            <section class="theory-subsection"><h3>Ejemplo resuelto</h3>
             <p>Grupo A (nuevo fármaco): \(\bar{x}_1 = 5{,}2\), \(s_1 = 1{,}4\), \(n_1 = 20\). Grupo B (placebo): \(\bar{x}_2 = 4{,}7\), \(s_2 = 1{,}6\), \(n_2 = 22\). La diferencia observada es \(\bar{x}_1-\bar{x}_2=0{,}5\).</p>
             <p>Con 95 % de confianza, \(C=0{,}95\), \(\alpha=0{,}05\) y \(\alpha/2=0{,}025\). Usando Welch, el error estándar es:</p>
             <p class="formula-line">\( SE=\sqrt{\dfrac{1{,}4^2}{20}+\dfrac{1{,}6^2}{22}}\approx0{,}463 \)</p>
             <p>Los grados de libertad de Welch son aproximadamente \(\nu\approx39{,}95\), por lo que \(t_{0{,}025,\nu}\approx2{,}021\). El intervalo queda:</p>
             <p class="formula-line">\( 0{,}5 \pm 2{,}021\cdot0{,}463 \approx [-0{,}44,\;1{,}44] \)</p>
             <p>Como el intervalo incluye 0, los datos no descartan igualdad de medias al 95 % de confianza. Si se asumieran varianzas iguales, la varianza agrupada sería \(s_p^2\approx2{,}275\), \(s_p\approx1{,}508\), y el intervalo pooled sería muy parecido: aproximadamente \([-0{,}44,\;1{,}44]\). En este ejemplo las conclusiones coinciden, pero si las varianzas o tamaños muestrales fueran muy distintos, Welch sería más seguro.</p>
-            </details>
+            </section>
         </section>
 
 
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Supuestos para la diferencia de medias independientes</h3></summary>
+            <section><h3>Supuestos para la diferencia de medias independientes</h3>
             <ul>
                 <li>Los dos grupos deben ser independientes; si son mediciones antes/después o unidades emparejadas, usa el <a href="intervalo-confianza-medias-apareadas.html">IC para medias apareadas</a>.</li>
                 <li>Las observaciones dentro de cada grupo deben ser independientes y proceder de muestras representativas.</li>
                 <li>La distribución de la variable debe ser aproximadamente normal en cada grupo, especialmente con tamaños muestrales pequeños. Con muestras grandes, el teorema central del límite hace más robusto el intervalo.</li>
                 <li>Para el método pooled debe ser razonable asumir varianzas poblacionales iguales. Si no hay evidencia clara de igualdad, Welch suele ser la opción más segura.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>¿Varianzas iguales o distintas?</h3></summary>
+            <section><h3>¿Varianzas iguales o distintas?</h3>
             <p>En la práctica se recomienda usar Welch por defecto: es robusto tanto si las varianzas son iguales como si no, y su pérdida de potencia con varianzas iguales es mínima. El supuesto de varianzas iguales solo debería adoptarse si hay fuerte evidencia previa de que \(\sigma_1 = \sigma_2\).</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
             <h3>Cómo interpretar el resultado</h3>
             <p>El intervalo \([L, U]\) es el rango de valores plausibles para la diferencia de medias poblacionales \(\mu_1 - \mu_2\) dado el nivel de confianza elegido. Si el intervalo se repitiera muchas veces con muestras del mismo tamaño, una proporción \(C\) de esos intervalos contendría la verdadera diferencia \(\mu_1 - \mu_2\). La amplitud depende de la variabilidad de cada grupo (\(s_1\), \(s_2\)), de los tamaños muestrales (\(n_1\), \(n_2\)) y del nivel de confianza: cuantas más observaciones o menor variabilidad, más estrecho y preciso será el intervalo.</p>
             <p>La clave para la toma de decisiones está en si el valor 0 pertenece al intervalo o no. Si \(0 \in [L, U]\), los datos son compatibles con la hipótesis de que ambas medias son iguales (\(\mu_1 = \mu_2\)) al nivel de confianza elegido; equivalentemente, el contraste bilateral \(H_0\!: \mu_1 = \mu_2\) no se rechazaría al nivel \(\alpha = 1 - C\). Si \(0 \notin [L, U]\), hay evidencia de que las medias difieren: si \(L > 0\), la media del grupo 1 es significativamente mayor; si \(U < 0\), la media del grupo 2 es significativamente mayor. La calculadora indica esto explícitamente en el resultado.</p>
-            <details class="fold fold-sub"><summary><h3>Desarrollo y detalles adicionales</h3></summary>
+            <section class="theory-subsection"><h3>Desarrollo y detalles adicionales</h3>
             <ul>
                 <li><strong>Dirección del efecto:</strong> el signo y la magnitud de la diferencia \(\bar{x}_1 - \bar{x}_2\) indican cuánto y en qué sentido difieren los grupos. El intervalo traduce esa estimación puntual en un rango de incertidumbre.</li>
                 <li><strong>Welch vs. pooled:</strong> con Welch los grados de libertad son fraccionarios; eso acorta ligeramente el IC respecto a forzar varianzas iguales cuando las varianzas son muy distintas. En el gráfico se muestra la distribución t con los grados de libertad efectivos del método elegido.</li>
                 <li><strong>Relevancia práctica:</strong> un IC significativo pero muy cercano a 0 puede indicar una diferencia estadística real pero de escasa importancia práctica. Valora siempre la magnitud del efecto junto con la significación.</li>
             </ul>
-            </details>
+            </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -299,13 +299,13 @@
                     <li><a href="studentt.html">Distribución t de Student</a></li>
                 </ul>
             </section>
-            <details class="fold fold-sub"><summary><h3>Preguntas frecuentes</h3></summary>
+            <section class="theory-subsection"><h3>Preguntas frecuentes</h3>
             <ul>
                 <li><strong>¿Cuándo el IC indica diferencia significativa?</strong> Cuando el valor 0 queda fuera del intervalo [L, U].</li>
                 <li><strong>¿Welch es siempre válido?</strong> Para muestras independientes con distribución aproximadamente normal sí. Para muestras muy pequeñas o distribuciones muy asimétricas, considera intervalos alternativos como bootstrap para la diferencia de medias, un IC para la diferencia de medianas o el estimador de Hodges-Lehmann si te interesa un desplazamiento de localización.</li>
                 <li><strong>¿Qué significa que el IC incluya el 0?</strong> Que con el nivel de confianza elegido no puedes descartar que ambas medias sean iguales.</li>
             </ul>
-            </details>
+            </section>
         </section>
     </main>
 

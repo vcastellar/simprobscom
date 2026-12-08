@@ -240,9 +240,9 @@
             <p class="formula-line">\(H_1\): not all \(\mu_j\) are equal</p>
             <p>ANOVA does not say which mean or means differ, nor in which direction: it is a global question. To find out which pairs of groups differ, it is followed by post hoc comparisons.</p>
 
-            <details class="fold fold-sub"><summary><h3>Why not run several t-tests?</h3></summary>
+            <section class="theory-subsection"><h3>Why not run several t-tests?</h3>
             <p>With three groups you would need 3 pairwise comparisons; with five, 10. Each carries a 5% risk of a false positive, and the risks add up: with 10 independent comparisons, the probability of finding at least one "significant" difference by pure chance is around 40%. ANOVA answers the global question with a single test that keeps that risk at \(\alpha\).</p>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
@@ -259,7 +259,7 @@
                 <p class="formula-line">\(F = \dfrac{MS_{\text{between}}}{MS_{\text{within}}} = \dfrac{SS_{\text{between}}/(k-1)}{SS_{\text{within}}/(N-k)}\)</p>
             </div>
             <p>Here \(k\) is the number of groups, \(n_j\) the size of group \(j\), \(N\) the total number of observations, \(\bar{x}_j\) the mean of group \(j\) and \(\bar{x}\) the overall mean. The <strong>mean squares</strong> (MS) are the sums of squares divided by their degrees of freedom. Under \(H_0\), the statistic follows Snedecor's F distribution with \(k-1\) and \(N-k\) degrees of freedom (you can look up its critical values in the <a href="tabla-f-snedecor.html">F table</a>). The test is always right-tailed: only a large F is evidence against \(H_0\).</p>
-            <details class="fold fold-sub"><summary><h3>The ANOVA table</h3></summary>
+            <section class="theory-subsection"><h3>The ANOVA table</h3>
             <p>The results are presented in a table with one row per source of variability. The calculator includes it under "Calculation details":</p>
             <div class="content-table-wrap">
                 <table class="content-table">
@@ -274,22 +274,22 @@
                 </table>
             </div>
             <p>\(MS_{\text{within}}\) is the pooled variance of all the groups: it estimates the common variance \(\sigma^2\) whether or not \(H_0\) is true.</p>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Assumptions of ANOVA</h3></summary>
+            <section><h3>Assumptions of ANOVA</h3>
             <ul>
                 <li><strong>Independence</strong>: groups independent of each other and observations independent within each group. If the same subjects go through all the conditions, you need a repeated-measures ANOVA.</li>
                 <li><strong>Approximate normality</strong> of the data in each group (or of the residuals). With moderately sized groups of similar size, ANOVA is quite robust to mild departures.</li>
                 <li><strong>Homogeneity of variances</strong>: the group variances should be similar. This is the most delicate assumption when the groups have different sizes.</li>
             </ul>
             <p>A rule of thumb: if the largest standard deviation is less than twice the smallest and the groups have similar sizes, classic ANOVA works well. If not, use <strong>Welch's ANOVA</strong>, which does not assume equal variances; if the data are very skewed or there are outliers with small groups, the non-parametric alternative is the Kruskal-Wallis test. The calculator shows the standard deviation of each group under "Calculation details" so you can check this, and you can check normality with the <a href="shapiro-wilk-normalidad.html">Shapiro-Wilk test</a>.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Worked example</h3></summary>
+            <section><h3>Worked example</h3>
             <p>An agronomist evaluates the effect of three fertilisers on the yield (kg) of farm plots. Five plots are randomly assigned to each fertiliser, with these results:</p>
             <div class="content-table-wrap">
                 <table class="content-table">
@@ -310,7 +310,7 @@
             <p>The critical value is \(F_{0.05;\,2,\,12} \approx 3.89\) and the p-value is \(p \approx 0.000015\). Since \(F = 32\) far exceeds the critical value, <strong>\(H_0\) is rejected</strong>: there is evidence that not all fertilisers give the same mean yield.</p>
             <p>The effect size is huge: \(\eta^2 = 160/190 \approx 0.84\), meaning that the fertiliser explains 84% of the variability in yield across these plots. To find out which fertilisers differ from each other, the next step is a post hoc comparison. Note also that, with only 5 plots per group, ANOVA detects with 80% probability only very large effects (f ≈ 0.91): it worked here because the real effect is enormous, but moderate effects would need many more plots.</p>
             <p><strong>In the calculator:</strong> these are the sample data shown when the page loads.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
@@ -318,17 +318,17 @@
             <p><strong>Rejecting \(H_0\)</strong> (p-value &lt; α) indicates that at least one mean differs from the others, but not which one or in which direction. Look at the mean of each group and apply a post hoc comparison. Remember too that significant is not the same as important: with large groups, small differences between means give a significant F.</p>
             <p><strong>Not rejecting \(H_0\)</strong> (p-value ≥ α) does not prove that the means are equal: the data are compatible with equality, but the study may not have had enough power. Few observations per group or high within-group variability prevent real differences from being detected.</p>
             <p>The <strong>F statistic</strong> compares the variability between groups with the variability within them. An F close to 1 indicates that the means are as far apart as chance would lead you to expect; the larger it is, the more evidence that the factor has an influence. On the chart, the green area is the non-rejection region, the red area is the critical tail and the amber line marks the observed F.</p>
-            <details class="fold fold-sub"><summary><h3>Effect size: η² and Cohen's f</h3></summary>
+            <section class="theory-subsection"><h3>Effect size: η² and Cohen's f</h3>
             <p>\(\eta^2 = SS_{\text{between}}/SS_T\) is the proportion of the total variability explained by the factor. As a rough guide, 0.01 is a small effect, 0.06 medium and 0.14 large. With small samples, \(\eta^2\) tends to overestimate the real effect; omega squared (\(\omega^2\)) corrects that bias.</p>
             <p>Power and sample size calculations use <strong>Cohen's f</strong>, obtained from \(\eta^2\) as \(f = \sqrt{\eta^2/(1-\eta^2)}\), which measures how far apart the group means are in units of the within-group standard deviation. Cohen's benchmarks are 0.10 (small), 0.25 (medium) and 0.40 (large).</p>
 
             <h3>Power and minimum detectable effect</h3>
             <p>Below the conclusion, the calculator shows the <strong>minimum detectable effect size</strong>: the smallest Cohen's f that, with your group sizes, ANOVA would detect with 80% probability. If it is larger than the effect that would matter to you, a non-significant result says little. For reference, with 3 groups of 20 observations only large effects (f ≈ 0.41) are detected with that probability, and medium effects (f = 0.25) require about 53 observations per group. The link in the result opens the <a href="tamano-muestral-anova.html">sample size calculator for ANOVA</a> with your number of groups and your α, so you can work out the size needed for the effect you care about.</p>
-            </details>
+            </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>After a significant ANOVA: post hoc comparisons</h3></summary>
+            <section><h3>After a significant ANOVA: post hoc comparisons</h3>
             <p>If ANOVA rejects \(H_0\), post hoc comparisons show which pairs of groups differ, controlling the accumulated risk of false positives:</p>
             <ul>
                 <li><strong>Tukey (HSD)</strong>: compares every pair with every other. It is the usual choice when there are no prior hypotheses.</li>
@@ -337,11 +337,11 @@
                 <li><strong>Games-Howell</strong>: like Tukey, but without assuming equal variances.</li>
             </ul>
             <p>In the fertiliser example, all three differences (C − A = 4, A − B = 4 and C − B = 8 kg) are significant with Tukey's test.</p>
-      </details>
+      </section>
         </section>
 
         <section class="card content-card">
-            <details class="fold"><summary><h3>Common mistakes</h3></summary>
+            <section><h3>Common mistakes</h3>
             <ul>
                 <li><strong>Running every pairwise t-test</strong> instead of an ANOVA followed by post hoc comparisons.</li>
                 <li><strong>Reading a significant ANOVA as "all the means are different"</strong>: one differing mean is enough.</li>
@@ -350,7 +350,7 @@
                 <li><strong>Ignoring very different variances</strong> when the groups have different sizes: in that case, use Welch's ANOVA.</li>
                 <li><strong>Reporting only the p-value</strong>, without the group means or the effect size.</li>
             </ul>
-      </details>
+      </section>
         </section>
 
         <section id="seo-support-content" class="card content-card">
@@ -364,7 +364,7 @@
                 <li><a href="shapiro-wilk-normalidad.html">Shapiro-Wilk normality test</a></li>
               </ul>
             </section>
-            <details class="fold fold-sub"><summary><h3>Frequently asked questions</h3></summary>
+            <section class="theory-subsection"><h3>Frequently asked questions</h3>
             <ul>
                 <li><strong>What does one-way ANOVA test?</strong> Whether the means of three or more independent groups are equal. The alternative hypothesis is that at least one mean differs from the others.</li>
                 <li><strong>Does ANOVA prove that all the means are different?</strong> No. A significant result only indicates that at least one mean differs. To find out which, apply post hoc comparisons such as Tukey's test.</li>
@@ -377,7 +377,7 @@
                 <li><strong>How many observations per group do I need?</strong> It depends on the effect size you want to detect and the desired power. For a medium effect (f = 0.25) with 3 groups, α = 0.05 and 80% power, about 53 per group. Work it out with the sample size calculator for ANOVA.</li>
             </ul>
             <p class="external-ref">Reference: <a href="https://en.wikipedia.org/wiki/One-way_analysis_of_variance" target="_blank" rel="noopener noreferrer">One-way analysis of variance</a> — Wikipedia</p>
-            </details>
+            </section>
         </section>
 
     </main>
