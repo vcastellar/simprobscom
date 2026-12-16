@@ -1,43 +1,6 @@
 (function () {
     'use strict';
     const en = document.documentElement.lang === 'en';
-    const pageKind = document.currentScript.dataset.simulation;
-    const modulus = 4294967296;
-
-    const generator = ProbLabRandom.create;
-    let active = generator(0);
-    function begin(buttonId) {
-        window.ReproduceCode.clear();
-        const input = document.getElementById(buttonId).closest('.ss-controls').querySelector('.simulation-seed-input');
-        const seed = input.value === '' ? crypto.getRandomValues(new Uint32Array(1))[0] : Number(input.value);
-        const valid = Number.isInteger(seed) && seed >= 0 && seed < modulus;
-        input.setCustomValidity(valid ? '' : (en ? 'Enter an integer from 0 to 4294967295.' : 'Introduce un entero entre 0 y 4294967295.'));
-        if (!valid) { input.reportValidity(); return null; }
-        active = generator(seed);
-        return seed;
-    }
-    document.addEventListener('DOMContentLoaded', () => {
-        if (pageKind === 'errors') return; // This simulator evaluates normal probabilities analytically.
-        document.querySelectorAll('main .ss-controls').forEach(controls => {
-            const button = controls.querySelector('.calculate-btn');
-            if (!button) return;
-            const field = document.createElement('div');
-            field.className = 'form-group simulation-seed';
-            const id = 'simulationSeed-' + button.id;
-            field.innerHTML = '<label></label><input class="simulation-seed-input" type="number" min="0" max="4294967295" step="1" inputmode="numeric"><p class="simulation-seed-hint"></p>';
-            const label = field.querySelector('label'), input = field.querySelector('input'), hint = field.querySelector('p');
-            label.htmlFor = input.id = id;
-            label.textContent = en ? 'Random seed (optional)' : 'Semilla aleatoria (opcional)';
-            hint.id = id + '-hint'; input.setAttribute('aria-describedby', hint.id);
-            hint.textContent = en ? 'Leave blank for a new simulation. Use the same seed and parameters to repeat it.' : 'Déjala vacía para una simulación nueva. Usa la misma semilla y los mismos parámetros para repetirla.';
-            input.addEventListener('input', () => input.setCustomValidity(''));
-            (button.parentElement.classList.contains('btn-row') ? button.parentElement : button).before(field);
-        });
-    });
-    document.addEventListener('click', e => {
-        if (e.target.closest('main .preset-tab')) window.ReproduceCode.clear();
-    }, true);
-
     function parameterValue(value, r, depth=0) {
         if (!Array.isArray(value)) {
             if (value === null) return r ? 'NULL' : 'None';
@@ -180,7 +143,7 @@ counts = np.array([len(run["events"]) for run in runs])`;
             : kind === 'poissonCounts' ? '\nresult <- list(mean=mean(counts), variance=var(counts), theoretical_mean=rate*horizon, theoretical_variance=rate*horizon)'
             : '\nresult <- list(mean=mean(counts), counts=counts, theoretical_mean=rate*horizon)';
         const pyresult = kind === 'poissonGaps'
-            ? '\ngaps = np.array([gap for run in runs for gap in run["gaps"]])\nresult = {"mean": np.mean(gaps), "median": np.median(gaps), "sample_size": len(gaps), "theoretical_mean": 1/rate, "theoretical_median": log(2)/rate}'
+            ? '\ngaps = np.array([gap for run in runs for gap in run["gaps"]])\nresult = {"mean": np.mean(gaps), "median": np.median(gaps), "sample_size": len(gaps), "theoretical_mean": 1/rate, "theoretical_median": np.log(2)/rate}'
             : kind === 'poissonCounts' ? '\nresult = {"mean": np.mean(counts), "variance": np.var(counts, ddof=1), "theoretical_mean": rate*horizon, "theoretical_variance": rate*horizon}'
             : '\nresult = {"mean": np.mean(counts), "counts": counts, "theoretical_mean": rate*horizon}';
         return pair({seed:o.seed,rate:o.lambda,horizon:o.T,repetitions:o.repetitions},rbody+rresult,pybody+pyresult,
@@ -305,33 +268,18 @@ result = {"covered": covered, "coverage": covered/repetitions, "mean_width": np.
             en ? 'Uses the selected z, t, Wald, Wilson or Clopper–Pearson method. Wald intervals are clipped to [0,1], as in the simulator.' : 'Usa el método seleccionado: z, t, Wald, Wilson o Clopper–Pearson. Los intervalos Wald se recortan a [0,1], como en el simulador.');
     }
 
-    window.ReproduceSimulations = {
-        begin, generator,
-        random: () => active.random(),
-        uniform: (a,b) => a+(b-a)*active.random(),
-        normal: (mu=0,sigma=1) => active.normal(mu,sigma),
-        lognormal: (mu,sigma) => Math.exp(active.normal(mu,sigma)),
-        exponential: rate => active.exponential(rate),
-        poisson: rate => active.poisson(rate),
-        binomial: (n,p) => active.binomial(n,p),
-        chisquare: df => active.chisquare(df),
-        render(kind,id,o) {
-            const value = generate(kind,o);
-            if (value) {
-                const plots = window.ReproduceSimulationPlots(kind,o);
-                const heading = en ? '# Plots from the same simulation data' : '# Gráficos con los datos de la misma simulación';
-                value.r += '\n\n'+heading+'\n'+plots.r;
-                value.python = value.python.replace('from scipy import stats', 'from scipy import stats\nimport matplotlib.pyplot as plt')+'\n\n'+heading+'\n'+plots.python+'\nplt.show()';
-                value.note += en ? ' Plots use the samples and results of this code.' : ' Los gráficos utilizan las muestras y los resultados de este código.';
-                value.dependencies = en
-                    ? 'R: base R, no packages required. Python: install scipy and matplotlib (pip install scipy matplotlib).'
-                    : 'R: base R, sin paquetes adicionales. Python: instala scipy y matplotlib (pip install scipy matplotlib).';
-                window.ReproduceCode.show(document.getElementById(id),value);
-                const root = document.getElementById('reproduce-code');
-                root.classList.add('simulation-code');
-                root.querySelector('[role=tabpanel]').removeAttribute('tabindex');
-                root.querySelector('pre').tabIndex = 0;
-            }
+    window.ReproduceCode.generate = function (kind, o) {
+        const value = generate(kind,o);
+        if (value) {
+            const plots = window.ReproduceSimulationPlots(kind,o);
+            const heading = en ? '# Plots from the same simulation data' : '# Gráficos con los datos de la misma simulación';
+            value.r += '\n\n'+heading+'\n'+plots.r;
+            value.python = value.python.replace('from scipy import stats', 'from scipy import stats\nimport matplotlib.pyplot as plt')+'\n\n'+heading+'\n'+plots.python+'\nplt.show()';
+            value.note += en ? ' Plots use the samples and results of this code.' : ' Los gráficos utilizan las muestras y los resultados de este código.';
+            value.dependencies = en
+                ? 'R: base R, no packages required. Python: install scipy and matplotlib (pip install scipy matplotlib).'
+                : 'R: base R, sin paquetes adicionales. Python: instala scipy y matplotlib (pip install scipy matplotlib).';
         }
+        return value;
     };
 }());

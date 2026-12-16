@@ -1,8 +1,6 @@
 (function () {
     'use strict';
     const en = document.documentElement.lang === 'en';
-    const get = id => document.getElementById(id)?.value;
-    const num = (...ids) => { const id = ids.find(id => document.getElementById(id)); return Number(get(id)); };
     const rv = value => Array.isArray(value) ? (value.some(Array.isArray) ? `list(${value.map(rv).join(', ')})` : `c(${value.map(rv).join(', ')})`) : typeof value === 'boolean' ? (value ? 'TRUE' : 'FALSE') : typeof value === 'string' ? JSON.stringify(value) : Number.isFinite(value) ? String(value) : value === Infinity ? 'Inf' : value === -Infinity ? '-Inf' : 'NaN';
     const pv = value => Array.isArray(value) ? `[${value.map(pv).join(', ')}]` : typeof value === 'boolean' ? (value ? 'True' : 'False') : typeof value === 'string' ? JSON.stringify(value) : Number.isFinite(value) ? String(value) : `float("${value === Infinity ? 'inf' : value === -Infinity ? '-inf' : 'nan'}")`;
     const coreNote = en ? 'Reproduces the main statistic, p-value and decision using the method selected in the calculator.' : 'Reproduce el estadístico principal, el valor p y la decisión con el método seleccionado en la calculadora.';
@@ -20,7 +18,9 @@
             `distribution = ${pydist}\np_value = 2 * distribution.sf(abs(statistic)) if tail == "two" else distribution.sf(statistic) if tail == "right" else distribution.cdf(statistic)`
         ];
     }
-    function generate(kind, o) {
+    function generate(kind, o, inputs) {
+        const get = id => inputs.get(id);
+        const num = (...ids) => Number(get(ids.find(id => inputs.has(id))));
         const alpha = o.alpha ?? num('alpha');
         const tail = o.tail ?? get('tail');
         const nt = tails();
@@ -171,8 +171,5 @@ p_value = (sum(w <= statistic for w in simulated)+1)/(B+1)`;
         return null;
     }
 
-    window.ReproduceTests = {render(kind,id,o) {
-        const value=generate(kind,o);
-        if(value) window.ReproduceCode.show(document.getElementById(id),value);
-    }};
+    window.ReproduceCode.generate = generate;
 }());

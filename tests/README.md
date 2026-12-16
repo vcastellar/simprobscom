@@ -147,3 +147,20 @@ para las pestañas, copia, accesibilidad y aviso de datos modificados compartido
 curl -fsSL https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js -o /tmp/problab-jstat.js
 PROBLAB_JSTAT=/tmp/problab-jstat.js python3 -m unittest discover -s tests -p test_reproduce_sample_sizes.py -v
 ```
+
+## Carga de los generadores de R y Python
+
+El HTML incluye `reproduce-code.js` con `defer` y el atributo `data-generator`.
+Las páginas que calculan automáticamente guardan el resultado inicial hasta
+que el panel esté listo. Los simuladores usan `simulation-controls.js` para
+la semilla y el muestreo independientemente de los ejemplos de código.
+
+El panel descarga el generador de la página al quedar libre el navegador tras
+la carga, o antes si se solicita el cálculo o el código. Los simuladores también
+descargan el generador de gráficos. Los archivos dinámicos heredan la versión
+de la URL de `reproduce-code.js`. Al cambiar uno de ellos, actualizar esa versión
+en las páginas afectadas para invalidar la caché.
+
+`test_reproduce_loading.py` controla la descarga en Chromium para comprobar la
+carga en segundo plano, la interacción anticipada, los resultados pendientes,
+las entradas inválidas y el reintento tras un fallo de red.

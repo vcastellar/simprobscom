@@ -48,6 +48,7 @@ HYPOTHESES = [
 class CatalogReproductionTests(BrowserTestCase):
     def snippets(self):
         panel = self.page.locator('#reproduce-code')
+        panel.locator('code').wait_for(state='visible')
         self.assertTrue(panel.is_visible())
         snippets = {}
         for language in ('r', 'python'):
