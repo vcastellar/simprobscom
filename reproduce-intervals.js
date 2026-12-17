@@ -133,11 +133,5 @@ log_ci = log(estimate)+np.array([-1,1])*critical*se_log
 intervals = [np.exp(log_ci),log_ci]`,
             en?'Logarithmic normal interval. The selected correction adds 0.5 to all four cells; both original and log-scale limits are returned.':'Intervalo normal logarítmico. La corrección seleccionada añade 0,5 a las cuatro celdas; devuelve límites en escala original y logarítmica.');
     }
-    window.ReproduceIntervals = {render(kind,result,o) {
-        window.ReproduceCode.show(result,generate(kind,o));
-        const root=document.getElementById('reproduce-code');
-        root.classList.add('confidence-code');
-        root.querySelector('[role=tabpanel]').removeAttribute('tabindex');
-        root.querySelector('pre').tabIndex=0;
-    }};
+    window.ReproduceCode.generate = generate;
 }());

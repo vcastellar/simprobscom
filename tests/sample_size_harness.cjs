@@ -15,7 +15,8 @@ const context = {
     }},
     URLSearchParams, location:{search:''}, console,
     SampleSizeCharts: {clear(){}, power(o){expected=o.n;}, precision(o){expected=o.n;}},
-    ReproduceCode: {clear(){snippet=null;}, show(result,value){snippet=value;}},
+    ReproduceCode: {clear(){snippet=null;}},
+    ReproduceSampleSize: {show(kind, params){snippet=context.ReproduceCode.generate(kind, params);}},
 };
 context.window=context;
 vm.createContext(context);

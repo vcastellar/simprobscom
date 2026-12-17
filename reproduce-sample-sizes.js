@@ -104,8 +104,5 @@
             python: 'from math import sqrt, ceil as ceiling, atanh, exp\nfrom scipy import stats\nqnorm = stats.norm.ppf\npnorm = stats.norm.cdf\n\n'+params(false)+'\n\n'+py+'\nresult = n\nprint({'+pyOutput+'})'
         };
     }
-    window.ReproduceSampleSize = {
-        generate,
-        show(kind, parameters, result) { window.ReproduceCode.show(result, generate(kind, parameters)); }
-    };
+    window.ReproduceCode.generate = generate;
 }());

@@ -50,6 +50,7 @@ class SimulationReproductionTests(BrowserTestCase):
 
     def capture_case(self, name, payload):
         panel = self.page.locator('#reproduce-code')
+        panel.locator('code').wait_for(state='visible')
         self.assertTrue(panel.is_visible())
         snippets = {}
         for language in ('r', 'python'):

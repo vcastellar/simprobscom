@@ -35,6 +35,7 @@ class ConfidenceIntervalReproductionTests(BrowserTestCase):
         self.page.wait_for_function('window.intervalOutput !== null')
         output=self.page.evaluate('window.intervalOutput')
         panel=self.page.locator('#reproduce-code')
+        panel.locator('code').wait_for(state='visible')
         self.assertTrue(panel.is_visible())
         snippets={}
         for language in ('r','python'):
