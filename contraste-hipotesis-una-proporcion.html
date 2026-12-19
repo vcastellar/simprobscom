@@ -425,9 +425,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script src="test-results.js?v=20261208-1"></script>
 <script>
-let propTestChart;
+const propTestChart = createResultChart('propTestChart', buildPropTestChartConfig);
 
 function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     const curve = [];
@@ -460,9 +461,7 @@ function getZCriticalValues(alpha, tail) {
     return { left: -Infinity, right: jStat.normal.inv(1 - alpha, 0, 1) };
 }
 
-function renderPropTestChart(alpha, tail, zValue) {
-    const ctx = document.getElementById('propTestChart');
-    if (!ctx) return;
+function buildPropTestChartConfig(alpha, tail, zValue) {
 
     const critical = getZCriticalValues(alpha, tail);
     const bound = Math.max(4, Math.abs(zValue || 0));
@@ -480,8 +479,7 @@ function renderPropTestChart(alpha, tail, zValue) {
         ? [{ x: zValue, y: 0 }, { x: zValue, y: maxY }]
         : [];
 
-    if (propTestChart) propTestChart.destroy();
-    propTestChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -499,7 +497,7 @@ function renderPropTestChart(alpha, tail, zValue) {
                 y: { beginAtZero: true, title: { display: true, text: 'Densidad' } }
             }
         }
-    });
+    };
 }
 
 // Tamaño muestral con la misma fórmula que la calculadora de tamaño muestral
@@ -588,10 +586,7 @@ function calculatePropTest() {
 
     if (![p0, phat, n, alpha].every(Number.isFinite) || p0 <= 0 || p0 >= 1 || phat < 0 || phat > 1 || n < 2 || alpha <= 0 || alpha >= 1) {
         resultEl.innerText = 'Error: revisa que 0<p₀<1, 0≤p̂≤1, n≥2 y 0<α<1.';
-        if (propTestChart) {
-            propTestChart.destroy();
-            propTestChart = null;
-        }
+        propTestChart.clear();
         return;
     }
 
@@ -603,7 +598,7 @@ function calculatePropTest() {
     else p = jStat.normal.cdf(z, 0, 1);
 
     renderPropResult({ p0, phat, n, alpha, tail, z, p, se });
-    renderPropTestChart(alpha, tail, z);
+    propTestChart.render(alpha, tail, z);
 }
 
 document.getElementById('calcPropBtn').addEventListener('click', calculatePropTest);

@@ -376,9 +376,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="../result-chart.js?v=20261219-1"></script>
 <script src="../test-results.js?v=20261208-1"></script>
 <script>
-let mcnemarChart;
+const mcnemarChart = createResultChart('mcnemarChart', buildMcnemarChartConfig);
 
 function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     const curve = [];
@@ -398,9 +399,7 @@ function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     return { curve, acceptance, rejection };
 }
 
-function renderChart(alpha, chiSqObs) {
-    const ctx = document.getElementById('mcnemarChart');
-    if (!ctx) return;
+function buildMcnemarChartConfig(alpha, chiSqObs) {
 
     const df = 1;
     // Critical value: right-tail rejection
@@ -418,8 +417,7 @@ function renderChart(alpha, chiSqObs) {
         ? [{ x: chiSqObs, y: 0 }, { x: chiSqObs, y: maxY }]
         : [];
 
-    if (mcnemarChart) mcnemarChart.destroy();
-    mcnemarChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -437,7 +435,7 @@ function renderChart(alpha, chiSqObs) {
                 y: { beginAtZero: true, title: { display: true, text: 'Density' } }
             }
         }
-    });
+    };
 }
 
 // Resultado: decisión, conclusión, efecto mínimo detectable y detalles.
@@ -512,7 +510,7 @@ function calculate() {
 
     if (![b, c, alpha].every(Number.isFinite) || b < 0 || c < 0 || (b + c) === 0 || alpha <= 0 || alpha >= 1) {
         resultEl.innerText = 'Error: b ≥ 0, c ≥ 0, b+c > 0 and 0 < α < 1.';
-        if (mcnemarChart) { mcnemarChart.destroy(); mcnemarChart = null; }
+        mcnemarChart.clear();
         return;
     }
 
@@ -529,7 +527,7 @@ function calculate() {
     // Versión exacta: binomial de b sobre b + c con p = 0,5 (bilateral).
     const pExact = Math.min(1, 2 * jStat.binomial.cdf(Math.min(b, c), b + c, 0.5));
     renderMcNemarResult({ b, c, alpha, cc: correction === 'yes', chi2: chiSq, p, z, pExact });
-    renderChart(alpha, chiSq);
+    mcnemarChart.render(alpha, chiSq);
 }
 
 document.getElementById('calcBtn').addEventListener('click', calculate);

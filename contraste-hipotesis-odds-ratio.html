@@ -407,10 +407,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script src="test-results.js?v=20261208-1"></script>
 
 <script>
-let orTestChart;
+const orTestChart = createResultChart('orTestChart', buildOrTestChartConfig);
 
 function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     const curve = [];
@@ -445,9 +446,7 @@ function getZCriticalValues(alpha, tail) {
     return { left: -Infinity, right: jStat.normal.inv(1 - alpha, 0, 1) };
 }
 
-function renderORTestChart(alpha, tail, zValue) {
-    const ctx = document.getElementById('orTestChart');
-    if (!ctx) return;
+function buildOrTestChartConfig(alpha, tail, zValue) {
 
     const critical = getZCriticalValues(alpha, tail);
     const bound = Math.max(4, Math.abs(zValue || 0));
@@ -467,9 +466,7 @@ function renderORTestChart(alpha, tail, zValue) {
         ? [{ x: zValue, y: 0 }, { x: zValue, y: maxY }]
         : [];
 
-    if (orTestChart) orTestChart.destroy();
-
-    orTestChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -533,7 +530,7 @@ function renderORTestChart(alpha, tail, zValue) {
                 }
             }
         }
-    });
+    };
 }
 
 // Número de casos con la misma fórmula que la calculadora de tamaño muestral
@@ -637,10 +634,7 @@ function calculateORTest() {
 
     if (![a, b, c, d, alpha].every(Number.isFinite) || a < 1 || b < 1 || c < 1 || d < 1 || alpha <= 0 || alpha >= 1) {
         resultEl.innerText = 'Error: revisa que a, b, c, d ≥ 1 y 0 < α < 1.';
-        if (orTestChart) {
-            orTestChart.destroy();
-            orTestChart = null;
-        }
+        orTestChart.clear();
         return;
     }
 
@@ -668,7 +662,7 @@ function calculateORTest() {
 
     renderORResult({ a, b, c, d, alpha, tail, OR, se: seLogOR, z: Z, p: pval, chi2: chiSq });
 
-    renderORTestChart(alpha, tail, Z);
+    orTestChart.render(alpha, tail, Z);
 }
 
 document.getElementById('calcORBtn').addEventListener('click', calculateORTest);

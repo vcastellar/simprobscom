@@ -398,9 +398,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="../result-chart.js?v=20261219-1"></script>
 <script src="../test-results.js?v=20261208-1"></script>
 <script>
-let corrChart;
+const corrChart = createResultChart('corrChart', buildCorrChartConfig);
 
 function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     const curve = [];
@@ -438,9 +439,7 @@ function getCriticalValues(alpha, tail, useT, df) {
     }
 }
 
-function renderChart(alpha, tail, statValue, useT, df) {
-    const ctx = document.getElementById('corrChart');
-    if (!ctx) return;
+function buildCorrChartConfig(alpha, tail, statValue, useT, df) {
 
     const critical = getCriticalValues(alpha, tail, useT, df);
     const bound = Math.max(4, Math.abs(statValue || 0),
@@ -466,8 +465,7 @@ function renderChart(alpha, tail, statValue, useT, df) {
     const distLabel = useT ? `Student's t (df=${df})` : "Standard normal (Fisher's z)";
     const xLabel = useT ? 'Test statistic t' : 'Test statistic z';
 
-    if (corrChart) corrChart.destroy();
-    corrChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -485,7 +483,7 @@ function renderChart(alpha, tail, statValue, useT, df) {
                 y: { beginAtZero: true, title: { display: true, text: 'Density' } }
             }
         }
-    });
+    };
 }
 
 // Resultado: decisión, conclusión, correlación mínima detectable y detalles.
@@ -555,7 +553,7 @@ function calculate() {
 
     if (![r, n, rho0, alpha].every(Number.isFinite) || Math.abs(r) >= 1 || Math.abs(rho0) >= 1 || n < 4 || alpha <= 0 || alpha >= 1) {
         resultEl.innerText = 'Error: |r| < 1, |ρ₀| < 1, n ≥ 4 and 0 < α < 1.';
-        if (corrChart) { corrChart.destroy(); corrChart = null; }
+        corrChart.clear();
         return;
     }
 
@@ -570,7 +568,7 @@ function calculate() {
         else                       p = jStat.studentt.cdf(stat, df);
         statName = 't';
         dfInfo = ` | df = ${df}`;
-        renderChart(alpha, tail, stat, true, df);
+        corrChart.render(alpha, tail, stat, true, df);
     } else {
         const zr   = Math.atanh(r);
         const zrho = Math.atanh(rho0);
@@ -580,7 +578,7 @@ function calculate() {
         else                       p = jStat.normal.cdf(stat, 0, 1);
         statName = 'z';
         dfInfo = '';
-        renderChart(alpha, tail, stat, false, 0);
+        corrChart.render(alpha, tail, stat, false, 0);
     }
 
     renderCorrResult({ r, n: Math.round(n), rho0, alpha, tail, stat, p, useT, df: Math.round(n) - 2 });

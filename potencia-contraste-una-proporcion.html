@@ -395,6 +395,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script>
 // ── Helpers ──────────────────────────────────────────────────────────────────
 function normalPDF(x, mu, sigma) {
@@ -440,7 +441,7 @@ function computeN(p0, p1, alpha, targetPower, alternative) {
 }
 
 // ── Chart ─────────────────────────────────────────────────────────────────────
-let critChart;
+const critChart = createResultChart('critRegionsChart', buildCritChartConfig);
 
 function buildChartDatasets(p0, p1, n, alpha, alternative) {
   const se0 = Math.sqrt(p0 * (1 - p0) / n);
@@ -486,9 +487,7 @@ function buildChartDatasets(p0, p1, n, alpha, alternative) {
   return { h0Full, h0Crit, h1Full, h1Power };
 }
 
-function renderChart(p0, p1, n, alpha, alternative) {
-  const ctx = document.getElementById('critRegionsChart');
-  if (!ctx) return;
+function buildCritChartConfig(p0, p1, n, alpha, alternative) {
 
   const { h0Full, h0Crit, h1Full, h1Power } = buildChartDatasets(p0, p1, n, alpha, alternative);
 
@@ -536,8 +535,7 @@ function renderChart(p0, p1, n, alpha, alternative) {
     }
   ];
 
-  if (critChart) critChart.destroy();
-  critChart = new Chart(ctx, {
+  return {
     type: 'line',
     data: { datasets },
     options: {
@@ -553,12 +551,13 @@ function renderChart(p0, p1, n, alpha, alternative) {
       },
       animation: { duration: 200 }
     }
-  });
+  };
 }
 
 // ── Validation ────────────────────────────────────────────────────────────────
 function validateProp(p, name, el) {
   if (!Number.isFinite(p) || p <= 0 || p >= 1) {
+    critChart.clear();
     el.textContent = `Error: ${name} debe estar entre 0 y 1 (exclusivo).`;
     return false;
   }
@@ -576,8 +575,8 @@ function doPower() {
 
   if (!validateProp(p0, 'p₀', el)) return;
   if (!validateProp(p1, 'p₁', el)) return;
-  if (!Number.isFinite(n) || n < 1) { el.textContent = 'Error: n debe ser un entero positivo.'; return; }
-  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) { el.textContent = 'Error: α debe estar entre 0 y 1.'; return; }
+  if (!Number.isFinite(n) || n < 1) { el.textContent = 'Error: n debe ser un entero positivo.'; critChart.clear(); return; }
+  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) { el.textContent = 'Error: α debe estar entre 0 y 1.'; critChart.clear(); return; }
 
   const power  = computePower(p0, p1, n, alpha, alt);
   const beta   = 1 - power;
@@ -598,7 +597,7 @@ function doPower() {
     <em>${interp}</em>
   `;
 
-  renderChart(p0, p1, n, alpha, alt);
+  critChart.render(p0, p1, n, alpha, alt);
   if (window.MathJax?.typesetPromise) MathJax.typesetPromise();
   window.ReproduceTests?.render('powerProp', 'pwResult', {mode:'power',p0,p1,alpha,alternative:alt,n});
 
@@ -615,9 +614,9 @@ function doN() {
 
   if (!validateProp(p0, 'p₀', el)) return;
   if (!validateProp(p1, 'p₁', el)) return;
-  if (p0 === p1) { el.textContent = 'Error: p₀ y p₁ deben ser distintos.'; return; }
-  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) { el.textContent = 'Error: α debe estar entre 0 y 1.'; return; }
-  if (!Number.isFinite(targetPower) || targetPower <= 0 || targetPower >= 1) { el.textContent = 'Error: la potencia debe estar entre 0 y 1.'; return; }
+  if (p0 === p1) { el.textContent = 'Error: p₀ y p₁ deben ser distintos.'; critChart.clear(); return; }
+  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) { el.textContent = 'Error: α debe estar entre 0 y 1.'; critChart.clear(); return; }
+  if (!Number.isFinite(targetPower) || targetPower <= 0 || targetPower >= 1) { el.textContent = 'Error: la potencia debe estar entre 0 y 1.'; critChart.clear(); return; }
 
   const n = computeN(p0, p1, alpha, targetPower, alt);
   const actualPower = computePower(p0, p1, n, alpha, alt);
@@ -631,7 +630,7 @@ function doN() {
     <em>Con ${n} observaciones se alcanza una potencia ≥ ${fmt(targetPower * 100, 0)} % para detectar una diferencia de ${fmt(delta, 3)} con α = ${alpha} (${altLabel}).</em>
   `;
 
-  renderChart(p0, p1, n, alpha, alt);
+  critChart.render(p0, p1, n, alpha, alt);
   if (window.MathJax?.typesetPromise) MathJax.typesetPromise();
   window.ReproduceTests?.render('powerProp', 'nResult', {mode:'n',p0,p1,alpha,alternative:alt,targetPower});
 

@@ -59,6 +59,8 @@ class DeferredCodeTests(BrowserTestCase):
         page.route('**/reproduce-distributions.js?*', lambda route: waiting.append(route))
         with page.expect_request('**/reproduce-distributions.js?*'):
             page.locator('.calculate-btn').click()
+        # The plot can finish while the R/Python download is still pending.
+        page.wait_for_function("!!Chart.getChart('chart')")
         self.assert_chart()
         self.fill(param2=0)
         page.locator('.calculate-btn').click()

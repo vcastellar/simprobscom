@@ -1,4 +1,4 @@
-let chart;
+const distributionChart = createResultChart('chart', buildDistributionChartConfig);
 
 const distributionLabels = {
     normal: "Normal",
@@ -1068,16 +1068,13 @@ function calculate() {
 
         renderDistributionResult({ dist, calc, x, b, cdfMode, p1, p2, p3, result });
 
-        drawChart(dist, p1, p2, calc, x, cdfMode, b, calc === "quantile" ? result : null);
+        distributionChart.render(dist, p1, p2, p3, calc, x, cdfMode, b, calc === "quantile" ? result : null);
         window.ReproduceCode?.distribution({dist, calc, x, b, cdfMode, p1, p2, p3});
 
     } catch (error) {
         window.ReproduceCode?.clear();
         document.getElementById("result").innerText = "Error: " + error;
-        if (chart) {
-            chart.destroy();
-            chart = null;
-        }
+        distributionChart.clear();
     }
 }
 
@@ -1102,11 +1099,7 @@ function shouldShadeQuantilePoint(point, quantileValue) {
     return Number.isFinite(quantileValue) && point <= quantileValue;
 }
 
-function drawChart(dist, p1, p2, calc, xValue, cdfMode = "left", bValue = null, quantileValue = null) {
-
-    const ctx = document.getElementById("chart").getContext("2d");
-
-    if (chart) chart.destroy();
+function buildDistributionChartConfig(dist, p1, p2, p3, calc, xValue, cdfMode = "left", bValue = null, quantileValue = null) {
 
     let labels = [];
     let data = [];
@@ -1221,7 +1214,7 @@ function drawChart(dist, p1, p2, calc, xValue, cdfMode = "left", bValue = null, 
     if (dist === "hypergeometric") {
         const N = p1;
         const K = p2;
-        const n = getHypergeometricKValue();
+        const n = p3;
         const minX = Math.max(0, n - (N - K));
         const maxX = Math.min(n, K);
 
@@ -1424,12 +1417,12 @@ function drawChart(dist, p1, p2, calc, xValue, cdfMode = "left", bValue = null, 
         if (dist === "beta") return jStat.beta.pdf(referenceXValue, p1, p2);
         if (dist === "lognormal") return lognormalPdf(referenceXValue, p1, p2);
         if (dist === "weibull") return weibullPdf(referenceXValue, p1, p2);
-        if (dist === "hypergeometric") return hypergeometricPmf(referenceXValue, p1, p2, getHypergeometricKValue());
+        if (dist === "hypergeometric") return hypergeometricPmf(referenceXValue, p1, p2, p3);
         if (dist === "bernoulli") return bernoulliPmf(referenceXValue, p1);
         return null;
     })();
 
-    chart = new Chart(ctx, {
+    return {
         type: isDiscrete ? "bar" : "line",
         plugins: [referenceLinePlugin],
         data: {
@@ -1461,7 +1454,7 @@ function drawChart(dist, p1, p2, calc, xValue, cdfMode = "left", bValue = null, 
                 }
             }
         }
-    });
+    };
 }
 
 function updateSampleSizeControls() {

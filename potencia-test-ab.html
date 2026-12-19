@@ -400,6 +400,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script>
 // ── Helpers ──────────────────────────────────────────────────────────────────
 function normalPDF(x, mu, sigma) {
@@ -460,7 +461,7 @@ function computeMDE(pA, n, alpha, targetPower, alternative) {
 }
 
 // ── Chart ─────────────────────────────────────────────────────────────────────
-let critChart;
+const critChart = createResultChart('critRegionsChart', buildCritChartConfig);
 
 function buildChartDatasets(pA, pB, n, alpha, alternative) {
   const pBar = (pA + pB) / 2;
@@ -503,9 +504,7 @@ function buildChartDatasets(pA, pB, n, alpha, alternative) {
   return { h0Full, h0Crit, h1Full, h1Power };
 }
 
-function renderChart(pA, pB, n, alpha, alternative) {
-  const ctx = document.getElementById('critRegionsChart');
-  if (!ctx) return;
+function buildCritChartConfig(pA, pB, n, alpha, alternative) {
 
   const { h0Full, h0Crit, h1Full, h1Power } = buildChartDatasets(pA, pB, n, alpha, alternative);
 
@@ -553,8 +552,7 @@ function renderChart(pA, pB, n, alpha, alternative) {
     }
   ];
 
-  if (critChart) critChart.destroy();
-  critChart = new Chart(ctx, {
+  return {
     type: 'line',
     data: { datasets },
     options: {
@@ -570,7 +568,7 @@ function renderChart(pA, pB, n, alpha, alternative) {
       },
       animation: { duration: 200 }
     }
-  });
+  };
 }
 
 // ── Mode: Potencia ────────────────────────────────────────────────────────────
@@ -582,14 +580,14 @@ function doPower() {
   const alt   = document.getElementById('pwTail').value;
   const el    = document.getElementById('pwResult');
 
-  if (!Number.isFinite(pA) || pA <= 0 || pA >= 1) { el.textContent = 'Error: p_A debe estar entre 0 y 1.'; return; }
-  if (!Number.isFinite(pB) || pB <= 0 || pB >= 1) { el.textContent = 'Error: p_B debe estar entre 0 y 1.'; return; }
-  if (!Number.isFinite(n) || n < 1) { el.textContent = 'Error: n debe ser un entero positivo.'; return; }
-  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) { el.textContent = 'Error: α debe estar entre 0 y 1.'; return; }
+  if (!Number.isFinite(pA) || pA <= 0 || pA >= 1) { el.textContent = 'Error: p_A debe estar entre 0 y 1.'; critChart.clear(); return; }
+  if (!Number.isFinite(pB) || pB <= 0 || pB >= 1) { el.textContent = 'Error: p_B debe estar entre 0 y 1.'; critChart.clear(); return; }
+  if (!Number.isFinite(n) || n < 1) { el.textContent = 'Error: n debe ser un entero positivo.'; critChart.clear(); return; }
+  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) { el.textContent = 'Error: α debe estar entre 0 y 1.'; critChart.clear(); return; }
 
   if (alt !== 'two-sided' && pB <= pA) {
     el.textContent = 'Error: el contraste unilateral de mejora requiere p_B > p_A. Para detectar descensos, elige el bilateral.';
-    if (critChart) { critChart.destroy(); critChart = null; }
+    critChart.clear();
     return;
   }
 
@@ -614,7 +612,7 @@ function doPower() {
     <em>${interp}</em>
   `;
 
-  renderChart(pA, pB, n, alpha, alt);
+  critChart.render(pA, pB, n, alpha, alt);
   if (window.MathJax?.typesetPromise) MathJax.typesetPromise();
   window.ReproduceTests?.render('powerAB', 'pwResult', {mode:'power',p0:pA,p1:pB,alpha,alternative:alt,n});
 
@@ -629,15 +627,15 @@ function doN() {
   const alt         = document.getElementById('nTail').value;
   const el          = document.getElementById('nResult');
 
-  if (!Number.isFinite(pA) || pA <= 0 || pA >= 1) { el.textContent = 'Error: p_A debe estar entre 0 y 1.'; return; }
-  if (!Number.isFinite(pB) || pB <= 0 || pB >= 1) { el.textContent = 'Error: p_B debe estar entre 0 y 1.'; return; }
-  if (pA === pB) { el.textContent = 'Error: p_A y p_B deben ser distintos.'; return; }
-  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) { el.textContent = 'Error: α debe estar entre 0 y 1.'; return; }
-  if (!Number.isFinite(targetPower) || targetPower <= 0 || targetPower >= 1) { el.textContent = 'Error: la potencia debe estar entre 0 y 1.'; return; }
+  if (!Number.isFinite(pA) || pA <= 0 || pA >= 1) { el.textContent = 'Error: p_A debe estar entre 0 y 1.'; critChart.clear(); return; }
+  if (!Number.isFinite(pB) || pB <= 0 || pB >= 1) { el.textContent = 'Error: p_B debe estar entre 0 y 1.'; critChart.clear(); return; }
+  if (pA === pB) { el.textContent = 'Error: p_A y p_B deben ser distintos.'; critChart.clear(); return; }
+  if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) { el.textContent = 'Error: α debe estar entre 0 y 1.'; critChart.clear(); return; }
+  if (!Number.isFinite(targetPower) || targetPower <= 0 || targetPower >= 1) { el.textContent = 'Error: la potencia debe estar entre 0 y 1.'; critChart.clear(); return; }
 
   if (alt !== 'two-sided' && pB <= pA) {
     el.textContent = 'Error: el contraste unilateral de mejora requiere p_B > p_A. Para detectar descensos, elige el bilateral.';
-    if (critChart) { critChart.destroy(); critChart = null; }
+    critChart.clear();
     return;
   }
 
@@ -645,7 +643,7 @@ function doN() {
   const actualPower = computePower(pA, pB, n, alpha, alt);
   if (!Number.isFinite(n) || !Number.isFinite(actualPower) || actualPower + 1e-12 < targetPower) {
     el.textContent = 'Error: no se pudo alcanzar la potencia solicitada con estos parámetros.';
-    if (critChart) { critChart.destroy(); critChart = null; }
+    critChart.clear();
     return;
   }
   const delta = pB - pA;
@@ -658,7 +656,7 @@ function doN() {
     <em>Con ${n} usuarios por grupo se alcanza ≥ ${fmt(targetPower * 100, 0)} % de potencia para detectar una diferencia de ${fmt(Math.abs(delta), 4)} con α = ${alpha} (${alt === 'two-sided' ? 'bilateral' : 'unilateral'}).</em>
   `;
 
-  renderChart(pA, pB, n, alpha, alt);
+  critChart.render(pA, pB, n, alpha, alt);
   if (window.MathJax?.typesetPromise) MathJax.typesetPromise();
   window.ReproduceTests?.render('powerAB', 'nResult', {mode:'n',p0:pA,p1:pB,alpha,alternative:alt,targetPower});
 

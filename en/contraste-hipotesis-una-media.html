@@ -499,8 +499,9 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="../result-chart.js?v=20261219-1"></script>
 <script>
-let meanTestChart;
+const meanTestChart = createResultChart('meanTestChart', buildMeanTestChartConfig);
 
 function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     const curve = [];
@@ -533,9 +534,7 @@ function getCriticalValues(alpha, tail, testType, df) {
     return { left: -Infinity, right: testType === "t" ? jStat.studentt.inv(1 - alpha, df) : jStat.normal.inv(1 - alpha, 0, 1) };
 }
 
-function renderMeanTestChart(alpha, tail, statValue, testType, df) {
-    const ctx = document.getElementById('meanTestChart');
-    if (!ctx) return;
+function buildMeanTestChartConfig(alpha, tail, statValue, testType, df) {
 
     const critical = getCriticalValues(alpha, tail, testType, df);
     const bound = Math.max(4, Math.abs(statValue || 0), Math.abs(Number.isFinite(critical.left)?critical.left:0), Math.abs(Number.isFinite(critical.right)?critical.right:0));
@@ -553,8 +552,7 @@ function renderMeanTestChart(alpha, tail, statValue, testType, df) {
         ? [{ x: statValue, y: 0 }, { x: statValue, y: maxY }]
         : [];
 
-    if (meanTestChart) meanTestChart.destroy();
-    meanTestChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -572,7 +570,7 @@ function renderMeanTestChart(alpha, tail, statValue, testType, df) {
                 y: { beginAtZero: true, title: { display: true, text: 'Density' } }
             }
         }
-    });
+    };
 }
 
 // ── Potencia y presentación del resultado ─────────────────────────────
@@ -732,10 +730,7 @@ function calculateMeanTest() {
     if (![mu0, xbar, s, n, alpha].every(Number.isFinite) || s <= 0 || !Number.isInteger(n) || n < 2 || alpha <= 0 || alpha >= 1) {
         window.ReproduceCode?.clear();
         resultEl.innerText = 'Error: check that s > 0, n is an integer ≥ 2 and 0 < α < 1.';
-        if (meanTestChart) {
-            meanTestChart.destroy();
-            meanTestChart = null;
-        }
+        meanTestChart.clear();
         return;
     }
 
@@ -750,7 +745,7 @@ function calculateMeanTest() {
     else p = meanTestSurvival(-stat, isT, df);
 
     renderMeanTestResult({ mu0, xbar, s, n, alpha, tail, isT, df, stat, p, se: s / Math.sqrt(n) });
-    renderMeanTestChart(alpha, tail, stat, testType, df);
+    meanTestChart.render(alpha, tail, stat, testType, df);
     window.ReproduceCode?.mean({mu0, xbar, s, n, alpha, tail, isT});
 }
 

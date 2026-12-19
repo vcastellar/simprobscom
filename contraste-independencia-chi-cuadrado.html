@@ -738,6 +738,7 @@ window.MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="test-results.js?v=20261208-1"></script>
 <script>
@@ -805,7 +806,9 @@ const MIN_DIM = 2, MAX_DIM = 8;
 const PALETTE_LIGHT = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'];
 const PALETTE_DARK = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#008300', '#9085e9', '#e66767'];
 
-let chiIndependenceChart, profileChart, lastResult = null;
+const chiIndependenceChart = createResultChart('chiIndependenceChart', buildChiIndependenceChartConfig);
+const profileChart = createResultChart('profileChart', buildProfileChartConfig);
+let lastResult = null;
 let state = loadExample();
 
 function loadExample(){
@@ -1079,9 +1082,7 @@ function axisStyle(th, title){
   };
 }
 
-function renderChiIndependenceChart(df, alpha, statValue){
-  const ctx=document.getElementById('chiIndependenceChart');
-  if(!ctx) return;
+function buildChiIndependenceChartConfig(df, alpha, statValue){
   const th=chartTheme();
   const critical=chiSquareQuantile(1-alpha, df);
   const maxX=Math.max(critical*1.4, Math.min(statValue*1.4, critical*6), df+10, 10);
@@ -1097,8 +1098,7 @@ function renderChiIndependenceChart(df, alpha, statValue){
   const statX=Math.min(statValue, maxX);
   const statLine=Number.isFinite(statValue)?[{x:statX,y:0},{x:statX,y:maxY}]:[];
 
-  if(chiIndependenceChart) chiIndependenceChart.destroy();
-  chiIndependenceChart=new Chart(ctx,{
+  return {
     type:'line',
     data:{datasets:[
       {label:T.acceptance,data:acceptance,borderColor:'rgba(34,197,94,0)',backgroundColor:'rgba(34,197,94,0.35)',fill:'origin',pointRadius:0,parsing:false},
@@ -1115,12 +1115,10 @@ function renderChiIndependenceChart(df, alpha, statValue){
         y:Object.assign({beginAtZero:true}, axisStyle(th, T.yDensity))
       }
     }
-  });
+  };
 }
 
-function renderProfileChart(res){
-  const ctx=document.getElementById('profileChart');
-  if(!ctx) return;
+function buildProfileChartConfig(res){
   const th=chartTheme();
   const labels=[...res.rowLabels, T.totalBar];
   const datasets=res.colLabels.map((cl,j) => ({
@@ -1134,8 +1132,7 @@ function renderProfileChart(res){
     maxBarThickness: 38
   }));
 
-  if(profileChart) profileChart.destroy();
-  profileChart=new Chart(ctx,{
+  return {
     type:'bar',
     data:{labels, datasets},
     options:{
@@ -1151,7 +1148,7 @@ function renderProfileChart(res){
         y:Object.assign({stacked:true}, axisStyle(th, ''), {title:{display:false}, grid:{display:false}})
       }
     }
-  });
+  };
 }
 
 /* ---------- Cálculo ---------- */
@@ -1281,8 +1278,8 @@ function calculate(){
 
 function renderCharts(){
   if(!lastResult) return;
-  renderChiIndependenceChart(lastResult.df, lastResult.alpha, lastResult.chi2);
-  renderProfileChart(lastResult);
+  chiIndependenceChart.render(lastResult.df, lastResult.alpha, lastResult.chi2);
+  profileChart.render(lastResult);
 }
 
 // Resultado: decisión, conclusión, efecto mínimo detectable y detalles.
@@ -1354,8 +1351,8 @@ function runCalculation(){
     document.getElementById('residualTable').textContent = '—';
     document.getElementById('profileTable').textContent = '—';
     lastResult=null;
-    if(chiIndependenceChart){ chiIndependenceChart.destroy(); chiIndependenceChart=null; }
-    if(profileChart){ profileChart.destroy(); profileChart=null; }
+    chiIndependenceChart.clear();
+    profileChart.clear();
   }
 }
 
