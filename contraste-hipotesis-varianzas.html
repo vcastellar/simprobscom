@@ -426,10 +426,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script src="test-results.js?v=20261208-1"></script>
 
 <script>
-let varianceTestChart;
+const varianceTestChart = createResultChart('varianceTestChart', buildVarianceTestChartConfig);
 
 function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     const curve = [];
@@ -522,9 +523,7 @@ function calculatePValueF(statistic, df1, df2, tail) {
     return cdf;
 }
 
-function renderVarianceTestChart(config) {
-    const ctx = document.getElementById('varianceTestChart');
-    if (!ctx) return;
+function buildVarianceTestChartConfig(config) {
 
     const {
         distribution,
@@ -580,9 +579,7 @@ function renderVarianceTestChart(config) {
         ? [{ x: statistic, y: 0 }, { x: statistic, y: maxY }]
         : [];
 
-    if (varianceTestChart) varianceTestChart.destroy();
-
-    varianceTestChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -648,7 +645,7 @@ function renderVarianceTestChart(config) {
                 }
             }
         }
-    });
+    };
 }
 
 function updateVarianceInputVisibility() {
@@ -821,10 +818,7 @@ function calculateVarianceTest() {
 
     if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) {
         resultEl.innerText = 'Error: revisa que 0 < α < 1.';
-        if (varianceTestChart) {
-            varianceTestChart.destroy();
-            varianceTestChart = null;
-        }
+        varianceTestChart.clear();
         return;
     }
 
@@ -835,10 +829,7 @@ function calculateVarianceTest() {
 
         if (![n, sampleVariance, sigma0Squared].every(Number.isFinite) || n < 2 || sampleVariance <= 0 || sigma0Squared <= 0) {
             resultEl.innerText = 'Error: revisa que n ≥ 2, s² > 0 y σ₀² > 0.';
-            if (varianceTestChart) {
-                varianceTestChart.destroy();
-                varianceTestChart = null;
-            }
+            varianceTestChart.clear();
             return;
         }
 
@@ -849,7 +840,7 @@ function calculateVarianceTest() {
 
         renderOneVarianceResult({ n: Math.round(n), s2: sampleVariance, sigma0sq: sigma0Squared, alpha, tail, stat: statistic, p: pValue, df });
 
-        renderVarianceTestChart({
+        varianceTestChart.render({
             distribution: 'chisquare',
             statistic,
             alpha,
@@ -865,10 +856,7 @@ function calculateVarianceTest() {
 
         if (![n1, n2, sampleVariance1, sampleVariance2].every(Number.isFinite) || n1 < 2 || n2 < 2 || sampleVariance1 <= 0 || sampleVariance2 <= 0) {
             resultEl.innerText = 'Error: revisa que n₁ ≥ 2, n₂ ≥ 2, s₁² > 0 y s₂² > 0.';
-            if (varianceTestChart) {
-                varianceTestChart.destroy();
-                varianceTestChart = null;
-            }
+            varianceTestChart.clear();
             return;
         }
 
@@ -880,7 +868,7 @@ function calculateVarianceTest() {
 
         renderTwoVariancesResult('varianceResult', { alpha, tail, stat: statistic, p: pValue, df1, df2 });
 
-        renderVarianceTestChart({
+        varianceTestChart.render({
             distribution: 'f',
             statistic,
             alpha,

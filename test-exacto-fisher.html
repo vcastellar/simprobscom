@@ -467,10 +467,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script src="test-results.js?v=20261208-1"></script>
 
 <script>
-let fisherChart;
+const fisherChart = createResultChart('fisherChart', buildFisherChartConfig);
 
 function computeFisher(a, b, c, d, tail) {
     const n = a + b + c + d;
@@ -511,9 +512,7 @@ function isInRejectionRegion(k, a, pObs, tail, e) {
     return e.p <= pObs * (1 + 1e-10);
 }
 
-function renderFisherChart(a, probs, pObs, tail) {
-    const ctx = document.getElementById('fisherChart');
-    if (!ctx) return;
+function buildFisherChartConfig(a, probs, pObs, tail) {
 
     const backgroundColors = probs.map(e => {
         const rejected = isInRejectionRegion(e.k, a, pObs, tail, e);
@@ -528,9 +527,7 @@ function renderFisherChart(a, probs, pObs, tail) {
 
     const borderWidths = probs.map(e => e.k === a ? 3 : 1);
 
-    if (fisherChart) fisherChart.destroy();
-
-    fisherChart = new Chart(ctx, {
+    return {
         type: 'bar',
         data: {
             labels: probs.map(e => e.k),
@@ -558,7 +555,7 @@ function renderFisherChart(a, probs, pObs, tail) {
                 }
             }
         }
-    });
+    };
 }
 
 // n₁ con la misma fórmula que la calculadora de tamaño muestral para el test
@@ -653,26 +650,27 @@ function calculateFisher() {
     const alpha = parseFloat(document.getElementById('alpha').value);
     const tail = document.getElementById('tail').value;
     const resultEl = document.getElementById('fisherResult');
-    // Remove a previous chart whenever the new table is invalid.
-    if (fisherChart) { fisherChart.destroy(); fisherChart = null; }
 
     if ([a, b, c, d].some(v => !Number.isInteger(v) || v < 0)) {
         resultEl.innerText = 'Error: las celdas deben ser enteros no negativos.';
+        fisherChart.clear();
         return;
     }
     if (a + b + c + d === 0) {
         resultEl.innerText = 'Error: el total de la tabla no puede ser cero.';
+        fisherChart.clear();
         return;
     }
     if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) {
         resultEl.innerText = 'Error: revisa que 0 < α < 1.';
+        fisherChart.clear();
         return;
     }
 
     const { pValue, or, probs, pObs } = computeFisher(a, b, c, d, tail);
     renderFisherResult({ a, b, c, d, alpha, tail, p: pValue, or, pObs });
 
-    renderFisherChart(a, probs, pObs, tail);
+    fisherChart.render(a, probs, pObs, tail);
 }
 
 document.getElementById('calcFisherBtn').addEventListener('click', calculateFisher);

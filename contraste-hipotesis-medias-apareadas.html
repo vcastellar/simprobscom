@@ -437,9 +437,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script src="test-results.js?v=20261208-1"></script>
 <script>
-let pairedMeansChart;
+const pairedMeansChart = createResultChart('pairedMeansChart', buildPairedMeansChartConfig);
 
 function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     const curve = [];
@@ -470,9 +471,7 @@ function getCriticalValues(alpha, tail, df) {
     return { left: -Infinity, right: jStat.studentt.inv(1 - alpha, df) };
 }
 
-function renderChart(alpha, tail, statValue, df) {
-    const ctx = document.getElementById('pairedMeansChart');
-    if (!ctx) return;
+function buildPairedMeansChartConfig(alpha, tail, statValue, df) {
 
     const critical = getCriticalValues(alpha, tail, df);
     const bound = Math.max(4,
@@ -493,8 +492,7 @@ function renderChart(alpha, tail, statValue, df) {
         ? [{ x: statValue, y: 0 }, { x: statValue, y: maxY }]
         : [];
 
-    if (pairedMeansChart) pairedMeansChart.destroy();
-    pairedMeansChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -512,7 +510,7 @@ function renderChart(alpha, tail, statValue, df) {
                 y: { beginAtZero: true, title: { display: true, text: 'Densidad' } }
             }
         }
-    });
+    };
 }
 
 // Resultado: decisión, conclusión, diferencia mínima detectable y detalles.
@@ -581,7 +579,7 @@ function calculate() {
 
     if (![dbar, sd, n, mud0, alpha].every(Number.isFinite) || sd <= 0 || n < 2 || alpha <= 0 || alpha >= 1) {
         resultEl.innerText = 'Error: revisa que s_d > 0, n ≥ 2 y 0 < α < 1.';
-        if (pairedMeansChart) { pairedMeansChart.destroy(); pairedMeansChart = null; }
+        pairedMeansChart.clear();
         return;
     }
 
@@ -595,7 +593,7 @@ function calculate() {
     else                       p = jStat.studentt.cdf(t, df);
 
     renderPairedResult({ dbar, sd, n: Math.round(n), mud0, alpha, tail, t, df, p, se });
-    renderChart(alpha, tail, t, df);
+    pairedMeansChart.render(alpha, tail, t, df);
 }
 
 document.getElementById('calcBtn').addEventListener('click', calculate);

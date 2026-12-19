@@ -468,9 +468,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script src="test-results.js?v=20261208-1"></script>
 <script>
-let twoMeansTestChart;
+const twoMeansTestChart = createResultChart('twoMeansTestChart', buildTwoMeansTestChartConfig);
 
 function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     const curve = [];
@@ -503,9 +504,8 @@ function getTCriticalValues(alpha, tail, df) {
     return { left: -Infinity, right: jStat.studentt.inv(1 - alpha, df) };
 }
 
-function renderTwoMeansTestChart(alpha, tail, df, tValue) {
-    const ctx = document.getElementById('twoMeansTestChart');
-    if (!ctx || !Number.isFinite(df) || df <= 0) return;
+function buildTwoMeansTestChartConfig(alpha, tail, df, tValue) {
+    if (!Number.isFinite(df) || df <= 0) return;
 
     const critical = getTCriticalValues(alpha, tail, df);
     const bound = Math.max(4, Math.abs(critical.left), Math.abs(critical.right), Math.abs(tValue || 0));
@@ -523,8 +523,7 @@ function renderTwoMeansTestChart(alpha, tail, df, tValue) {
         ? [{ x: tValue, y: 0 }, { x: tValue, y: maxY }]
         : [];
 
-    if (twoMeansTestChart) twoMeansTestChart.destroy();
-    twoMeansTestChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -542,7 +541,7 @@ function renderTwoMeansTestChart(alpha, tail, df, tValue) {
                 y: { beginAtZero: true, title: { display: true, text: 'Densidad' } }
             }
         }
-    });
+    };
 }
 
 function welchDof(s1, n1, s2, n2) {
@@ -623,10 +622,7 @@ function calculateTwoMeansTest() {
 
     if (![mean1, mean2, sd1, sd2, n1, n2, alpha].every(Number.isFinite) || sd1 <= 0 || sd2 <= 0 || n1 < 2 || n2 < 2 || alpha <= 0 || alpha >= 1) {
         resultEl.innerText = 'Error: revisa que s1,s2>0; n1,n2≥2; y 0<α<1.';
-        if (twoMeansTestChart) {
-            twoMeansTestChart.destroy();
-            twoMeansTestChart = null;
-        }
+        twoMeansTestChart.clear();
         return;
     }
 
@@ -640,7 +636,7 @@ function calculateTwoMeansTest() {
     else p = jStat.studentt.cdf(t, df);
 
     renderTwoMeansResult({ mean1, mean2, sd1, sd2, n1, n2, alpha, tail, t, df, p, se });
-    renderTwoMeansTestChart(alpha, tail, df, t);
+    twoMeansTestChart.render(alpha, tail, df, t);
 }
 
 document.getElementById('calcTwoMeansBtn').addEventListener('click', calculateTwoMeansTest);

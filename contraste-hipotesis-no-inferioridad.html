@@ -475,9 +475,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script src="test-results.js?v=20261208-1"></script>
 <script>
-let niChart;
+const niChart = createResultChart('niChart', buildNiChartConfig);
 
 // Toggle inputs based on variable type
 function updateInputVisibility() {
@@ -517,9 +518,7 @@ function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     return { curve, acceptance, rejection };
 }
 
-function renderNIChart(alpha, zNI, testType, zNS) {
-    const ctx = document.getElementById('niChart');
-    if (!ctx) return;
+function buildNiChartConfig(alpha, zNI, testType, zNS) {
 
     // For NI: one-sided right-tail rejection at z_alpha
     // For TOST: show both z1 and z2
@@ -554,8 +553,7 @@ function renderNIChart(alpha, zNI, testType, zNS) {
         datasets.push({ label: 'z₂ (NS)', data: makeStatLine(zNS), borderColor: '#a21caf', borderWidth: 2, borderDash: [5, 3], pointRadius: 0, fill: false, parsing: false });
     }
 
-    if (niChart) niChart.destroy();
-    niChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: { datasets },
         options: {
@@ -566,7 +564,7 @@ function renderNIChart(alpha, zNI, testType, zNS) {
                 y: { beginAtZero: true, title: { display: true, text: 'Densidad' } }
             }
         }
-    });
+    };
 }
 
 // Resultado: decisión, conclusión con el intervalo, potencia del diseño y detalles.
@@ -660,7 +658,7 @@ function calculate() {
         : { base: 'Error: δ > 0 y 0 < α < 0,5.', prop: 'Error: 0 < p̂ < 1 y n ≥ 2 para proporciones.', means: 'Error: s > 0 y n ≥ 2 para medias.' };
     const fail = (msg) => {
         resultEl.innerText = msg;
-        if (niChart) { niChart.destroy(); niChart = null; }
+        niChart.clear();
     };
 
     if (!Number.isFinite(delta) || delta <= 0 || !Number.isFinite(alpha) || alpha <= 0 || alpha >= 0.5) return fail(E.base);
@@ -692,12 +690,12 @@ function calculate() {
     if (testType === 'tost') {
         o.p = Math.max(o.p1v, o.p2v);
         renderNIResult(o);
-        renderNIChart(alpha, o.z1, 'tost', o.z2);
+        niChart.render(alpha, o.z1, 'tost', o.z2);
     } else {
         o.z = niDirection === 'ni' ? o.z1 : o.z2;
         o.p = niDirection === 'ni' ? o.p1v : o.p2v;
         renderNIResult(o);
-        renderNIChart(alpha, o.z, 'ni', null);
+        niChart.render(alpha, o.z, 'ni', null);
     }
 }
 

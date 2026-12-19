@@ -399,9 +399,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="../result-chart.js?v=20261219-1"></script>
 <script src="../test-results.js?v=20261208-1"></script>
 <script>
-let anovaChart;
+const anovaChart = createResultChart('anovaChart', buildAnovaChartConfig);
 
 function parseAnovaGroups(raw) {
     return raw
@@ -425,9 +426,7 @@ function sumSquares(values, center) {
 }
 
 
-function renderAnovaChart(alpha, dfBetween, dfWithin, fObserved) {
-    const ctx = document.getElementById('anovaChart');
-    if (!ctx) return;
+function buildAnovaChartConfig(alpha, dfBetween, dfWithin, fObserved) {
 
     const critical = jStat.centralF.inv(1 - alpha, dfBetween, dfWithin);
     const maxX = Math.max(critical * 1.8, fObserved * 1.25, 5);
@@ -453,8 +452,7 @@ function renderAnovaChart(alpha, dfBetween, dfWithin, fObserved) {
         ? [{ x: fObserved, y: 0 }, { x: fObserved, y: maxY }]
         : [];
 
-    if (anovaChart) anovaChart.destroy();
-    anovaChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -472,7 +470,7 @@ function renderAnovaChart(alpha, dfBetween, dfWithin, fObserved) {
                 y: { beginAtZero: true, title: { display: true, text: 'Density' } }
             }
         }
-    });
+    };
 }
 
 // Resultado: decisión, conclusión, efecto mínimo detectable y detalles.
@@ -551,7 +549,7 @@ function calculateAnova() {
         : { alpha: 'Error: α debe estar entre 0 y 1.', groups: 'Error: introduce al menos dos grupos y un mínimo de dos observaciones por grupo.', within: 'Error: no hay variabilidad suficiente dentro de los grupos para calcular el estadístico F.' };
     const fail = (msg) => {
         resultEl.innerText = msg;
-        if (anovaChart) { anovaChart.destroy(); anovaChart = null; }
+        anovaChart.clear();
     };
 
     if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) return fail(E.alpha);
@@ -579,7 +577,7 @@ function calculateAnova() {
         crit: jStat.centralF.inv(1 - alpha, dfB, dfW),
         groups: groups.map((g, i) => ({ n: g.length, mean: groupMeans[i], sd: Math.sqrt(sumSquares(g, groupMeans[i]) / (g.length - 1)) }))
     });
-    renderAnovaChart(alpha, dfB, dfW, F);
+    anovaChart.render(alpha, dfB, dfW, F);
 }
 
 document.getElementById('calcAnovaBtn').addEventListener('click', calculateAnova);

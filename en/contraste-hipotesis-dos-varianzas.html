@@ -404,10 +404,11 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="../result-chart.js?v=20261219-1"></script>
 <script src="../test-results.js?v=20261208-1"></script>
 
 <script>
-let dosVarianzasChart;
+const dosVarianzasChart = createResultChart('dosVarianzasChart', buildDosVarianzasChartConfig);
 
 function getFCriticalValues(alpha, tail, df1, df2) {
     if (tail === 'two') {
@@ -460,9 +461,7 @@ function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     return { curve, acceptance, rejection };
 }
 
-function renderDosVarianzasChart(statistic, alpha, tail, df1, df2) {
-    const ctx = document.getElementById('dosVarianzasChart');
-    if (!ctx) return;
+function buildDosVarianzasChartConfig(statistic, alpha, tail, df1, df2) {
 
     const critical = getFCriticalValues(alpha, tail, df1, df2);
     const pdfFn = (x) => jStat.centralF.pdf(x, df1, df2);
@@ -491,9 +490,7 @@ function renderDosVarianzasChart(statistic, alpha, tail, df1, df2) {
         ? [{ x: statistic, y: 0 }, { x: statistic, y: maxY }]
         : [];
 
-    if (dosVarianzasChart) dosVarianzasChart.destroy();
-
-    dosVarianzasChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -557,7 +554,7 @@ function renderDosVarianzasChart(statistic, alpha, tail, df1, df2) {
                 }
             }
         }
-    });
+    };
 }
 
 // Potencia exacta del contraste F si la razón real de desviaciones típicas es R = σ₁/σ₂.
@@ -643,13 +640,13 @@ function calculateDosVarianzas() {
 
     if (!Number.isFinite(alpha) || alpha <= 0 || alpha >= 1) {
         resultEl.innerText = 'Error: check that 0 < α < 1.';
-        if (dosVarianzasChart) { dosVarianzasChart.destroy(); dosVarianzasChart = null; }
+        dosVarianzasChart.clear();
         return;
     }
 
     if (![n1, n2, s1sq, s2sq].every(Number.isFinite) || n1 < 2 || n2 < 2 || s1sq <= 0 || s2sq <= 0) {
         resultEl.innerText = 'Error: check that n₁ ≥ 2, n₂ ≥ 2, s₁² > 0 and s₂² > 0.';
-        if (dosVarianzasChart) { dosVarianzasChart.destroy(); dosVarianzasChart = null; }
+        dosVarianzasChart.clear();
         return;
     }
 
@@ -661,7 +658,7 @@ function calculateDosVarianzas() {
 
     renderTwoVariancesResult('dosVarianzasResult', { alpha, tail, stat: statistic, p: pValue, df1, df2 });
 
-    renderDosVarianzasChart(statistic, alpha, tail, df1, df2);
+    dosVarianzasChart.render(statistic, alpha, tail, df1, df2);
 }
 
 document.getElementById('calcBtn').addEventListener('click', calculateDosVarianzas);

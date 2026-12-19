@@ -394,9 +394,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] } };
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="../result-chart.js?v=20261219-1"></script>
 <script src="../test-results.js?v=20261208-1"></script>
 <script>
-let twoPropTestChart;
+const twoPropTestChart = createResultChart('twoPropTestChart', buildTwoPropTestChartConfig);
 
 function buildCurvePoints(min, max, step, pdfFn, isAcceptanceFn) {
     const curve = [];
@@ -429,9 +430,7 @@ function getZCriticalValues(alpha, tail) {
     return { left: -Infinity, right: jStat.normal.inv(1 - alpha, 0, 1) };
 }
 
-function renderTwoPropTestChart(alpha, tail, zValue) {
-    const ctx = document.getElementById('twoPropTestChart');
-    if (!ctx) return;
+function buildTwoPropTestChartConfig(alpha, tail, zValue) {
 
     const critical = getZCriticalValues(alpha, tail);
     const bound = Math.max(4, Math.abs(zValue || 0));
@@ -449,8 +448,7 @@ function renderTwoPropTestChart(alpha, tail, zValue) {
         ? [{ x: zValue, y: 0 }, { x: zValue, y: maxY }]
         : [];
 
-    if (twoPropTestChart) twoPropTestChart.destroy();
-    twoPropTestChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {
             datasets: [
@@ -468,7 +466,7 @@ function renderTwoPropTestChart(alpha, tail, zValue) {
                 y: { beginAtZero: true, title: { display: true, text: 'Density' } }
             }
         }
-    });
+    };
 }
 
 // n₁ con la misma fórmula que la calculadora de tamaño muestral para dos
@@ -581,10 +579,7 @@ function calculateTwoPropTest() {
 
     if (![x1, n1, x2, n2, alpha].every(Number.isFinite) || n1 <= 0 || n2 <= 0 || x1 < 0 || x2 < 0 || x1 > n1 || x2 > n2 || alpha <= 0 || alpha >= 1) {
         resultEl.innerText = 'Error: check that 0≤x1≤n1, 0≤x2≤n2, n1,n2>0 and 0<α<1.';
-        if (twoPropTestChart) {
-            twoPropTestChart.destroy();
-            twoPropTestChart = null;
-        }
+        twoPropTestChart.clear();
         return;
     }
 
@@ -595,10 +590,7 @@ function calculateTwoPropTest() {
 
     if (se === 0) {
         resultEl.innerText = 'Error: the test cannot be computed with a standard error of zero.';
-        if (twoPropTestChart) {
-            twoPropTestChart.destroy();
-            twoPropTestChart = null;
-        }
+        twoPropTestChart.clear();
         return;
     }
 
@@ -609,7 +601,7 @@ function calculateTwoPropTest() {
     else p = jStat.normal.cdf(z, 0, 1);
 
     renderTwoPropResult({ x1, n1, x2, n2, p1, p2, pPool, se, z, p, alpha, tail });
-    renderTwoPropTestChart(alpha, tail, z);
+    twoPropTestChart.render(alpha, tail, z);
 }
 
 document.getElementById('calcTwoPropBtn').addEventListener('click', calculateTwoPropTest);

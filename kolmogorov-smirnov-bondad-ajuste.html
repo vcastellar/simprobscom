@@ -480,10 +480,11 @@ window.MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="result-chart.js?v=20261219-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="test-results.js?v=20261208-1"></script>
 <script>
-let ksChart;
+const ksChart = createResultChart('ksChart', buildKsChartConfig);
 
 document.getElementById('distType').addEventListener('change', function(){
     const v = this.value;
@@ -545,9 +546,7 @@ function parseValues(raw){
     return raw.trim().split(/[\s,;]+/).map(Number).filter(v => raw.trim() !== '' && !isNaN(v));
 }
 
-function renderKSChart(sortedData, getCDF, maxDiffX, fnAtMax, f0AtMax, Dn){
-    const ctx = document.getElementById('ksChart');
-    if(!ctx) return;
+function buildKsChartConfig(sortedData, getCDF, maxDiffX, fnAtMax, f0AtMax, Dn){
 
     const n = sortedData.length;
     const xMin = sortedData[0];
@@ -578,8 +577,7 @@ function renderKSChart(sortedData, getCDF, maxDiffX, fnAtMax, f0AtMax, Dn){
         {x: maxDiffX, y: Math.max(fnAtMax, f0AtMax)}
     ];
 
-    if(ksChart) ksChart.destroy();
-    ksChart = new Chart(ctx, {
+    return {
         type: 'line',
         data: {datasets: [
             {
@@ -622,7 +620,7 @@ function renderKSChart(sortedData, getCDF, maxDiffX, fnAtMax, f0AtMax, Dn){
             },
             plugins: {legend: {display: true}}
         }
-    });
+    };
 }
 
 function buildKSTable(sortedData, getCDF){
@@ -745,12 +743,12 @@ document.getElementById('calcKsBtn').addEventListener('click', () => {
         renderKsResult({ data, Dn, n, p: pValue, alpha, xMax: maxDiffX, dist: document.getElementById('distType').selectedOptions[0].textContent.trim().toLowerCase() });
 
         document.getElementById('ksTable').innerHTML = buildKSTable(sorted, getCDF);
-        renderKSChart(sorted, getCDF, maxDiffX, fnAtMax, f0AtMax, Dn);
+        ksChart.render(sorted, getCDF, maxDiffX, fnAtMax, f0AtMax, Dn);
 
     }catch(err){
         document.getElementById('ksResult').textContent = `Error: ${err.message}`;
         document.getElementById('ksTable').innerHTML = '';
-        if(ksChart){ ksChart.destroy(); ksChart = null; }
+        ksChart.clear();
     }
 });
 document.getElementById('calcKsBtn').click();

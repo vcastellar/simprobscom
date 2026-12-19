@@ -501,10 +501,11 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="../result-chart.js?v=20261219-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.4/dist/jstat.min.js" integrity="sha384-G0LNImWgCl2Dv94gWHL462179lItxVdMl0mIkiGu4HaUYuC4jZlAVdyqTZxTKRTs" crossorigin="anonymous"></script>
 <script src="../test-results.js?v=20261208-1"></script>
 <script>
-let shapiroChart;
+const shapiroChart = createResultChart('shapiroChart', buildShapiroChartConfig);
 
 let shapiroRandom = ProbLabRandom.create(12345);
 
@@ -623,11 +624,7 @@ function simulateShapiroDistribution(n, B) {
   return out;
 }
 
-function drawShapiroChart(wSim, wObs, wCrit) {
-  const ctx = document.getElementById('shapiroChart');
-  if (!ctx) return;
-  if (shapiroChart) shapiroChart.destroy();
-
+function buildShapiroChartConfig(wSim, wObs, wCrit) {
   const bins = 24;
   const minW = 0;
   const maxW = 1;
@@ -641,7 +638,7 @@ function drawShapiroChart(wSim, wObs, wCrit) {
   const markerObs = labels.map(x => Math.abs(parseFloat(x) - wObs) < bw / 2 ? Math.max(...counts) * 0.95 : null);
   const markerCrit = labels.map(x => wCrit !== null && Math.abs(parseFloat(x) - wCrit) < bw / 2 ? Math.max(...counts) * 0.8 : null);
 
-  shapiroChart = new Chart(ctx, {
+  return {
     data: {
       labels,
       datasets: [
@@ -651,7 +648,7 @@ function drawShapiroChart(wSim, wObs, wCrit) {
       ]
     },
     options: { responsive: true, maintainAspectRatio: false, scales: { x: { title: { display: true, text: 'W' } }, y: { title: { display: true, text: 'Frequency' } } } }
-  });
+  };
 }
 
 // Resultado: decisión, conclusión y detalles de la simulación Monte Carlo.
@@ -701,17 +698,17 @@ document.getElementById('calcShapiroBtn').addEventListener('click', () => {
   const seedRaw = document.getElementById('mcSeed').value;
   const seed = seedRaw === '' ? 12345 : Number(seedRaw);
 
-  if (n < 3) { document.getElementById('shapiroResult').textContent = 'Enter at least 3 valid observations.'; return; }
-  if (Number.isNaN(B) || B < 1000 || B > 100000) { document.getElementById('shapiroResult').textContent = 'B must be between 1000 and 100000.'; return; }
-  if (Number.isNaN(alpha) || alpha <= 0 || alpha >= 1) { document.getElementById('shapiroResult').textContent = 'The significance level α must be between 0 and 1.'; return; }
-  if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) { document.getElementById('shapiroResult').textContent = 'The seed must be an integer from 0 to 4294967295.'; document.getElementById('shapiroNotes').textContent = ''; if (shapiroChart) { shapiroChart.destroy(); shapiroChart = null; } return; }
-
-  if (!sample.every(Number.isFinite) || sample.every(v => v === sample[0])) {
-    document.getElementById('shapiroResult').textContent = 'The sample must contain finite values and must not be constant.';
+  function fail(message) {
+    document.getElementById('shapiroResult').textContent = message;
     document.getElementById('shapiroNotes').textContent = '';
-    if (shapiroChart) { shapiroChart.destroy(); shapiroChart = null; }
-    return;
+    shapiroChart.clear();
   }
+
+  if (n < 3) return fail('Enter at least 3 valid observations.');
+  if (Number.isNaN(B) || B < 1000 || B > 100000) return fail('B must be between 1000 and 100000.');
+  if (Number.isNaN(alpha) || alpha <= 0 || alpha >= 1) return fail('The significance level α must be between 0 and 1.');
+  if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) return fail('The seed must be an integer from 0 to 4294967295.');
+  if (!sample.every(Number.isFinite) || sample.every(v => v === sample[0])) return fail('The sample must contain finite values and must not be constant.');
 
   setSeed(seed);
   const wObs = computeShapiroW(sample);
@@ -736,7 +733,7 @@ document.getElementById('calcShapiroBtn').addEventListener('click', () => {
       : `With B = ${B.toLocaleString('en-US')} the smallest possible p-value, 1/(B+1), is not below α: increase B to be able to reject at this level.<br>`) +
     `The simulation used ${B.toLocaleString('en-US')} normal samples under H₀ with seed ${seed}.`;
 
-  drawShapiroChart(wSim, wObs, wCrit);
+  shapiroChart.render(wSim, wObs, wCrit);
 });
 
 </script>
