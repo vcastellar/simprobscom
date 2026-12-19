@@ -40,6 +40,20 @@ Las contribuciones son bienvenidas. Si deseas mejorar la herramienta, abrir issu
 
 Las instrucciones para ejecutar las pruebas numéricas y del código R/Python están en [tests/README.md](tests/README.md).
 
+### Hoja de estilos compartida
+
+Edita `style_new.css`. Antes de publicar, genera `style_new.min.css` y actualiza
+la versión de sus enlaces en las páginas HTML con estos comandos desde la raíz
+del repositorio.
+
+```sh
+python3 -m pip install rcssmin==1.2.2
+python3 minify_css.py
+```
+
+Incluye el archivo generado y los enlaces actualizados en el mismo cambio.
+`python3 minify_css.py --check` comprueba que todo esté al día sin modificar archivos.
+
 ---
 
 ## 📄 Licencia
